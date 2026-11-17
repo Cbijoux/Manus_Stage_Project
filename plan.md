@@ -25,13 +25,13 @@ Twa direksyon ki te konsidere (pwobabilite chwa ba): **0.07 — Editoryal kanpis
 - **Prensip debaz**: done fasil pou eskane; langaj klè nan toude lang; koulè estati ki aksesib; aksyon enpòtan yo toupre enfòmasyon yo.
 - **Filozofi koulè**: vèt fonse ankre konfyans ak estabilite; vèt dou bay souf; fon gri cho diminye fatig; zoranj sèvi kòm siyati atansyon.
 - **Paradigm layout**: navigasyon vètikal sou bò gòch la, zòn travay laj ak ba anlè rechèch/aksè lang; tablodbò a sèvi ak bann KPI, tandans prezans ak lis aktivite olye yon griy repetitif.
-- **Eleman siyati**: wordmark CEBB ak yon siy paj kaye; ti tirè vèt ki make seksyon aktif; etikèt estati an kapsil ki toujou gen mo anplis koulè.
+- **Eleman siyati**: logo ofisyèl CEBB lekòl la bay la parèt ak non konplè lekòl la; mak paj kaye a idantifye EduKont kòm pwodwi a; ti tirè vèt la make seksyon aktif; etikèt estati yo toujou gen mo anplis koulè.
 - **Filozofi entèraksyon**: chak bouton gen yon rezilta vizib; fòm kout valide done yo; rechèch/filtè chanje lis la touswit; switch lang lan mete etikèt navigasyon, aksyon ak fòm yo nan lang chwazi a.
 - **Animasyon**: tranzisyon 160–220 ms pou meni/fenèt ak hover; pa anime done san nesesite; respekte `prefers-reduced-motion`.
 - **Tipografi**: Manrope pou tit ak chif, DM Sans pou kontni ak kontwòl; sèvi ak karaktè aksantye franse ak kreyòl kòrèkteman.
 - **Esans mak la**: yon sèl espas travay bileng ki rasanble operasyon akademik CEBB; **òganize, akeyan, serye**.
 - **Vwa mak la**: dirèk, ankourajan, nan kreyòl natirèl oswa franse klè; egzanp: “Men sa k ap pase nan CEBB.” / “Ajoutez un élève, gardez son dossier à jour.”
-- **Wordmark ak logo**: mo CEBB an gwo avèk yon mak paj kaye ki raple EduKont.
+- **Wordmark ak logo**: sèvi ak logo ofisyèl CEBB itilizatè a bay la, mete non konplè lekòl la bò kote li, epi kenbe mak paj kaye a kòm siy vizyèl EduKont sèlman.
 - **Koulè siyati**: vèt forè `#176B55`.
 
 ## Apwòch teknik

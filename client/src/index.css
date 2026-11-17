@@ -43,10 +43,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .mobile-close { display: none !important; margin-left: auto; color: white !important; }
 .school-switch { display: flex; align-items: center; gap: 10px; min-height: 59px; padding: 9px 10px; border: 1px solid rgba(221, 244, 233, .11); border-radius: 11px; background: rgba(232, 249, 238, .07); }
 .school-seal { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 10px; color: #d9f1e5; background: rgba(162, 217, 189, .16); }
+.school-seal img { display: block; width: 26px; height: 32px; border-radius: 3px; object-fit: contain; }
 .school-switch-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
 .school-switch-copy strong { display: -webkit-box; overflow: hidden; color: #f5faf7; font-size: 9px; font-weight: 650; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .school-switch-copy small { color: #9ebbb0; font-size: 10px; }
-.school-switch > svg { color: #a4c2b6; }
 .nav-caption { margin: 28px 9px 9px; color: #86a99b; font-size: 9px; font-weight: 750; letter-spacing: 1.15px; }
 .side-nav { display: grid; gap: 4px; }
 .nav-link { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0 11px; border: 0; border-radius: 9px; color: #bdd0c8; background: transparent; text-align: left; transition: color .17s ease, background .17s ease, transform .17s ease; }

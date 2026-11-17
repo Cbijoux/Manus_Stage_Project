@@ -5,6 +5,7 @@ Dimansyon: aplikasyon an fèt sèlman pou **Collège Évangélique Baptiste de B
 ## Dashboard ak aksyon administratif — Fèt
 - Dashboard rezime a montre kantite elèv, prezans, rezilta akademik ak sitiyasyon peman atravè kat estatistik ak vizyalizasyon ki fasil pou konprann.
 - Navigasyon an ak aksyon rapid yo disponib an kreyòl ayisyen ak franse epi ede administratè CEBB yo jwenn fonksyon chak jou fasilman.
+- Logo ofisyèl CEBB itilizatè a bay la parèt ak non konplè lekòl la; paj la rete lizib sou desktop ak mobil.
 
 ## Anyè, enskripsyon ak fich elèv — Fèt
 - Anyè elèv la gen rechèch ak filtè pou konsilte lis la rapidman epi jwenn chak dosye.

@@ -450,7 +450,7 @@ export default function Home() {
     <LanguageContext.Provider value={language}><div className="app-shell">
       <aside className={`sidebar${mobileMenuOpen ? " sidebar-mobile-open" : ""}`}>
         <div className="brand-lockup"><span className="brand-mark"><span className="brand-mark-stem" /><span className="brand-mark-page" /><i /></span><span className="brand-word">CEBB<small>EDUKONT · BEAUMONT</small></span><button className="mobile-close icon-button" aria-label={txt("Fèmen meni an")} onClick={() => setMobileMenuOpen(false)}><X size={19} /></button></div>
-        <div className="school-switch"><span className="school-seal"><GraduationCap size={19} /></span><span className="school-switch-copy"><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · {txt("Beaumont, Ayiti")}</small></span><ChevronDown size={15} /></div>
+        <div className="school-switch"><span className="school-seal"><img src="/cebb-logo.png" alt="" aria-hidden="true" /></span><span className="school-switch-copy"><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · {txt("Beaumont, Ayiti")}</small></span></div>
         <div className="nav-caption">{txt("ESPAS TRAVAY")}</div>
         <nav className="side-nav" aria-label={txt("Navigasyon prensipal")}>
           {navigation.map(({ id, label, icon: Icon }) => <button key={id} className={`nav-link${page === id ? " nav-link-active" : ""}`} onClick={() => goToPage(id)}><Icon size={18} strokeWidth={page === id ? 2.2 : 1.9} /><span>{txt(label)}</span>{id === "payments" && pendingStudents.length > 0 && <span className="nav-count">{pendingStudents.length}</span>}</button>)}
@@ -496,4 +496,3 @@ export default function Home() {
     </div></LanguageContext.Provider>
   );
 }
-  const language = useLanguage();
