@@ -454,7 +454,7 @@ export default function Home() {
   return (
     <LanguageContext.Provider value={language}><div className="app-shell">
       <aside className={`sidebar${mobileMenuOpen ? " sidebar-mobile-open" : ""}`}>
-        <div className="brand-lockup"><img className="brand-seal" src="/cebb-logo.svg" alt="Logo officiel CEBB" /><span className="brand-word">EduKont<small>CEBB · BEAUMONT</small></span><button className="mobile-close icon-button" aria-label={txt("Fèmen meni an")} onClick={() => setMobileMenuOpen(false)}><X size={19} /></button></div>
+        <div className="brand-lockup"><img className="brand-seal" src="/cebb-logo-enhanced.png" alt="Logo officiel CEBB" /><span className="brand-word">EduKont<small>CEBB · BEAUMONT</small></span><button className="mobile-close icon-button" aria-label={txt("Fèmen meni an")} onClick={() => setMobileMenuOpen(false)}><X size={19} /></button></div>
         <div className="school-switch"><span className="school-switch-copy"><strong>Collège Évangélique Baptiste de Beaumont (CEBB)</strong><small>{txt("Beaumont, Ayiti")}</small></span></div>
         <div className="nav-caption">{txt("ESPAS TRAVAY")}</div>
         <nav className="side-nav" aria-label={txt("Navigasyon prensipal")}>

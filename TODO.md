@@ -4,6 +4,7 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 
 ## Mak ak enfòmasyon lekòl — Fèt
 - Logo ofisyèl itilizatè a bay la parèt ak non konplè **Collège Évangélique Baptiste de Beaumont (CEBB)**.
+- Fich orijinal logo a konsève san chanjman; vèsyon rezolisyon wo li parèt nan antèt login, admin ak portal fanmi an pou anblèm nan pi lizib.
 - Lekòl la se nan Beaumont; Direktè a se **BIJOUX Roosevelt**, imèl **bijouxroosevelt0@gmail.com**, telefòn **+50936278271 / 32170837**; administratè lekòl la se **Jonas BEAUZILE**.
 - Paj la reponn byen sou òdinatè ak telefòn.
 

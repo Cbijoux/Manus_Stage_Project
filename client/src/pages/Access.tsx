@@ -36,7 +36,7 @@ function LoginScreen({ language, setLanguage, onLogin, loginError }: { language:
       <header className="access-masthead">
         <div className="access-topline"><span>{txt("Byenvini nan CEBB")} · {txt("Beaumont, Ayiti")}</span><span>{txt("Edikasyon")} · {txt("Lafwa")} · {txt("Avni")}</span></div>
         <div className="access-navbar">
-          <div className="access-logo"><img src="/cebb-logo.svg" alt={txt("So ofisyèl CEBB")} /><span><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · EduKont</small></span></div>
+          <div className="access-logo"><img src="/cebb-logo-enhanced.png" alt={txt("So ofisyèl CEBB")} /><span><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · EduKont</small></span></div>
           <div className="access-navbar-actions"><span className="access-level-chip">Kindergarten–NS4</span><a className="access-contact-button" href={`mailto:${DIRECTOR_EMAIL}`}>{txt("Kontakte nou")} <span aria-hidden="true">↗</span></a></div>
         </div>
       </header>
@@ -82,7 +82,7 @@ export default function Access() {
     try { startLogin(); } catch { setLoginError(tr(language, "Koneksyon an pa disponib kounye a. Eseye ankò oswa kontakte lekòl la.")); }
   };
 
-  if (auth.loading) return <main className="access-loading"><div className="loading-mark"><img src="/cebb-logo.svg" alt="" /></div><p>{tr(language, "N ap verifye aksè a…")}</p></main>;
+  if (auth.loading) return <main className="access-loading"><div className="loading-mark"><img src="/cebb-logo-enhanced.png" alt="" /></div><p>{tr(language, "N ap verifye aksè a…")}</p></main>;
   if (!auth.isAuthenticated) return <LanguageContext.Provider value={language}><LoginScreen language={language} setLanguage={setLanguage} onLogin={handleLogin} loginError={loginError} /></LanguageContext.Provider>;
 
   const email = auth.user?.email?.trim().toLocaleLowerCase() ?? "";

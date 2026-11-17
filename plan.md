@@ -35,6 +35,7 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 - `drizzle/`: migrations aditif ak seed yon sèl fwa pou klas debaz yo ak de fonksyonè CEBB yo; pa seed elèv, prezans, nòt oswa peman demo.
 - `client/src/index.css`: vizyèl mak la ak layout ki adapte desktop/mobil.
 - `client/public/cebb-logo.png`: logo lekòl itilizatè a bay.
+- `client/public/cebb-logo-enhanced.png`: vèsyon rezolisyon wo ki itilize nan entèfas la; fich orijinal la rete san chanjman.
 - `client/public/manus-routes.json`: manifest wout aplikasyon an; paj prensipal la se `/`.
 
 ## Aksè ak done

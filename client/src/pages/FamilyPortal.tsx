@@ -65,7 +65,7 @@ export default function FamilyPortal({ onLogout, onLanguageChange }: { onLogout:
 
   return <main className="portal-shell" lang={language}>
     <header className="portal-topbar">
-      <a className="portal-brand" href="/" aria-label="EduKont CEBB"><img src="/cebb-logo.svg" alt={txt("So ofisyèl CEBB")} /><span><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · EduKont</small></span></a>
+      <a className="portal-brand" href="/" aria-label="EduKont CEBB"><img src="/cebb-logo-enhanced.png" alt={txt("So ofisyèl CEBB")} /><span><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · EduKont</small></span></a>
       <div className="portal-actions"><button className="language-toggle" type="button" onClick={() => onLanguageChange(language === "ht" ? "fr" : "ht")}><span>{language === "ht" ? "FR" : "HT"}</span>{language === "ht" ? "Français" : "Kreyòl"}</button><Button variant="outline" onClick={() => void onLogout()}><LogOut size={16} />{txt("Dekonekte")}</Button></div>
     </header>
     <section className="portal-content">
@@ -82,7 +82,7 @@ export default function FamilyPortal({ onLogout, onLanguageChange }: { onLogout:
       </nav>}
       {portal?.access === "student" && <nav className="portal-quick-nav" aria-label={txt("Navige rapid")}><strong>{txt("Navige rapid")}</strong><a href="#student-class-summary">{txt("Klas pa ou")}</a></nav>}
       {noLinkedData && <nav className="portal-quick-nav portal-quick-nav-empty" aria-label={txt("Navige rapid")}><strong>{txt("Navige rapid")}</strong>{EMPTY_PORTAL_CATEGORIES.map(({ id, label }) => <a key={id} href={`#portal-category-${id}`}>{txt(label)}</a>)}</nav>}
-      {query.isLoading && <div className="portal-state"><span className="loading-mark"><img src="/cebb-logo.svg" alt="" /></span><p>{txt("N ap chèche dosye ki lye ak kont ou a…")}</p></div>}
+      {query.isLoading && <div className="portal-state"><span className="loading-mark"><img src="/cebb-logo-enhanced.png" alt="" /></span><p>{txt("N ap chèche dosye ki lye ak kont ou a…")}</p></div>}
       {query.isError && <div className="portal-state portal-denied"><ShieldCheck size={28} /><h2>{txt(accessDenied ? "Pa gen dosye ki lye ak kont sa a" : "Portal la pa disponib kounye a")}</h2><p>{txt(accessDenied ? "Kont ou a pa asosye ak yon dosye paran oswa elèv. Kontakte administrasyon CEBB la pou yo verifye imèl la." : "Nou pa t kapab chaje enfòmasyon yo kounye a. Eseye ankò pita oswa kontakte administrasyon CEBB la.")}</p><a href="mailto:bijouxroosevelt0@gmail.com">bijouxroosevelt0@gmail.com</a></div>}
       {noLinkedData && <section className="portal-empty-categories" aria-label={txt("Kategori portal la")}><div className="portal-section-heading"><span className="portal-icon"><ShieldCheck size={18} /></span><div><h2>{txt("Kategori portal la")}</h2><p>{txt("Kategori yo rete vizib; done prive yo parèt sèlman apre verifikasyon ak lyen dosye a.")}</p></div></div><div className="portal-category-grid">{EMPTY_PORTAL_CATEGORIES.map(({ id, label, detail, icon: Icon }) => <article className="portal-category-card" id={`portal-category-${id}`} key={id}><span className="portal-icon"><Icon size={18} /></span><div><h3>{txt(label)}</h3><p>{txt(detail)}</p></div></article>)}</div></section>}
       {portal?.access === "parent" && <div className="portal-child-list">{portal.children.map(({ student, grades, attendance, payments, classSummary }) => {
