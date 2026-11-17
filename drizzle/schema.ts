@@ -1,17 +1,18 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import {
+  boolean,
+  index,
+  int,
+  mysqlEnum,
+  mysqlTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  varchar,
+} from "drizzle-orm/mysql-core";
 
-/**
- * Core user table backing auth flow.
- * Extend this file with additional tables as your product grows.
- * Columns use camelCase to match both database fields and generated types.
- */
+/** Core user table backing the existing Manus OAuth flow. */
 export const users = mysqlTable("users", {
-  /**
-   * Surrogate primary key. Auto-incremented numeric value managed by the database.
-   * Use this for relations between tables.
-   */
   id: int("id").autoincrement().primaryKey(),
-  /** Manus OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
@@ -25,4 +26,134 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const departments = mysqlTable("departments", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  name: varchar("name", { length: 160 }).notNull(),
+  head: varchar("head", { length: 200 }).notNull().default(""),
+});
+
+export const schoolClasses = mysqlTable(
+  "school_classes",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    name: varchar("name", { length: 160 }).notNull(),
+    departmentId: varchar("departmentId", { length: 36 })
+      .notNull()
+      .references(() => departments.id),
+    teacher: varchar("teacher", { length: 200 }).notNull().default(""),
+    room: varchar("room", { length: 120 }).notNull().default(""),
+  },
+  table => ({
+    departmentIdx: index("school_classes_department_idx").on(
+      table.departmentId
+    ),
+  })
+);
+
+export const students = mysqlTable(
+  "students",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    name: varchar("name", { length: 200 }).notNull(),
+    email: varchar("email", { length: 320 }),
+    phone: varchar("phone", { length: 48 }).notNull().default(""),
+    guardian: varchar("guardian", { length: 200 }).notNull().default(""),
+    guardianEmail: varchar("guardianEmail", { length: 320 }),
+    guardianEmailVerified: boolean("guardianEmailVerified").notNull().default(false),
+    studentEmailVerified: boolean("studentEmailVerified").notNull().default(false),
+    dateOfBirth: varchar("dateOfBirth", { length: 10 }),
+    gender: mysqlEnum("gender", ["female", "male", "unspecified"])
+      .notNull()
+      .default("unspecified"),
+    classId: varchar("classId", { length: 36 })
+      .notNull()
+      .references(() => schoolClasses.id),
+    departmentId: varchar("departmentId", { length: 36 })
+      .notNull()
+      .references(() => departments.id),
+    enrolledOn: varchar("enrolledOn", { length: 10 }).notNull(),
+    totalFee: int("totalFee").notNull().default(0),
+  },
+  table => ({
+    emailIdx: index("students_email_idx").on(table.email),
+    guardianEmailIdx: index("students_guardian_email_idx").on(
+      table.guardianEmail
+    ),
+    classIdx: index("students_class_idx").on(table.classId),
+    departmentIdx: index("students_department_idx").on(table.departmentId),
+  })
+);
+
+export const attendance = mysqlTable(
+  "attendance",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    studentId: varchar("studentId", { length: 36 })
+      .notNull()
+      .references(() => students.id),
+    date: varchar("date", { length: 10 }).notNull(),
+    status: mysqlEnum("status", [
+      "Prezante",
+      "An reta",
+      "Absans",
+      "Eskize",
+    ]).notNull(),
+  },
+  table => ({
+    studentDateUnique: uniqueIndex("attendance_student_date_unique").on(
+      table.studentId,
+      table.date
+    ),
+  })
+);
+
+export const grades = mysqlTable(
+  "grades",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    studentId: varchar("studentId", { length: 36 })
+      .notNull()
+      .references(() => students.id),
+    subject: varchar("subject", { length: 160 }).notNull(),
+    score: int("score").notNull(),
+    term: varchar("term", { length: 120 }).notNull(),
+    date: varchar("date", { length: 10 }).notNull(),
+  },
+  table => ({
+    studentIdx: index("grades_student_idx").on(table.studentId),
+  })
+);
+
+export const payments = mysqlTable(
+  "payments",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    studentId: varchar("studentId", { length: 36 })
+      .notNull()
+      .references(() => students.id),
+    amount: int("amount").notNull(),
+    paidOn: varchar("paidOn", { length: 10 }).notNull(),
+    method: varchar("method", { length: 100 }).notNull(),
+    reference: varchar("reference", { length: 160 }).notNull().default(""),
+  },
+  table => ({
+    studentIdx: index("payments_student_idx").on(table.studentId),
+  })
+);
+
+export const schoolStaff = mysqlTable("school_staff", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  name: varchar("name", { length: 200 }).notNull(),
+  title: varchar("title", { length: 160 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull().default(""),
+  phone: varchar("phone", { length: 48 }).notNull().default(""),
+  department: varchar("department", { length: 160 }).notNull().default(""),
+});
+
+export type Department = typeof departments.$inferSelect;
+export type SchoolClass = typeof schoolClasses.$inferSelect;
+export type Student = typeof students.$inferSelect;
+export type Attendance = typeof attendance.$inferSelect;
+export type Grade = typeof grades.$inferSelect;
+export type Payment = typeof payments.$inferSelect;
+export type SchoolStaff = typeof schoolStaff.$inferSelect;

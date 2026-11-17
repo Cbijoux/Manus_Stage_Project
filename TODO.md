@@ -1,30 +1,68 @@
 # TODO — EduKont pou CEBB
 
-Dimansyon: aplikasyon an fèt sèlman pou **Collège Évangélique Baptiste de Beaumont (CEBB)**. Entèfas la disponib an kreyòl ayisyen ak franse atravè yon switch lang. Tout dosye nan ekran demonstrasyon yo envante.
+Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Beaumont (CEBB)**. Li dwe disponib an kreyòl ayisyen ak franse. Itilizatè a otorize baz done pataje ak login pwoteje. Pa sèvi ak elèv demo kòm dosye reyèl.
 
-## Dashboard ak aksyon administratif — Fèt
-- Dashboard rezime a montre kantite elèv, prezans, rezilta akademik ak sitiyasyon peman atravè kat estatistik ak vizyalizasyon ki fasil pou konprann.
-- Navigasyon an ak aksyon rapid yo disponib an kreyòl ayisyen ak franse epi ede administratè CEBB yo jwenn fonksyon chak jou fasilman.
-- Logo ofisyèl CEBB itilizatè a bay la parèt ak non konplè lekòl la; paj la rete lizib sou desktop ak mobil.
+## Mak ak enfòmasyon lekòl — Fèt
+- Logo ofisyèl itilizatè a bay la parèt ak non konplè **Collège Évangélique Baptiste de Beaumont (CEBB)**.
+- Lekòl la se nan Beaumont; Direktè a se **BIJOUX Roosevelt**, imèl **bijouxroosevelt0@gmail.com**, telefòn **+50936278271 / 32170837**; administratè lekòl la se **Jonas BEAUZILE**.
+- Paj la reponn byen sou òdinatè ak telefòn.
 
-## Anyè, enskripsyon ak fich elèv — Fèt
-- Anyè elèv la gen rechèch ak filtè pou konsilte lis la rapidman epi jwenn chak dosye.
-- Administratè a ka enskri nouvo elèv, modifye oswa mete ajou enfòmasyon ki deja egziste.
-- Fich detaye chak elèv rasanble enfòmasyon pèsonèl, klas oswa depatman, prezans, nòt ak istwa peman.
+## Aksè pa wòl ak vi prive — An pwogrè
+- Sèvi ak login Manus OAuth ki deja nan pwojè a; paran yo ka kreye pwòp kont yo; baz done pataje MySQL la se sèl sous done akademik.
+- Direksyon gen aksè konplè; pwofesè, sekretè ak kontab dwe resevwa sèlman dwa ki nesesè pou travay yo, epi yo poko gen login/wòl operasyonèl nan pwototip aktyèl la.
+- Kreye yon kont pou kont li pa bay aksè ak enfòmasyon CEBB; imèl kont lan dwe matche ak imèl responsab ki sou dosye elèv la anvan paran jwenn aksè.
+- OAuth Manus pa bay `email_verified`; administratè dwe konfime manyèlman imèl paran/elèv ki sou fich la. Chanje adrès la dwe retire apwobasyon an jiskaske admin verifye nouvo adrès la.
+- Se sèlman admin lekòl ki otorize ki ka wè tout fich, chèche/modifye done sansib, jere anplwaye, prezans, nòt ak peman.
+- Paran konekte a ka wè pitit pa li sèlman; laj, nòt, prezans ak peman lòt timoun rete kache.
+- Elèv konekte a ka wè sèlman klas pa li ak rezime ki pa idantifye lòt timoun; li pa wè laj, nòt, prezans, peman oswa lòt fich prive.
+- Paran/elèv kapab wè total klas la ak kantite pa sèks (fi/gason/pa espesifye), pa non ni estatistik nòt lòt elèv. Pa ekspoze mwayèn klas, laj oswa montan lòt fanmi peye.
+- Verifye restriksyon yo sou sèvè; pa konte sou kache meni/kolòn nan frontend. San login oswa san match dosye, API prive yo refize aksè.
 
-## Klas ak depatman — Fèt
-- Administratè a ka òganize klas ak depatman epi asosye elèv yo ak estrikti akademik CEBB.
+## Enskripsyon ak dosye elèv — An pwogrè
+- Administratè otorize ka enskri nouvo elèv, modifye fich, chèche dosye, epi mete klas, dat nesans, sèks, imèl elèv/responsab ak frè.
+- Paran/elèv matche ak imèl sou dosye a sèlman apre administratè konfime imèl la manyèlman; OAuth Manus pa ekspoze `email_verified`.
+- Lis elèv la kòmanse vid; fo non, nòt, prezans ak peman ki te nan demo pa antre nan baz done pataje a.
 
-## Prezans — Fèt
-- Administratè a ka make estati prezans chak elèv epi konsilte rezime oswa istorik absans ak reta.
+## Klas Kindergarten–NS4 — An pwogrè
+- Bay yon espas pou chak nivo: **Kindergarten, 1re AF, 2e AF, 3e AF, 4e AF, 5e AF, 6e AF, 7e AF, 8e AF, 9e AF, NS1, NS2, NS3, NS4**.
+- Administratè a ka ajoute lòt seksyon/klas epi mete depatman, anseyan prensipal ak lokal.
+- Paran/elèv yo wè klas la ak estatistik kantite/sèks an agregasyon; yo pa wè lis non klas la.
+- Pa mete klas inivèsite tankou Lisans nan estrikti CEBB sa a.
 
-## Nòt akademik — Fèt
-- Administratè a ka antre epi modifye nòt akademik, epi konsilte rezilta yo nan lis ansanm ak dosye elèv la, avèk klas, matyè, peryòd, dat ak nòt.
+## Anyè pèsonèl — An pwogrè
+- Bay yon espas prive admin pou antre/modifye non ak fonksyon pèsonèl lekòl la; ka kenbe imèl, telefòn ak depatman lè yo disponib.
+- Montre direktè **BIJOUX Roosevelt** ak kontak li, epi administratè **Jonas BEAUZILE**; pa envante okenn lòt enfòmasyon anplwaye.
 
-## Peman ak balans — Fèt
-- Administratè a ka anrejistre tranzaksyon, konsilte resi, montan ki peye ak balans ki rete, epi idantifye peman pasyèl oswa sold ki poko regle.
+## Prezans, nòt ak peman — An pwogrè
+- Prezans pa dat, nòt pa elèv/matyè/peryòd, ak peman/resi/balans dwe sove sou baz done pataje a.
+- Aksyon chak jou yo rafrechi estatistik admin yo apati done DB a; pa montre graf oswa montan envante kòm rezilta reyèl.
+- Sèl admin wè dosye total yo; paran konekte ka wè done pitit pa li sèlman; elèv pa wè nòt oswa peman nan portal elèv la.
 
-## Done ak lang — Fèt
-- Opsyon baz done lekòl la make pa chwazi nan Blueprint la; premye vèsyon an itilize done demonstrasyon epi sove chanjman lokalman nan navigatè a, san li pa pretann se depo pataje ant administratè.
-- Bouton FR/HT a chanje etikèt navigasyon, paj, fòm, mesaj ak done akademik demonstrasyon yo ant franse ak kreyòl ayisyen.
-- Chwa lang lan rete sove nan navigatè a; tout dosye nan ekran demonstrasyon yo envante epi yo pa dwe fè konprann se done reyèl CEBB.
+## Entèfas bileng ak depo — An pwogrè
+- Bouton FR/HT la chanje navigasyon, tit, fòm, mesaj ak portal paran/elèv ant franse ak kreyòl ayisyen; chwa lang lan rete nan navigatè a.
+- Dosye lekòl yo pa dwe sove nan `localStorage`; sèlman preferans lang ak lòt preferans ki pa pèsonèl ka rete lokal.
+- Migrations yo aditif epi prezève done; dev ak sit pibliye a pataje baz done. Auto Publish rete etenn epi sit la pa pibliye san demand apa.
+
+## Limit peman ak navigasyon fanmi
+- Pa ajoute peman sou entènèt, checkout, oswa sèvis MonCash/kart. Elèv yo peye fizikman nan lekòl oswa bank epi prezante fich lekòl la; sèlman admin anrejistre peman an ak detay fich la.
+- Montan peman an prive: admin wè tout, paran lye a wè peman pitit pa li; elèv ak lòt paran pa wè montan/oswa fich lòt timoun.
+- Portal paran an gen kategori rapid Apèsi, Klas, Nòt, Prezans ak Peman; li pa bay aksè a lis oswa dosye lòt elèv.
+
+## Revizyon pwototip anvan lansman — An pwogrè
+- Pwototip la rete prive pou revizyon CEBB; pa pibliye li anvan lekòl la verifye enfòmasyon ofisyèl, wòl, dwa, frè ak fonksyon yo, epi bay otorizasyon apa pou lansman.
+- Administrasyon an dwe verifye non lekòl la, so/logo ofisyèl la, adrès Beaumont, telefòn, imèl, non/tit direktè ak administratè, nivo Kindergarten–NS4, depatman, ane lekòl ak frè.
+- Pa antre dosye elèv reyèl jiskaske CEBB apwouve pwoteksyon vi prive, wòl ak pwosedi aksè yo; pa mete okenn fo dosye elèv nan baz pataje a.
+
+## Wòl anplwaye ak dwa aksè operasyonèl — Poko fini
+- Direksyon kapab jere kont, elèv, paran, pèsonèl, klas, ane lekòl ak pèmisyon; wè rapò jeneral epi revize aktivite enpòtan.
+- Pwofesè wè klas direksyon ba li yo sèlman; li antre prezans/nòt nan klas sa yo, san aksè ak finans oswa lòt klas.
+- Sekretè jere enskripsyon/dosye sèlman selon pèmisyon direksyon ba li; kontab jere frè, peman fizik ak resi sèlman si dwa finansye a aktive.
+- Verifye tout pèmisyon sou sèvè a; kache bouton oswa seksyon nan frontend pa ase.
+
+## Ane lekòl, kanè, anons ak rapò — Poko fini
+- Jere ane lekòl ak peryòd evalyasyon, prepare kanè endividyèl, epi kalkile mwayèn dapre règ CEBB apwouve; paran/elèv pa wè mwayèn oswa nòt lòt timoun.
+- Direksyon pibliye anons lekòl pou paran ki otorize, konsilte rapò jeneral sou prezans/nòt/enskripsyon/peman, epi enprime oswa telechaje rapò dapre wòl.
+
+## Sovgad ak retablisman — Poko fini
+- Dokimante kopi sekirite done lekòl la: responsab, frekans, kote ki pwoteje ak aksè limite; pa pwomèt yon endpoint retablisman otomatik ki pa egziste.
+- Fè epi dokimante yon tès restorasyon anvan CEBB sèvi ak done elèv reyèl, paske dev ak piblikasyon pataje baz MySQL la.

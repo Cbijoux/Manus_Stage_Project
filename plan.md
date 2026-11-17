@@ -2,20 +2,48 @@
 
 ## Dimansyon pwodwi
 
-Aplikasyon web la fèt sèlman pou **Collège Évangélique Baptiste de Beaumont (CEBB)**. Li se tablodbò santral administrasyon lekòl sa a, avèk koòdone an kreyòl ayisyen ak franse. Yon switch FR/HT pèmèt ekip la chanje lang san kite espas travay la; chwa lang lan rete sove nan navigatè a. Dashboard la bay yon rezime sou enskripsyon, prezans, pèfòmans akademik ak peman; ekip la ka konsilte epi chèche dosye elèv, jere elèv/klas/depatman, make prezans, antre epi konsilte nòt, epi anrejistre tranzaksyon ak swiv balans ki poko peye.
+EduKont se yon sistèm administratif pou yon sèl lekòl: **Collège Évangélique Baptiste de Beaumont (CEBB)**. Li dwe sèvi an kreyòl ayisyen ak franse. Li kouvri enskripsyon ak dosye elèv, klas depi Kindergarten rive NS4, prezans, nòt, peman/frè, ak anyè pèsonèl lekòl la. Li montre logo ofisyèl itilizatè a bay la, non lekòl la, adrès Beaumont, ak kontak direktè ak administratè a.
 
-Blueprint la konfime seri fonksyon sa yo. Opsyon baz done lekòl la te make kòm pa chwazi; kidonk premye aplikasyon sa a sèvi ak done demonstrasyon envante epi sove modifikasyon yo nan depo navigatè (`localStorage`). Li pa prezante sa kòm depo enstitisyonèl pataje ni kòm sistèm otantifye pou done pèsonèl reyèl.
+Itilizatè a otorize baz done pataje pwojè a ansanm ak login pwoteje. Done lekòl yo dwe soti nan MySQL managed DB atravè API tRPC sou sèvè a, pa nan `localStorage`. Login lan sèvi ak Manus OAuth ki deja nan pwojè a; paran yo ka kreye pwòp kont Manus yo oswa konekte. Kreye kont pou kont li pa bay aksè ak okenn dosye lekòl. Aksè a separe pa wòl: administratè lekòl la jere tout bagay; paran konekte a wè dosye pitit pa li sèlman; elèv konekte a wè rezime klas ki pa idantifye lòt timoun. Pa gen aksè done piblik oswa pa default.
+
+Imèl administratè inisyal la se imèl direktè itilizatè a bay la (`bijouxroosevelt0@gmail.com`). Kont paran an dwe matche ak yon imèl responsab ki asosye ak fich elèv la; kont elèv la dwe matche ak imèl elèv nan pwòp fich li. Paran ka kreye kont yo anvan oswa apre lekòl antre dosye a; jiskaske imèl la koresponn ak fich la, sistèm nan pa montre dosye prive. Si pa gen korespondans, aksè done refize. Elèv demo ki te deja nan browser la pa antre nan baz done. Pa mete non, kontak, prezans, nòt oswa peman elèv envante nan DB pataje a. Klas yo kòmanse san elèv; sèlman nivo klas debaz ak enfòmasyon lidèchip itilizatè a bay kapab seed kòm done inisyal.
+
+Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations dwe aditif, epi okenn tès pa dwe efase ni ranplase done itilizatè.
+
+## Dimansyon fonksyonèl
+
+- **Enfòmasyon CEBB**: logo ofisyèl la; Collège Évangélique Baptiste de Beaumont; adrès Beaumont; Direktè BIJOUX Roosevelt, `bijouxroosevelt0@gmail.com`, telefòn `+50936278271 / 32170837`; Administratè Jonas BEAUZILE.
+- **Enskripsyon/elèv**: kreye epi mete ajou dosye, chèche/filtre, mete klas ak depans lekòl. Enskripsyon admin lan ka kenbe imèl elèv, imèl responsab la pou lyen aksè paran, dat nesans ak sèks pou jesyon/estatistik. Pa ekspoze laj yon lòt timoun; okenn paran pa resevwa lis lòt elèv yo.
+- **Klas**: estrikti baz la se Kindergarten, 1re AF rive 9e AF, epi NS1 rive NS4; chak nivo gen yon plas nan DB. Lekòl la kapab ajoute seksyon/klas, lokal ak anseyan.
+- **Operasyon akademik**: prezans pa dat, nòt pa matyè/peryòd, ak peman/resi/balans dwe sove nan DB. Se sèlman admin ki ka chèche, modifye oswa wè dosye konplè tout timoun.
+- **Pèsonèl**: anyè pou ajoute/modifye non ak fonksyon pèsonèl lekòl la; ladan l enfòmasyon direktè ak administratè itilizatè a bay.
+- **Aksè paran**: paran kreye pwòp kont yo atravè Manus OAuth; kont lan antre nan baz users la men li pa jwenn done otomatikman. Lè imèl login lan koresponn ak imèl responsab ki sou dosye a, paran an wè pitit pa li yo (laj, nòt, prezans, peman) ak rezime klas agregate. Li pa wè lòt timoun, laj yo, nòt yo, prezans oswa peman yo.
+- **Aksè elèv**: elèv ki konekte a ka wè non klas pa li ak rezime klas la sèlman; li pa jwenn laj, nòt, prezans, peman oswa idantite lòt elèv atravè portal la. Itilizasyon ki pi limite sa a chwazi pou pwoteje vi prive minè yo.
+- **Rezime klas pou itilizatè konekte**: kantite elèv ak distribisyon sèks nan klas la (fi/gason/pa espesifye) sèlman. Pa montre non, laj, nòt, balans, peman oswa mwayèn nòt lòt timoun; pa kalkile ni ekspoze mwayèn klas la.
+- **Lang**: chwa kreyòl ayisyen/franse rete nan navigatè a; lang lan pa chanje aksè oswa done yo.
 
 ## Estrikti pwojè
 
-- `client/src/pages/Home.tsx`: tablodbò CEBB la, navigasyon seksyon yo, estatistik, tablo, aksyon ak switch FR/HT.
-- `client/src/components/school/StudentForm.tsx`: fòm pou kreye ak modifye fich elèv.
-- `client/src/lib/school-data.ts`: tip TypeScript, done demonstrasyon ki byen make, fonksyon pou li/sove eta EduKont nan `localStorage`.
-- `client/src/lib/language.ts`: vokabilè aplikasyon FR/HT, kontèks lang ak fonksyon lokalizasyon.
-- `client/src/index.css`: palèt mak la, sistèm layout reponn, tipografi ak detay entèraksyon.
-- `client/index.html`: lang dokiman, tit paj ak koneksyon tipografi.
-- `client/public/manus-routes.json`: manifest wout paj la; gen yon sèl paj `/` nan aplikasyon aktyèl la.
-- `drizzle/` ak `server/`: scaffold ki egziste a rete entak; modil yo pa ekri nan baz done pandan opsyon sa a pa chwazi nan Blueprint la.
+- `client/src/pages/Home.tsx`: dashboard CEBB pou administratè, navigasyon, rechèch ak aksyon yo; pa dwe sèvi ak fo done elèv oswa sove dosye lekòl nan `localStorage`.
+- `client/src/pages/Access.tsx` ak `FamilyPortal.tsx`: Manus OAuth login/enskripsyon, pòt aksè admin/paran/elèv, ak ekran ki aplike vi prive.
+- `client/src/components/school/StudentForm.tsx`: fòm admin pou enskripsyon/modifikasyon, enkli enfòmasyon responsab elèv la pou lyen aksè paran.
+- `client/src/components/school/StaffForm.tsx`: fòm anyè pèsonèl pou admin.
+- `client/src/lib/school-data.ts`: tip pataje ak ti fonksyon dat/ID sèlman; pa dwe kreye oswa li fo dosye lekòl lokal.
+- `client/src/lib/language.ts`: vokabilè aplikasyon an an kreyòl ayisyen/franse.
+- `server/routers.ts` ak nouvo route/service lekòl nan `server/`: API tRPC ak validation; tout chemen admin separe ak portal paran/elèv.
+- `server/db.ts` ak `drizzle/schema.ts`: MySQL/Drizzle, queries ak modèl done yo.
+- `drizzle/`: migrations aditif ak seed yon sèl fwa pou klas debaz yo ak de fonksyonè CEBB yo; pa seed elèv, prezans, nòt oswa peman demo.
+- `client/src/index.css`: vizyèl mak la ak layout ki adapte desktop/mobil.
+- `client/public/cebb-logo.png`: logo lekòl itilizatè a bay.
+- `client/public/manus-routes.json`: manifest wout aplikasyon an; paj prensipal la se `/`.
+
+## Aksè ak done
+
+Sèvi ak Manus OAuth ki egziste a epi konsève cookie aplikasyon `webdev_app_session` ak anviwònman `SameSite=None; Secure` pou Preview iframe la. Sèvè a verifye idantite; admin endpoints egzije kont ki matche ak imèl direktè otorize a. Paran endpoints chèche dosye atravè `guardianEmail` ki matche imèl OAuth la, epi yo retounen sèlman pitit ki lye ak paran sa a plis estatistik klas agregate. Student endpoints matche imèl konekte a ak dosye elèv la, epi yo retounen klas ak rezime agregate sèlman. Pa retounen okenn dosye lòt elèv bay parent/student; pa sèvi ak frontend hiding kòm sèl sekirite. Pa gen endpoint lekòl piblik.
+
+Yon kont paran ki fèk kreye pa kapab chèche oswa jwenn dosye pitit poukont li; sèlman match imèl ak `guardianEmail` administratè a antre nan fich elèv la bay aksè a. Laj/dat nesans, nòt, prezans ak peman rete dèyè pwosedi prive sou sèvè. Portal paran an ka montre done pitit paran sa a sèlman; portal elèv la pa montre laj, nòt oswa finans. Pa kalkile mwayèn nòt klas pou itilizatè ki pa admin. Dosye demo nan `localStorage` dwe sispann sèvi kòm data sistèm nan.
+
+Migrations yo dwe ajoute tab/kolòn san efase tab itilizatè ki la deja. Seed yo dwe determinis, egzekite yon sèl fwa, epi pa janm re-aplike valè pa default sou edit itilizatè. Baz done a pataje ant dev ak production; tout DDL ak ekriti konsidere kòm ekriti ki ka afekte production. Pa fè operasyon destriktif.
 
 ## Desizyon vizyèl
 
@@ -25,15 +53,41 @@ Twa direksyon ki te konsidere (pwobabilite chwa ba): **0.07 — Editoryal kanpis
 - **Prensip debaz**: done fasil pou eskane; langaj klè nan toude lang; koulè estati ki aksesib; aksyon enpòtan yo toupre enfòmasyon yo.
 - **Filozofi koulè**: vèt fonse ankre konfyans ak estabilite; vèt dou bay souf; fon gri cho diminye fatig; zoranj sèvi kòm siyati atansyon.
 - **Paradigm layout**: navigasyon vètikal sou bò gòch la, zòn travay laj ak ba anlè rechèch/aksè lang; tablodbò a sèvi ak bann KPI, tandans prezans ak lis aktivite olye yon griy repetitif.
-- **Eleman siyati**: logo ofisyèl CEBB lekòl la bay la parèt ak non konplè lekòl la; mak paj kaye a idantifye EduKont kòm pwodwi a; ti tirè vèt la make seksyon aktif; etikèt estati yo toujou gen mo anplis koulè.
+- **Eleman siyati**: logo ofisyèl CEBB la ak non konplè lekòl la; mak paj kaye a idantifye EduKont; ti tirè vèt la make seksyon aktif; estati toujou gen mo anplis koulè.
 - **Filozofi entèraksyon**: chak bouton gen yon rezilta vizib; fòm kout valide done yo; rechèch/filtè chanje lis la touswit; switch lang lan mete etikèt navigasyon, aksyon ak fòm yo nan lang chwazi a.
 - **Animasyon**: tranzisyon 160–220 ms pou meni/fenèt ak hover; pa anime done san nesesite; respekte `prefers-reduced-motion`.
 - **Tipografi**: Manrope pou tit ak chif, DM Sans pou kontni ak kontwòl; sèvi ak karaktè aksantye franse ak kreyòl kòrèkteman.
 - **Esans mak la**: yon sèl espas travay bileng ki rasanble operasyon akademik CEBB; **òganize, akeyan, serye**.
 - **Vwa mak la**: dirèk, ankourajan, nan kreyòl natirèl oswa franse klè; egzanp: “Men sa k ap pase nan CEBB.” / “Ajoutez un élève, gardez son dossier à jour.”
-- **Wordmark ak logo**: sèvi ak logo ofisyèl CEBB itilizatè a bay la, mete non konplè lekòl la bò kote li, epi kenbe mak paj kaye a kòm siy vizyèl EduKont sèlman.
+- **Wordmark ak logo**: logo ofisyèl CEBB itilizatè a bay la ansanm ak non konplè lekòl la; kenbe mak paj kaye a kòm siy vizyèl EduKont sèlman.
 - **Koulè siyati**: vèt forè `#176B55`.
 
 ## Apwòch teknik
 
-Pwojè a sèvi ak React 19, TypeScript, Vite/Tailwind ak ikon Lucide ki deja enstale. Single-page route la prezante seksyon elèv, klas/depatman, prezans, nòt ak peman pou yon sèl enstitisyon. `localStorage` kenbe done demonstrasyon yo ak modifikasyon lokal itilizatè a ansanm ak lang li chwazi. Pa gen login oswa API done reyèl nan premye vèsyon sa a; pa mete enfòmasyon pèsonèl reyèl nan demo sa a. Dev sèvi sou pò 3000 atravè `pnpm dev`. Resous baz done jere ki prezan nan pwojè a pa itilize pou done CEBB yo nan vèsyon sa a.
+Pwojè a sèvi ak React 19, TypeScript, Vite/Tailwind, Lucide, Express, tRPC ak Drizzle/MySQL ki deja enstale. Resous server ak baz done jere deja aktive. Frontend lan li done a atravè tRPC sèlman apre login; sèvis sèvè yo separe aksè admin, paran ak elèv. Kliyan an pa sèvi ak `localStorage` pou dosye elèv, pèsonèl, prezans, nòt oswa peman; chwa lang ka rete lokal. Dev sèvi sou pò 3000 atravè `pnpm dev`. Auto Publish rete etenn; travay la ka sove kòm checkpoint sou `origin/main` san pibliye sit la.
+
+
+## Limit sèvis peman
+
+Pa mete Stripe, MonCash checkout, kat, oswa okenn sèvis koleksyon lajan sou entènèt. Paran/elèv yo peye fizikman nan lekòl la oswa nan bank, epi pote fich lekòl la. Modil la se yon rejis entèn: admin antre peman an ak enfòmasyon fich la apre verifikasyon. Montan/resi rete prive pou admin ak paran otorize timoun ki sou fich la; elèv yo ak lòt paran pa wè yo.
+
+## Navigasyon portal paran
+
+Portal paran an gen kategori/onglet rapid pou **Apèsi, Klas, Nòt, Prezans, Peman**; chak kategori montre sèlman done timoun paran an ki lye a. Seksyon klas la montre kantite elèv ak kantite pa sèks an agregasyon, san lis non oswa done prive lòt timoun.
+
+## Pwototip pou revizyon lekòl la ak limit faz aktyèl la
+
+Pwototip sa a se yon vèsyon pou direksyon CEBB teste epi revize anvan nenpòt lansman piblik. Li deja gen login Manus pwoteje, espas admin pou dosye lekòl yo, portal paran/elèv ki limite ak dosye verifye yo, klas Kindergarten–NS4, prezans, nòt, rejis peman fizik, ak anyè pèsonèl. Li pa gen done elèv demonstrasyon; paj aksè a montre kategori san revele dosye prive. Otomatik piblikasyon rete etenn.
+
+Koneksyon OAuth Manus bay non, imèl ak ID kont men li pa bay drapo `email_verified`. Se poutèt sa administratè dwe konfime manyèlman imèl paran/elèv la sou dosye CEBB la anvan aksè prive; si imèl la chanje, apwobasyon an retire. Anplwaye ki nan anyè a poko gen wòl login operasyonèl nan pwototip aktyèl la; kounye a se sèlman imèl direktè otorize a ki ka antre nan zouti admin konplè a.
+
+## Faz fonksyonèl pou lekòl la valide
+
+- **MVP pou itilizasyon entèn**: kont ak pèmisyon pa wòl; direksyon ak aksè konplè; sekretè pou enskripsyon/dosye dapre pèmisyon; pwofesè sèlman pou klas yo ba li, prezans ak nòt; kontab pou frè, peman ak resi. Verifikasyon wòl yo dwe fèt sou sèvè a, epi direksyon dwe kapab bay/retire aksè. Paran wè pwòp pitit yo sèlman; yo pa chanje prezans oswa nòt. Elèv pa jwenn done finansye oswa nòt.
+- **Fonksyon akademik pou finalize**: ane lekòl, kanè pa elèv ak peryòd, kalkil mwayèn ki fèt dapre règ CEBB apwouve, epi enprime/telechaje rapò. Pa montre mwayèn klas bay paran/elèv.
+- **Kominikasyon ak rapò**: anons lekòl pou paran, ak rapò direksyon sou prezans, rezilta, enskripsyon ak finans, avèk filtè/ekspòtasyon selon dwa aksè. Sekretè/pwofesè/kontab pa jwenn rapò ki pa nesesè pou travay yo.
+- **Sovgad ak restorasyon**: anvan itilizasyon reyèl, CEBB dwe chwazi responsab ak frekans sovgad, kenbe kopi an sekirite, epi fè yon tès restorasyon. Pa gen sèvis restore otomatik ki deja konstwi; pa reklame sa fèt jiskaske pwosedi a aplike epi teste.
+
+## Verifikasyon anvan lansman
+
+Administrasyon CEBB dwe konfime non ak fason ekri non lekòl la, logo ofisyèl la, adrès egzak Beaumont, telefòn/imèl, non ak tit direksyon, tout 14 nivo yo, non depatman yo, kalandriye/ane lekòl ak frè. Montan/frè rete entèn jiskaske lekòl la verifye yo. Pa mete sit la piblik ni itilize done elèv reyèl anvan validasyon lekòl la ak otorizasyon apa pou lansman.

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { ShieldCheck } from "lucide-react";
 import type { Department, SchoolClass, Student } from "@/lib/school-data";
 import { tr, useLanguage } from "@/lib/language";
 
@@ -16,10 +17,15 @@ const blankStudent: StudentFields = {
   email: "",
   phone: "",
   guardian: "",
+  guardianEmail: "",
+  guardianEmailVerified: false,
+  studentEmailVerified: false,
+  dateOfBirth: null,
+  gender: "unspecified",
   classId: "",
   departmentId: "",
   enrolledOn: new Date().toISOString().slice(0, 10),
-  totalFee: 28000,
+  totalFee: 0,
 };
 
 export default function StudentForm({ initialStudent, classes, departments, onSave, onCancel }: Props) {
@@ -38,7 +44,13 @@ export default function StudentForm({ initialStudent, classes, departments, onSa
     setError("");
   }, [initialStudent, classes, departments]);
 
-  const update = (field: keyof StudentFields, value: string | number) => setForm((current) => ({ ...current, [field]: value }));
+  const update = (field: keyof StudentFields, value: string | number | boolean | null) => setForm((current) => ({ ...current, [field]: value }));
+  const updateEmail = (field: "email" | "guardianEmail", value: string) => setForm((current) => {
+    const changed = current[field].trim().toLowerCase() !== value.trim().toLowerCase();
+    return field === "email"
+      ? { ...current, email: value, studentEmailVerified: changed ? false : current.studentEmailVerified }
+      : { ...current, guardianEmail: value, guardianEmailVerified: changed ? false : current.guardianEmailVerified };
+  });
   const selectedClass = classes.find((schoolClass) => schoolClass.id === form.classId);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -59,7 +71,12 @@ export default function StudentForm({ initialStudent, classes, departments, onSa
         </label>
         <label className="field-wrap">
           <span>{tr(language, "Imèl")}</span>
-          <input className="field-input" type="email" placeholder={tr(language, "elèv@lekòl.ht")} value={form.email} onChange={(event) => update("email", event.target.value)} />
+          <input className="field-input" type="email" placeholder={tr(language, "elèv@lekòl.ht")} value={form.email} onChange={(event) => updateEmail("email", event.target.value)} />
+        </label>
+        <label className="verification-check field-span-2">
+          <input type="checkbox" checked={form.studentEmailVerified} disabled={!form.email.trim()} onChange={(event) => update("studentEmailVerified", event.target.checked)} />
+          <ShieldCheck size={17} aria-hidden="true" />
+          <span><strong>{tr(language, "Verifye imèl elèv la")}</strong><small>{tr(language, "Make sa sèlman apre administrasyon CEBB konfime adrès la.")}</small></span>
         </label>
         <label className="field-wrap">
           <span>{tr(language, "Telefòn")}</span>
@@ -86,6 +103,27 @@ export default function StudentForm({ initialStudent, classes, departments, onSa
         <label className="field-wrap">
           <span>{tr(language, "Paran oswa responsab")}</span>
           <input className="field-input" placeholder={tr(language, "Non moun pou kontakte")} value={form.guardian} onChange={(event) => update("guardian", event.target.value)} />
+        </label>
+        <label className="field-wrap">
+          <span>{tr(language, "Imèl paran/responsab")}</span>
+          <input className="field-input" type="email" value={form.guardianEmail} onChange={(event) => updateEmail("guardianEmail", event.target.value)} placeholder="paran@egzanp.ht" />
+        </label>
+        <label className="verification-check field-span-2">
+          <input type="checkbox" checked={form.guardianEmailVerified} disabled={!form.guardianEmail.trim()} onChange={(event) => update("guardianEmailVerified", event.target.checked)} />
+          <ShieldCheck size={17} aria-hidden="true" />
+          <span><strong>{tr(language, "Verifye imèl paran/responsab la")}</strong><small>{tr(language, "Apre verifikasyon an sèlman, paran an ka wè dosye timoun ki lye a.")}</small></span>
+        </label>
+        <label className="field-wrap">
+          <span>{tr(language, "Dat nesans")}</span>
+          <input className="field-input" type="date" value={form.dateOfBirth ?? ""} onChange={(event) => update("dateOfBirth", event.target.value || null)} />
+        </label>
+        <label className="field-wrap">
+          <span>{tr(language, "Sèks")}</span>
+          <select className="field-input" value={form.gender} onChange={(event) => update("gender", event.target.value)}>
+            <option value="unspecified">{tr(language, "Pa espesifye")}</option>
+            <option value="female">{tr(language, "Fi")}</option>
+            <option value="male">{tr(language, "Gason")}</option>
+          </select>
         </label>
         <label className="field-wrap">
           <span>{tr(language, "Frè pou trimès la (Gdes)")}</span>
