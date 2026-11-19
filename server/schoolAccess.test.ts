@@ -3,20 +3,39 @@ import {
   emailVerificationSurvivesChange,
   exactEmailMatch,
   hasSchoolAdminAccess,
+  isPublicGalleryPhoto,
   resolvePortalRole,
   summarizeClass,
 } from "./schoolAccess";
 
 describe("school access boundaries", () => {
-  it("allows only the configured administrator email regardless of users.role", () => {
+  it("allows both configured school administrators regardless of users.role", () => {
     expect(
       hasSchoolAdminAccess({ email: " BijouxRoosevelt0@gmail.com " } as never)
+    ).toBe(true);
+    expect(
+      hasSchoolAdminAccess({ email: " BijouxChrisling63@gmail.com " } as never)
     ).toBe(true);
     expect(hasSchoolAdminAccess({ email: "other@example.com" } as never)).toBe(
       false
     );
     expect(hasSchoolAdminAccess({ email: null } as never)).toBe(false);
     expect(hasSchoolAdminAccess(null)).toBe(false);
+  });
+
+  it("exposes only consent-confirmed photos approved by an administrator", () => {
+    expect(
+      isPublicGalleryPhoto({ status: "approved", consentConfirmed: true })
+    ).toBe(true);
+    expect(
+      isPublicGalleryPhoto({ status: "pending", consentConfirmed: true })
+    ).toBe(false);
+    expect(
+      isPublicGalleryPhoto({ status: "approved", consentConfirmed: false })
+    ).toBe(false);
+    expect(
+      isPublicGalleryPhoto({ status: "hidden", consentConfirmed: true })
+    ).toBe(false);
   });
 
   it("matches only the same normalized email address", () => {

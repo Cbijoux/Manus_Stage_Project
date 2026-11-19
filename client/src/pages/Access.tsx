@@ -3,6 +3,7 @@ import {
   BookOpen,
   CalendarDays,
   GraduationCap,
+  Image,
   LockKeyhole,
   LogIn,
   ShieldCheck,
@@ -16,6 +17,10 @@ import FamilyPortal from "@/pages/FamilyPortal";
 import Home from "@/pages/Home";
 
 const DIRECTOR_EMAIL = "bijouxroosevelt0@gmail.com";
+const SCHOOL_ADMIN_EMAILS = new Set([
+  DIRECTOR_EMAIL,
+  "bijouxchrisling63@gmail.com",
+]);
 const ACCESS_CATEGORIES = [
   { label: "Enskripsyon", icon: GraduationCap },
   { label: "Klas", icon: BookOpen },
@@ -36,7 +41,7 @@ function LoginScreen({ language, setLanguage, onLogin, loginError }: { language:
       <header className="access-masthead">
         <div className="access-topline"><span>{txt("Byenvini nan CEBB")} · {txt("Beaumont, Ayiti")}</span><span>{txt("Edikasyon")} · {txt("Lafwa")} · {txt("Avni")}</span></div>
         <div className="access-navbar">
-          <div className="access-logo"><img src="/cebb-logo-enhanced.png" alt={txt("So ofisyèl CEBB")} /><span><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · EduKont</small></span></div>
+          <div className="access-logo"><img src="/cebb-crest-digitized.png" alt={txt("Anblèm dijital CEBB")} /><span><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · EduKont</small></span></div>
           <div className="access-navbar-actions"><span className="access-level-chip">Kindergarten–NS4</span><a className="access-contact-button" href={`mailto:${DIRECTOR_EMAIL}`}>{txt("Kontakte nou")} <span aria-hidden="true">↗</span></a></div>
         </div>
       </header>
@@ -60,6 +65,7 @@ function LoginScreen({ language, setLanguage, onLogin, loginError }: { language:
           <div className="access-language"><span>{txt("Lang entèfas")}</span><button type="button" className="language-toggle" onClick={() => setLanguage(language === "ht" ? "fr" : "ht")}><span>{language === "ht" ? "FR" : "HT"}</span>{language === "ht" ? "Français" : "Kreyòl"}</button></div>
           <div className="access-contact"><strong>{txt("Sipò lekòl")}</strong><a href={`mailto:${DIRECTOR_EMAIL}`}>bijouxroosevelt0@gmail.com</a><a href="tel:+50936278271">+50936278271 / 32170837</a><span>{txt("Beaumont, Ayiti")}</span></div>
           <div className="access-leadership"><span>{txt("Direktè")}: <strong>BIJOUX Roosevelt</strong></span><span>{txt("Administratè lekòl")}: <strong>Jonas BEAUZILE</strong></span></div>
+          <a className="access-gallery-link" href="/galri"><Image size={16} />{txt("Galri foto elèv yo")}</a>
         </section>
       </section>
       <footer className="access-footer"><span>© 2026 EduKont · Collège Évangélique Baptiste de Beaumont (CEBB)</span><span>{txt("Konfidansyalite")}</span></footer>
@@ -82,11 +88,11 @@ export default function Access() {
     try { startLogin(); } catch { setLoginError(tr(language, "Koneksyon an pa disponib kounye a. Eseye ankò oswa kontakte lekòl la.")); }
   };
 
-  if (auth.loading) return <main className="access-loading"><div className="loading-mark"><img src="/cebb-logo-enhanced.png" alt="" /></div><p>{tr(language, "N ap verifye aksè a…")}</p></main>;
+  if (auth.loading) return <main className="access-loading"><div className="loading-mark"><img src="/cebb-crest-digitized.png" alt="" /></div><p>{tr(language, "N ap verifye aksè a…")}</p></main>;
   if (!auth.isAuthenticated) return <LanguageContext.Provider value={language}><LoginScreen language={language} setLanguage={setLanguage} onLogin={handleLogin} loginError={loginError} /></LanguageContext.Provider>;
 
-  const email = auth.user?.email?.trim().toLocaleLowerCase() ?? "";
-  if (email === DIRECTOR_EMAIL) return <Home />;
+  const email = auth.user?.email?.trim().toLowerCase() ?? "";
+  if (SCHOOL_ADMIN_EMAILS.has(email)) return <Home currentAdminEmail={email} />;
 
   return <LanguageContext.Provider value={language}><FamilyPortal onLogout={auth.logout} onLanguageChange={setLanguage} /></LanguageContext.Provider>;
 }

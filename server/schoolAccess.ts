@@ -1,7 +1,10 @@
 import type { User } from "../drizzle/schema";
 
-/** School access is intentionally limited to the one contact supplied by the school. */
-export const SCHOOL_ADMIN_EMAILS = ["bijouxroosevelt0@gmail.com"] as const;
+/** School administration is restricted to the two email addresses authorized by CEBB. */
+export const SCHOOL_ADMIN_EMAILS = [
+  "bijouxroosevelt0@gmail.com",
+  "bijouxchrisling63@gmail.com",
+] as const;
 const normalizedSchoolAdminEmails = new Set(
   SCHOOL_ADMIN_EMAILS.map(email => email.toLowerCase())
 );
@@ -20,6 +23,14 @@ export function hasSchoolAdminAccess(
 ): boolean {
   const email = normalizeSchoolEmail(user?.email);
   return email ? normalizedSchoolAdminEmails.has(email) : false;
+}
+
+/** A photo is public only after explicit consent confirmation and admin approval. */
+export function isPublicGalleryPhoto(photo: {
+  status: string;
+  consentConfirmed: boolean;
+}): boolean {
+  return photo.status === "approved" && photo.consentConfirmed;
 }
 
 /** Email linkage is exact after trimming and case-normalizing the address. */

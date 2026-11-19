@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BookOpen, CalendarDays, CheckCircle2, CreditCard, GraduationCap, LogOut, ShieldCheck, UsersRound, WalletCards } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ParentFeedbackForm from "@/components/school/ParentFeedbackForm";
 import { trpc } from "@/lib/trpc";
 import { tr, useLanguage, type Language } from "@/lib/language";
 
@@ -65,7 +66,7 @@ export default function FamilyPortal({ onLogout, onLanguageChange }: { onLogout:
 
   return <main className="portal-shell" lang={language}>
     <header className="portal-topbar">
-      <a className="portal-brand" href="/" aria-label="EduKont CEBB"><img src="/cebb-logo-enhanced.png" alt={txt("So ofisyèl CEBB")} /><span><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · EduKont</small></span></a>
+      <a className="portal-brand" href="/" aria-label="EduKont CEBB"><img src="/cebb-crest-digitized.png" alt={txt("Anblèm dijital CEBB")} /><span><strong>Collège Évangélique Baptiste de Beaumont</strong><small>CEBB · EduKont</small></span></a>
       <div className="portal-actions"><button className="language-toggle" type="button" onClick={() => onLanguageChange(language === "ht" ? "fr" : "ht")}><span>{language === "ht" ? "FR" : "HT"}</span>{language === "ht" ? "Français" : "Kreyòl"}</button><Button variant="outline" onClick={() => void onLogout()}><LogOut size={16} />{txt("Dekonekte")}</Button></div>
     </header>
     <section className="portal-content">
@@ -82,7 +83,7 @@ export default function FamilyPortal({ onLogout, onLanguageChange }: { onLogout:
       </nav>}
       {portal?.access === "student" && <nav className="portal-quick-nav" aria-label={txt("Navige rapid")}><strong>{txt("Navige rapid")}</strong><a href="#student-class-summary">{txt("Klas pa ou")}</a></nav>}
       {noLinkedData && <nav className="portal-quick-nav portal-quick-nav-empty" aria-label={txt("Navige rapid")}><strong>{txt("Navige rapid")}</strong>{EMPTY_PORTAL_CATEGORIES.map(({ id, label }) => <a key={id} href={`#portal-category-${id}`}>{txt(label)}</a>)}</nav>}
-      {query.isLoading && <div className="portal-state"><span className="loading-mark"><img src="/cebb-logo-enhanced.png" alt="" /></span><p>{txt("N ap chèche dosye ki lye ak kont ou a…")}</p></div>}
+      {query.isLoading && <div className="portal-state"><span className="loading-mark"><img src="/cebb-crest-digitized.png" alt="" /></span><p>{txt("N ap chèche dosye ki lye ak kont ou a…")}</p></div>}
       {query.isError && <div className="portal-state portal-denied"><ShieldCheck size={28} /><h2>{txt(accessDenied ? "Pa gen dosye ki lye ak kont sa a" : "Portal la pa disponib kounye a")}</h2><p>{txt(accessDenied ? "Kont ou a pa asosye ak yon dosye paran oswa elèv. Kontakte administrasyon CEBB la pou yo verifye imèl la." : "Nou pa t kapab chaje enfòmasyon yo kounye a. Eseye ankò pita oswa kontakte administrasyon CEBB la.")}</p><a href="mailto:bijouxroosevelt0@gmail.com">bijouxroosevelt0@gmail.com</a></div>}
       {noLinkedData && <section className="portal-empty-categories" aria-label={txt("Kategori portal la")}><div className="portal-section-heading"><span className="portal-icon"><ShieldCheck size={18} /></span><div><h2>{txt("Kategori portal la")}</h2><p>{txt("Kategori yo rete vizib; done prive yo parèt sèlman apre verifikasyon ak lyen dosye a.")}</p></div></div><div className="portal-category-grid">{EMPTY_PORTAL_CATEGORIES.map(({ id, label, detail, icon: Icon }) => <article className="portal-category-card" id={`portal-category-${id}`} key={id}><span className="portal-icon"><Icon size={18} /></span><div><h3>{txt(label)}</h3><p>{txt(detail)}</p></div></article>)}</div></section>}
       {portal?.access === "parent" && <div className="portal-child-list">{portal.children.map(({ student, grades, attendance, payments, classSummary }) => {
@@ -100,6 +101,7 @@ export default function FamilyPortal({ onLogout, onLanguageChange }: { onLogout:
           <section className="portal-private-section portal-payment-section" id={`payments-${student.id}`}><div className="portal-section-heading"><span className="portal-icon"><CreditCard size={18} /></span><div><h3>{txt("Peman pitit ou")}</h3><p>{txt("Montan yo disponib pou fanmi ki lye ak dosye a sèlman.")}</p></div><span className="portal-paid-total"><CheckCircle2 size={15} />{money(totalPaid)} · {txt("peye")}</span></div><p className="portal-payment-note">{txt("Fanmi an peye nan lekòl la oswa nan bank; administrasyon an antre enfòmasyon fich fizik la sèlman apre verifikasyon.")}</p>{payments.length ? <div className="portal-record-list">{payments.slice().sort((a, b) => b.paidOn.localeCompare(a.paidOn)).map((payment) => <div className="portal-record-row" key={payment.id}><span>{dateLabel(payment.paidOn, language)} · {txt(payment.method)}</span><strong>{money(payment.amount)}</strong><small>{payment.reference}</small></div>)}</div> : <p className="portal-empty">{txt("Pa gen peman ki anrejistre pou kounye a.")}</p>}</section>
         </article>;
       })}</div>}
+      {portal?.access === "parent" && <ParentFeedbackForm />}
       {portal?.access === "student" && <article className="portal-student-card"><span className="portal-child-avatar">{portal.student.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><div><span className="eyebrow">{txt("Klas pa ou")}</span><h2>{txt(portal.student.className)}</h2><p>{portal.student.name}</p></div><ClassSummary summary={portal.classSummary} id="student-class-summary" /><div className="portal-privacy-note"><ShieldCheck size={18} /><p>{txt("Pou pwoteje tout elèv yo, portal sa a pa montre laj, nòt, prezans, frè oswa non lòt timoun.")}</p></div></article>}
       <footer className="portal-footer"><span>{txt("Collège Évangélique Baptiste de Beaumont")}</span><span>{txt("Pou kesyon sou aksè, kontakte administrasyon lekòl la.")} · <a href="mailto:bijouxroosevelt0@gmail.com">bijouxroosevelt0@gmail.com</a> · <a href="tel:+50936278271">+50936278271 / 32170837</a></span></footer>
     </section>

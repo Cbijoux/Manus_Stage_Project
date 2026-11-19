@@ -1,6 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { protectedProcedure } from "./_core/trpc";
+import { protectedProcedure, publicProcedure } from "./_core/trpc";
 import { schoolAdminProcedure, router } from "./_core/trpc";
 import * as school from "./school";
 import { paymentSchema } from "./schoolValidation";
@@ -82,10 +82,43 @@ const staffSchema = z.object({
   phone: z.string().max(48),
   department: z.string().max(160),
 });
+const galleryUploadSchema = z.object({
+  title: nonEmpty(160),
+  caption: z.string().trim().max(500),
+  imageBase64: z.string().min(1).max(4_194_304),
+  mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+  consentConfirmed: z.literal(true),
+});
 
 export const schoolRouter = router({
+  gallery: router({
+    publicList: publicProcedure.query(() => school.getPublicGallery()),
+  }),
   admin: router({
     getData: schoolAdminProcedure.query(() => school.getAdminData()),
+    galleryList: schoolAdminProcedure.query(() => school.getAdminGallery()),
+    uploadGalleryPhoto: schoolAdminProcedure
+      .input(galleryUploadSchema)
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email)
+          throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
+        return school.uploadGalleryPhoto({ ...input, adminEmail: ctx.user.email });
+      }),
+    setGalleryStatus: schoolAdminProcedure
+      .input(z.object({ id: idSchema, status: z.enum(["pending", "approved", "hidden"]) }))
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email)
+          throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
+        return school.setGalleryStatus(input.id, input.status, ctx.user.email);
+      }),
+    feedbackList: schoolAdminProcedure.query(() => school.getParentFeedbackForAdmin()),
+    markFeedbackReviewed: schoolAdminProcedure
+      .input(z.object({ id: idSchema }))
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email)
+          throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
+        return school.markParentFeedbackReviewed(input.id, ctx.user.email);
+      }),
     saveStudent: schoolAdminProcedure
       .input(z.object({ id: idSchema.optional(), student: studentSchema }))
       .mutation(({ input }) =>
@@ -135,5 +168,8 @@ export const schoolRouter = router({
         });
       return school.getPortalData(ctx.user.email);
     }),
+    submitFeedback: protectedProcedure
+      .input(z.object({ body: z.string().trim().min(20).max(2000) }))
+      .mutation(({ ctx, input }) => school.submitParentFeedback(ctx.user.email, input.body)),
   }),
 });

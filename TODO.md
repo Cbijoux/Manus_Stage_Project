@@ -4,9 +4,27 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 
 ## Mak ak enfòmasyon lekòl — Fèt
 - Logo ofisyèl itilizatè a bay la parèt ak non konplè **Collège Évangélique Baptiste de Beaumont (CEBB)**.
-- Fich orijinal logo a konsève san chanjman; vèsyon rezolisyon wo li parèt nan antèt login, admin ak portal fanmi an pou anblèm nan pi lizib.
+- Fich orijinal logo a konsève san chanjman. Nouvo anblèm dijital la kenbe fòm so a ak liv, flanbo ak branch loriye yo, retire ansyen non **Simon-Caves**, epi mak wordmark la ekri **Collège Évangélique Baptiste de Beaumont** ak sigle **CEBB** an tipografi egzak.
 - Lekòl la se nan Beaumont; Direktè a se **BIJOUX Roosevelt**, imèl **bijouxroosevelt0@gmail.com**, telefòn **+50936278271 / 32170837**; administratè lekòl la se **Jonas BEAUZILE**.
 - Paj la reponn byen sou òdinatè ak telefòn.
+
+## Administratè lekòl — Fèt
+- Kenbe BIJOUX Roosevelt (`bijouxroosevelt0@gmail.com`) kòm administratè ki deja otorize, epi ajoute `bijouxchrisling63@gmail.com` kòm yon lòt administratè; pa retire premye kont lan.
+- Verifye aksè sou sèvè a atravè imèl OAuth ki otorize yo; pa bay okenn moun aksè admin paske `users.role` oswa yon bouton frontend deklare sa.
+- Aksè admin nan UI a idantifye kont aktyèl la; dezyèm kont lan parèt kòm administratè, pa kòm direktè. Tès allowlist yo pase.
+
+## Galri foto elèv — Fèt pou revizyon
+- Bay admin yo yon espas pou telechaje foto ki apwouve pou galri CEBB la; pa mete okenn foto, non oswa enfòmasyon elèv fo.
+- Anvan telechajman, admin lan dwe konfime gen konsantman ekri responsab legal la; tout foto nouvo yo kòmanse an atant, epi sèlman admin kapab apwouve oswa kache yo.
+- Galri piblik la ret vid jiskaske foto a gen konsantman konfime epi yon admin apwouve li; API piblik la pa dwe retounen foto an atant/kache oswa enfòmasyon kont admin.
+- Valide kalite imaj sou sèvè a: PNG/JPEG/WebP jiska 3 MiB, 6,000 px pa bò ak 12 megapiksèl; retire metadata sipòte yo epi refize imaj anime/dimansyon depase. Retounen lyen foto pou galri a sèlman apre apwobasyon. Kache yon foto pa dwe deklare objè depo a efase si depo a pa bay efasman.
+- Migration aditif `0003_lying_toro.sql` kreye sèlman tab `school_gallery` ak `parent_feedback` ansanm ak endèks yo; li aplike epi tab yo verifye. Pa gen done elèv, fidbak oswa foto antre nan tès la.
+
+## Fidbak paran — Fèt pou revizyon
+- Paran otantifye ki gen imèl verifye sou dosye CEBB omwen yon pitit kapab soumèt fidbak sou lekòl la.
+- Verifye wòl paran an sou sèvè a; pa kite elèv, kont ki pa lye, oswa moun ki pa konekte soumèt fidbak paran.
+- Fidbak la rete prive nan bwat administratè yo; lòt paran ak vizitè piblik pa ka li li. Pa pibliye temwayaj san pèmisyon apa.
+- Tèks la limite a 20–2,000 karaktè; limit 3 mesaj/24 èdtan la verifye nan yon transaction ki fè lock dosye responsab la anvan li konte/sove, pou demann konkiran pa depase plafon an.
 
 ## Aksè pa wòl ak vi prive — An pwogrè
 - Sèvi ak login Manus OAuth ki deja nan pwojè a; paran yo ka kreye pwòp kont yo; baz done pataje MySQL la se sèl sous done akademik.

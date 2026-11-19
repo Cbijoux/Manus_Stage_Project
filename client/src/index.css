@@ -758,3 +758,93 @@ html, body { background: var(--canvas); }
   .access-module-card strong { font-size: 7px; }
   .portal-actions .button { padding: 0 6px; }
 }
+
+
+/* CEBB student gallery and private parent feedback */
+.school-media-page, .school-feedback-page { display: grid; gap: 20px; }
+.school-media-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.school-media-heading h2 { margin: 0; color: #233b32; font: 750 clamp(22px, 2vw, 29px)/1.2 "Manrope", sans-serif; letter-spacing: -.7px; }
+.school-media-heading p { max-width: 760px; margin: 8px 0 0; color: #77877f; font-size: 12px; line-height: 1.65; }
+.school-media-heading > a { flex: none; }
+.school-upload-form, .feedback-admin-list { padding: 20px 22px; }
+.school-upload-form .panel-heading { margin-bottom: 18px; }
+.school-upload-form .panel-heading h3, .feedback-admin-list .panel-heading h3, .gallery-admin-list .panel-heading h3 { margin: 0; color: #2b4037; font: 700 17px/1.3 "Manrope", sans-serif; }
+.school-upload-form .panel-heading p, .gallery-admin-list .panel-heading p { margin: 5px 0 0; color: #87948e; font-size: 11px; line-height: 1.5; }
+.school-upload-form .field-hint { display: block; margin-top: 5px; }
+.consent-check { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid #dcebe2; border-radius: 10px; background: #f5faf7; }
+.consent-check input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; accent-color: #176b55; }
+.consent-check > span { display: grid; gap: 4px; flex: 1; }
+.consent-check strong { color: #365246; font-size: 11px; line-height: 1.5; }
+.consent-check small { color: #71837a; font-size: 10px; line-height: 1.5; }
+.consent-check > svg { flex: none; color: #348064; }
+.gallery-admin-list { display: grid; gap: 14px; }
+.gallery-admin-list > .panel-heading { margin: 0 2px; }
+.gallery-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 15px; }
+.gallery-admin-card { overflow: hidden; }
+.gallery-admin-card > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #edf2ef; }
+.gallery-admin-copy { display: grid; gap: 8px; padding: 14px; }
+.gallery-admin-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.gallery-admin-title > strong { color: #2e4339; font-size: 13px; line-height: 1.4; }
+.gallery-admin-copy > p { margin: 0; color: #66786f; font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gallery-admin-copy > small { color: #829088; font-size: 9px; line-height: 1.45; overflow-wrap: anywhere; }
+.gallery-admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 3px; }
+.gallery-hidden-note, .privacy-mark { display: inline-flex; align-items: center; gap: 6px; color: #60756b; font-size: 10px; }
+.privacy-mark { flex: none; padding: 8px 10px; border: 1px solid #dcebe2; border-radius: 8px; color: #24644e; background: #f1f8f4; font-weight: 650; }
+.feedback-admin-list { display: grid; gap: 14px; }
+.feedback-admin-items { display: grid; gap: 10px; }
+.feedback-admin-item { padding: 15px; border: 1px solid #e7eeea; border-radius: 10px; background: #fff; }
+.feedback-admin-item.feedback-new { border-color: #d5e7dd; background: #f8fbf9; }
+.feedback-admin-meta, .feedback-admin-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.feedback-sender { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: #3b6654; }
+.feedback-sender strong { overflow-wrap: anywhere; color: #385448; font-size: 11px; }
+.feedback-admin-item > p { margin: 13px 0; color: #374a40; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.feedback-admin-foot time { color: #85928b; font-size: 10px; }
+.family-feedback { margin-top: 20px; padding: 20px; }
+.family-feedback .portal-section-heading { margin-bottom: 15px; }
+.family-feedback-form { display: grid; gap: 12px; }
+.family-feedback-form textarea { min-height: 108px; resize: vertical; line-height: 1.55; }
+.family-feedback-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.family-feedback-foot > small { color: #829088; font-size: 10px; }
+.feedback-success { margin: 0; color: #23664c; font-size: 11px; }
+.inline-error { padding: 14px; border-radius: 8px; color: #9a5148; background: #fff2f0; font-size: 11px; }
+.access-gallery-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: #176b55; font-size: 11px; font-weight: 650; text-decoration: none; }
+.access-gallery-link:hover { color: #104b3d; text-decoration: underline; }
+.public-gallery-shell { min-height: 100vh; color: #243a31; background: #f5f7f6; }
+.public-gallery-nav { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 74px; padding: 10px max(24px, calc((100vw - 1120px) / 2)); border-bottom: 1px solid #e6ece8; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+.public-gallery-nav > div { display: flex; align-items: center; gap: 9px; }
+.public-gallery-brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: inherit; text-decoration: none; }
+.public-gallery-brand img { width: 37px; height: 42px; object-fit: contain; }
+.public-gallery-brand span { display: grid; gap: 3px; min-width: 0; }
+.public-gallery-brand strong { color: #193f33; font-size: 12px; line-height: 1.3; }
+.public-gallery-brand small { color: #829189; font-size: 9px; letter-spacing: .4px; }
+.public-gallery-content { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 46px 0 25px; }
+.public-gallery-content h1 { margin: 0; color: #203c31; font: 800 clamp(28px, 4vw, 42px)/1.12 "Manrope", sans-serif; letter-spacing: -1.2px; }
+.public-gallery-intro { max-width: 720px; margin: 12px 0 20px; color: #6e8077; font-size: 13px; line-height: 1.7; }
+.public-gallery-privacy { display: flex; align-items: flex-start; gap: 10px; max-width: 820px; margin-bottom: 26px; padding: 13px 15px; border: 1px solid #dcebe2; border-radius: 10px; color: #436555; background: #f2f8f4; font-size: 11px; line-height: 1.55; }
+.public-gallery-privacy svg { flex: none; color: #327958; }
+.public-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; }
+.public-gallery-card { overflow: hidden; border: 1px solid #e6ece8; border-radius: 14px; background: white; box-shadow: 0 4px 16px rgba(27,58,42,.035); }
+.public-gallery-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #edf2ef; }
+.public-gallery-card > div { padding: 13px 15px 16px; }
+.public-gallery-card h2 { margin: 0; color: #2b4639; font: 700 15px/1.35 "Manrope", sans-serif; }
+.public-gallery-card p { margin: 7px 0 0; color: #728279; font-size: 11px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.public-gallery-empty { display: grid; justify-items: center; gap: 10px; max-width: 600px; margin: 38px auto; padding: 34px 24px; border: 1px dashed #d5e1da; border-radius: 14px; color: #62806f; background: rgba(255,255,255,.75); text-align: center; }
+.public-gallery-empty > strong { color: #38584a; font-size: 14px; }
+.public-gallery-empty > p { margin: 0; color: #7f8d85; font-size: 11px; line-height: 1.65; }
+.public-gallery-footer { margin-top: 45px; padding-top: 17px; border-top: 1px solid #e4ebe7; color: #8a9690; font-size: 10px; }
+
+@media (max-width: 720px) {
+  .school-media-heading { flex-direction: column; }
+  .school-upload-form, .feedback-admin-list { padding: 16px; }
+  .gallery-admin-grid, .public-gallery-grid { grid-template-columns: 1fr; }
+  .family-feedback { padding: 16px; }
+  .family-feedback-foot { align-items: flex-start; flex-direction: column; }
+  .public-gallery-nav { padding: 9px 14px; }
+  .public-gallery-brand strong { max-width: 205px; font-size: 10px; }
+  .public-gallery-brand img { width: 31px; height: 36px; }
+  .public-gallery-nav > div { gap: 6px; }
+  .public-gallery-nav > div .button { min-height: 32px; padding: 0 8px; font-size: 9px; }
+  .public-gallery-content { width: calc(100% - 28px); padding-top: 31px; }
+  .public-gallery-content h1 { font-size: 30px; }
+  .feedback-admin-meta { align-items: flex-start; }
+}

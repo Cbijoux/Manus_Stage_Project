@@ -150,6 +150,56 @@ export const schoolStaff = mysqlTable("school_staff", {
   department: varchar("department", { length: 160 }).notNull().default(""),
 });
 
+export const schoolGallery = mysqlTable(
+  "school_gallery",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    title: varchar("title", { length: 160 }).notNull(),
+    caption: text("caption").notNull(),
+    imageKey: varchar("imageKey", { length: 512 }).notNull(),
+    consentConfirmed: boolean("consentConfirmed").notNull().default(false),
+    consentConfirmedByEmail: varchar("consentConfirmedByEmail", {
+      length: 320,
+    }).notNull(),
+    consentConfirmedAt: timestamp("consentConfirmedAt").defaultNow().notNull(),
+    status: mysqlEnum("status", ["pending", "approved", "hidden"])
+      .notNull()
+      .default("pending"),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    approvedByEmail: varchar("approvedByEmail", { length: 320 }),
+    approvedAt: timestamp("approvedAt"),
+  },
+  table => ({
+    visibilityIdx: index("school_gallery_visibility_idx").on(
+      table.status,
+      table.consentConfirmed,
+      table.createdAt
+    ),
+  })
+);
+
+export const parentFeedback = mysqlTable(
+  "parent_feedback",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    parentEmail: varchar("parentEmail", { length: 320 }).notNull(),
+    body: text("body").notNull(),
+    status: mysqlEnum("status", ["submitted", "reviewed"])
+      .notNull()
+      .default("submitted"),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    reviewedByEmail: varchar("reviewedByEmail", { length: 320 }),
+    reviewedAt: timestamp("reviewedAt"),
+  },
+  table => ({
+    parentStatusIdx: index("parent_feedback_parent_status_idx").on(
+      table.parentEmail,
+      table.status,
+      table.createdAt
+    ),
+  })
+);
+
 export type Department = typeof departments.$inferSelect;
 export type SchoolClass = typeof schoolClasses.$inferSelect;
 export type Student = typeof students.$inferSelect;
@@ -157,3 +207,5 @@ export type Attendance = typeof attendance.$inferSelect;
 export type Grade = typeof grades.$inferSelect;
 export type Payment = typeof payments.$inferSelect;
 export type SchoolStaff = typeof schoolStaff.$inferSelect;
+export type SchoolGalleryItem = typeof schoolGallery.$inferSelect;
+export type ParentFeedback = typeof parentFeedback.$inferSelect;

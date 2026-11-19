@@ -20,9 +20,11 @@ import {
   Download,
   FileSpreadsheet,
   GraduationCap,
+  Image,
   Layers3,
   LayoutDashboard,
   Menu,
+  MessageSquareText,
   MoreHorizontal,
   NotebookPen,
   Plus,
@@ -37,6 +39,8 @@ import {
 import { toast } from "sonner";
 import StudentForm from "@/components/school/StudentForm";
 import StaffForm from "@/components/school/StaffForm";
+import ParentFeedbackAdmin from "@/components/school/ParentFeedbackAdmin";
+import SchoolGalleryAdmin from "@/components/school/SchoolGalleryAdmin";
 import { fromFrench, LanguageContext, tr, useLanguage, type Language } from "@/lib/language";
 import {
   today,
@@ -53,7 +57,7 @@ import {
 } from "@/lib/school-data";
 import { trpc } from "@/lib/trpc";
 
-type PageId = "overview" | "students" | "classes" | "attendance" | "grades" | "payments" | "staff";
+type PageId = "overview" | "students" | "classes" | "attendance" | "grades" | "payments" | "staff" | "gallery" | "feedback";
 type ModalId = "student" | "class" | "department" | "grade" | "payment" | "staff" | null;
 
 const navigation: { id: PageId; label: string; icon: LucideIcon }[] = [
@@ -64,6 +68,8 @@ const navigation: { id: PageId; label: string; icon: LucideIcon }[] = [
   { id: "grades", label: "Nòt ak rezilta", icon: NotebookPen },
   { id: "payments", label: "Peman ak frè", icon: WalletCards },
   { id: "staff", label: "Pèsonèl", icon: UsersRound },
+  { id: "gallery", label: "Galri foto", icon: Image },
+  { id: "feedback", label: "Fidbak paran prive", icon: MessageSquareText },
 ];
 
 const titles: Record<PageId, { title: string; subtitle: string }> = {
@@ -74,6 +80,8 @@ const titles: Record<PageId, { title: string; subtitle: string }> = {
   grades: { title: "Nòt ak rezilta", subtitle: "Swiv pwogrè akademik selon elèv, klas ak matyè." },
   payments: { title: "Peman ak frè", subtitle: "Gade resi ki antre ak balans ki poko regle." },
   staff: { title: "Pèsonèl", subtitle: "Jere dosye pèsonèl administratif ak akademik lekòl la." },
+  gallery: { title: "Galri foto", subtitle: "Telechaje ak modere foto sèlman apre konfimasyon konsantman ekri." },
+  feedback: { title: "Fidbak paran prive", subtitle: "Li mesaj paran verifye yo nan bwat admin prive a." },
 };
 
 const money = (value: number) => `${Math.round(value).toLocaleString("fr-FR")} Gdes`;
@@ -206,7 +214,7 @@ function PaymentForm({ students, payments, initialStudentId, onSave, onCancel }:
   </form>;
 }
 
-export default function Home() {
+export default function Home({ currentAdminEmail }: { currentAdminEmail: string }) {
   const schoolQuery = trpc.school.admin.getData.useQuery();
   const data: SchoolData = schoolQuery.data ?? { students: [], classes: [], departments: [], attendance: [], grades: [], payments: [], staff: [] };
   const utils = trpc.useUtils();
@@ -454,7 +462,7 @@ export default function Home() {
   return (
     <LanguageContext.Provider value={language}><div className="app-shell">
       <aside className={`sidebar${mobileMenuOpen ? " sidebar-mobile-open" : ""}`}>
-        <div className="brand-lockup"><img className="brand-seal" src="/cebb-logo-enhanced.png" alt="Logo officiel CEBB" /><span className="brand-word">EduKont<small>CEBB · BEAUMONT</small></span><button className="mobile-close icon-button" aria-label={txt("Fèmen meni an")} onClick={() => setMobileMenuOpen(false)}><X size={19} /></button></div>
+        <div className="brand-lockup"><img className="brand-seal" src="/cebb-crest-digitized.png" alt="Emblème numérique CEBB" /><span className="brand-word">EduKont<small>CEBB · BEAUMONT</small></span><button className="mobile-close icon-button" aria-label={txt("Fèmen meni an")} onClick={() => setMobileMenuOpen(false)}><X size={19} /></button></div>
         <div className="school-switch"><span className="school-switch-copy"><strong>Collège Évangélique Baptiste de Beaumont (CEBB)</strong><small>{txt("Beaumont, Ayiti")}</small></span></div>
         <div className="nav-caption">{txt("ESPAS TRAVAY")}</div>
         <nav className="side-nav" aria-label={txt("Navigasyon prensipal")}>
@@ -463,7 +471,7 @@ export default function Home() {
         <div className="sidebar-divider" />
         <div className="nav-caption">{txt("SOUTYEN")}</div>
         <button className="nav-link help-link" onClick={() => toast(txt("Kontakte administrasyon CEBB pou asistans."))}><AlertCircle size={18} /><span>{txt("Sant èd")}</span><span className="help-badge">?</span></button>
-        <div className="sidebar-bottom"><div className="semester-card"><div className="semester-top"><span className="semester-indicator" />{txt("Dosye lekòl yo")}</div><strong>{data.students.length} {txt("elèv")}</strong><small>{data.classes.length} {txt("klas")} · {data.departments.length} {txt("depatman")}</small></div><button className="admin-profile" onClick={() => goToPage("staff")}><span className="admin-avatar">BR</span><span><strong>BIJOUX Roosevelt</strong><small>{txt("Direktè CEBB")}</small></span><MoreHorizontal size={18} /></button></div>
+        <div className="sidebar-bottom"><div className="semester-card"><div className="semester-top"><span className="semester-indicator" />{txt("Dosye lekòl yo")}</div><strong>{data.students.length} {txt("elèv")}</strong><small>{data.classes.length} {txt("klas")} · {data.departments.length} {txt("depatman")}</small></div><button className="admin-profile" onClick={() => goToPage("staff")}><span className="admin-avatar">{currentAdminEmail === "bijouxroosevelt0@gmail.com" ? "BR" : "CA"}</span><span><strong>{currentAdminEmail === "bijouxroosevelt0@gmail.com" ? "BIJOUX Roosevelt" : currentAdminEmail}</strong><small>{txt(currentAdminEmail === "bijouxroosevelt0@gmail.com" ? "Direktè CEBB" : "Administratè CEBB")}</small></span><MoreHorizontal size={18} /></button></div>
       </aside>
 
       <main className="main-area">
@@ -472,7 +480,7 @@ export default function Home() {
           <div className="breadcrumb"><span>EduKont</span><ChevronRight size={14} /><strong>{txt(currentTitle.title)}</strong></div>
         <div className="topbar-actions"><button className="language-toggle" type="button" aria-label={txt(language === "ht" ? "Passer en français" : "Chanje pou kreyòl ayisyen")} onClick={() => setLanguage((current) => current === "ht" ? "fr" : "ht")}><span>{language === "ht" ? "FR" : "HT"}</span>{language === "ht" ? "Français" : "Kreyòl"}</button><div className="global-search"><Search size={17} /><input value={search} onFocus={() => setShowSearchResults(true)} onChange={(event) => { setSearch(event.target.value); setShowSearchResults(true); }} placeholder={txt("Chèche elèv, klas...")} aria-label={txt("Chèche elèv oswa klas")} />{search && <button aria-label={txt("Efase rechèch la")} onClick={() => { setSearch(""); setShowSearchResults(false); }}><X size={14} /></button>}
             {showSearchResults && search.trim() && <div className="search-popover">{matchedStudents.length ? matchedStudents.map((student, index) => <button key={student.id} onMouseDown={(event) => event.preventDefault()} onClick={() => { setDetailStudentId(student.id); setSearch(""); setShowSearchResults(false); }}><StudentAvatar name={student.name} seed={index} size="small" /><span><strong>{student.name}</strong><small>{schoolClassName(student)} · {student.id.toUpperCase().slice(0, 10)}</small></span><ChevronRight size={15} /></button>) : <p>{txt("Pa gen elèv ki koresponn ak rechèch sa a.")}</p>}</div>}
-          </div><button className="top-icon-button" aria-label={txt("Notifikasyon")} onClick={() => toast(txt("Pa gen nouvo notifikasyon pou kounye a."))}><span className="notification-dot" /><span className="bell-glyph">●</span><span className="sr-only">{txt("Notifikasyon")}</span><svg className="bell-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg></button><div className="topbar-user"><span className="admin-avatar">BR</span><ChevronDown size={14} /></div></div>
+          </div><button className="top-icon-button" aria-label={txt("Notifikasyon")} onClick={() => toast(txt("Pa gen nouvo notifikasyon pou kounye a."))}><span className="notification-dot" /><span className="bell-glyph">●</span><span className="sr-only">{txt("Notifikasyon")}</span><svg className="bell-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg></button><div className="topbar-user"><span className="admin-avatar">{currentAdminEmail === "bijouxroosevelt0@gmail.com" ? "BR" : "CA"}</span><ChevronDown size={14} /></div></div>
         </header>
         <div className="mobile-nav-strip">{navigation.map(({ id, label, icon: Icon }) => <button key={id} className={page === id ? "mobile-nav-active" : ""} onClick={() => goToPage(id)}><Icon size={16} />{txt(label)}</button>)}</div>
         <div className="page-content" onClick={() => { if (showSearchResults) setShowSearchResults(false); }}>
@@ -484,6 +492,8 @@ export default function Home() {
           {page === "grades" && renderGrades()}
           {page === "payments" && renderPayments()}
           {page === "staff" && renderStaff()}
+          {page === "gallery" && <SchoolGalleryAdmin />}
+          {page === "feedback" && <ParentFeedbackAdmin />}
           <footer className="page-footer"><span>{txt("© EduKont · Administrasyon akademik")}</span><span><span className="privacy-dot" />{txt("Done akademik prive · Aksè administratè sèlman")}</span></footer>
           </>}
         </div>

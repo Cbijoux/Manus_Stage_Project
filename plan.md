@@ -4,9 +4,9 @@
 
 EduKont se yon sistèm administratif pou yon sèl lekòl: **Collège Évangélique Baptiste de Beaumont (CEBB)**. Li dwe sèvi an kreyòl ayisyen ak franse. Li kouvri enskripsyon ak dosye elèv, klas depi Kindergarten rive NS4, prezans, nòt, peman/frè, ak anyè pèsonèl lekòl la. Li montre logo ofisyèl itilizatè a bay la, non lekòl la, adrès Beaumont, ak kontak direktè ak administratè a.
 
-Itilizatè a otorize baz done pataje pwojè a ansanm ak login pwoteje. Done lekòl yo dwe soti nan MySQL managed DB atravè API tRPC sou sèvè a, pa nan `localStorage`. Login lan sèvi ak Manus OAuth ki deja nan pwojè a; paran yo ka kreye pwòp kont Manus yo oswa konekte. Kreye kont pou kont li pa bay aksè ak okenn dosye lekòl. Aksè a separe pa wòl: administratè lekòl la jere tout bagay; paran konekte a wè dosye pitit pa li sèlman; elèv konekte a wè rezime klas ki pa idantifye lòt timoun. Pa gen aksè done piblik oswa pa default.
+Itilizatè a otorize baz done pataje pwojè a ansanm ak login pwoteje. Done lekòl yo dwe soti nan MySQL managed DB atravè API tRPC sou sèvè a, pa nan `localStorage`. Login lan sèvi ak Manus OAuth ki deja nan pwojè a; paran yo ka kreye pwòp kont Manus yo oswa konekte. Kreye kont pou kont li pa bay aksè ak okenn dosye lekòl. Aksè a separe pa wòl: administratè lekòl la jere tout bagay; paran konekte a wè dosye pitit pa li sèlman; elèv konekte a wè rezime klas ki pa idantifye lòt timoun. Sèl done piblik yo se foto galri ki gen konsantman konfime epi administrasyon an apwouve.
 
-Imèl administratè inisyal la se imèl direktè itilizatè a bay la (`bijouxroosevelt0@gmail.com`). Kont paran an dwe matche ak yon imèl responsab ki asosye ak fich elèv la; kont elèv la dwe matche ak imèl elèv nan pwòp fich li. Paran ka kreye kont yo anvan oswa apre lekòl antre dosye a; jiskaske imèl la koresponn ak fich la, sistèm nan pa montre dosye prive. Si pa gen korespondans, aksè done refize. Elèv demo ki te deja nan browser la pa antre nan baz done. Pa mete non, kontak, prezans, nòt oswa peman elèv envante nan DB pataje a. Klas yo kòmanse san elèv; sèlman nivo klas debaz ak enfòmasyon lidèchip itilizatè a bay kapab seed kòm done inisyal.
+De administratè lekòl yo se imèl direktè a (`bijouxroosevelt0@gmail.com`) ak `bijouxchrisling63@gmail.com`; pa ranplase direktè a. Kont paran an dwe matche ak yon imèl responsab ki asosye ak fich elèv la; kont elèv la dwe matche ak imèl elèv nan pwòp fich li. Paran ka kreye kont yo anvan oswa apre lekòl antre dosye a; jiskaske imèl la koresponn ak fich la, sistèm nan pa montre dosye prive. Si pa gen korespondans, aksè done refize. Elèv demo ki te deja nan browser la pa antre nan baz done. Pa mete non, kontak, prezans, nòt oswa peman elèv envante nan DB pataje a. Klas yo kòmanse san elèv; sèlman nivo klas debaz ak enfòmasyon lidèchip itilizatè a bay kapab seed kòm done inisyal.
 
 Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations dwe aditif, epi okenn tès pa dwe efase ni ranplase done itilizatè.
 
@@ -25,7 +25,8 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 ## Estrikti pwojè
 
 - `client/src/pages/Home.tsx`: dashboard CEBB pou administratè, navigasyon, rechèch ak aksyon yo; pa dwe sèvi ak fo done elèv oswa sove dosye lekòl nan `localStorage`.
-- `client/src/pages/Access.tsx` ak `FamilyPortal.tsx`: Manus OAuth login/enskripsyon, pòt aksè admin/paran/elèv, ak ekran ki aplike vi prive.
+- `client/src/pages/Access.tsx` ak `FamilyPortal.tsx`: Manus OAuth login/enskripsyon, pòt aksè admin/paran/elèv, galri piblik sèlman pou foto apwouve, ak fòm fidbak paran prive.
+- `client/src/components/school/SchoolGalleryAdmin.tsx` ak `ParentFeedbackAdmin.tsx`: jesyon admin pou telechajman/moderasyon foto ak bwat resepsyon fidbak prive.
 - `client/src/components/school/StudentForm.tsx`: fòm admin pou enskripsyon/modifikasyon, enkli enfòmasyon responsab elèv la pou lyen aksè paran.
 - `client/src/components/school/StaffForm.tsx`: fòm anyè pèsonèl pou admin.
 - `client/src/lib/school-data.ts`: tip pataje ak ti fonksyon dat/ID sèlman; pa dwe kreye oswa li fo dosye lekòl lokal.
@@ -35,16 +36,24 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 - `drizzle/`: migrations aditif ak seed yon sèl fwa pou klas debaz yo ak de fonksyonè CEBB yo; pa seed elèv, prezans, nòt oswa peman demo.
 - `client/src/index.css`: vizyèl mak la ak layout ki adapte desktop/mobil.
 - `client/public/cebb-logo.png`: logo lekòl itilizatè a bay.
-- `client/public/cebb-logo-enhanced.png`: vèsyon rezolisyon wo ki itilize nan entèfas la; fich orijinal la rete san chanjman.
-- `client/public/manus-routes.json`: manifest wout aplikasyon an; paj prensipal la se `/`.
+- `client/public/cebb-logo-enhanced.png`: ansyen vèsyon rezolisyon wo pou referans; fich orijinal la rete san chanjman.
+- `client/public/cebb-crest-digitized.png`: anblèm dijital san tèks kote ansyen non Simon-Caves la pa parèt ankò.
+- `client/public/cebb-logo-lockup.png` ak `design/cebb-logo-lockup.html`: lockup transparan ak non egzak **Collège Évangélique Baptiste de Beaumont** ak sigle **CEBB**, ak layout sous editab.
+- `client/public/manus-routes.json`: manifest wout aplikasyon an; paj prensipal la se `/` epi galri piblik la se `/galri`.
 
 ## Aksè ak done
 
-Sèvi ak Manus OAuth ki egziste a epi konsève cookie aplikasyon `webdev_app_session` ak anviwònman `SameSite=None; Secure` pou Preview iframe la. Sèvè a verifye idantite; admin endpoints egzije kont ki matche ak imèl direktè otorize a. Paran endpoints chèche dosye atravè `guardianEmail` ki matche imèl OAuth la, epi yo retounen sèlman pitit ki lye ak paran sa a plis estatistik klas agregate. Student endpoints matche imèl konekte a ak dosye elèv la, epi yo retounen klas ak rezime agregate sèlman. Pa retounen okenn dosye lòt elèv bay parent/student; pa sèvi ak frontend hiding kòm sèl sekirite. Pa gen endpoint lekòl piblik.
+Sèvi ak Manus OAuth ki egziste a epi konsève cookie aplikasyon `webdev_app_session` ak anviwònman `SameSite=None; Secure` pou Preview iframe la. Sèvè a verifye idantite; admin endpoints egzije kont ki matche egzakteman ak youn nan de imèl admin lekòl otorize yo. Paran endpoints chèche dosye atravè `guardianEmail` ki matche imèl OAuth la, epi yo retounen sèlman pitit ki lye ak paran sa a plis estatistik klas agregate. Student endpoints matche imèl konekte a ak dosye elèv la, epi yo retounen klas ak rezime agregate sèlman. Pa retounen okenn dosye lòt elèv bay parent/student; pa sèvi ak frontend hiding kòm sèl sekirite. Sèl endpoint piblik ki gen rapò ak done lekòl se lis foto ki make apwouve epi ki gen konsantman konfime; fidbak paran ak galri an atant/kache rete prive.
 
 Yon kont paran ki fèk kreye pa kapab chèche oswa jwenn dosye pitit poukont li; sèlman match imèl ak `guardianEmail` administratè a antre nan fich elèv la bay aksè a. Laj/dat nesans, nòt, prezans ak peman rete dèyè pwosedi prive sou sèvè. Portal paran an ka montre done pitit paran sa a sèlman; portal elèv la pa montre laj, nòt oswa finans. Pa kalkile mwayèn nòt klas pou itilizatè ki pa admin. Dosye demo nan `localStorage` dwe sispann sèvi kòm data sistèm nan.
 
 Migrations yo dwe ajoute tab/kolòn san efase tab itilizatè ki la deja. Seed yo dwe determinis, egzekite yon sèl fwa, epi pa janm re-aplike valè pa default sou edit itilizatè. Baz done a pataje ant dev ak production; tout DDL ak ekriti konsidere kòm ekriti ki ka afekte production. Pa fè operasyon destriktif.
+
+### Galri ak fidbak
+
+`school_gallery` kenbe kle imaj, tit/lejand, konfimasyon konsantman legal responsab la, dat ak imèl admin ki konfime li, eta moderasyon (`pending`, `approved`, `hidden`) ak tras apwobasyon. Upload yo fèt sèlman nan pwosedi admin sou sèvè a; PNG/JPEG/WebP limite a 3 MiB, 6,000 px pou chak bò ak 12 megapiksèl, epi sanitizer la retire metadata epi refize imaj anime oswa dimansyon depase. Pa mete okenn foto elèv fo. Nouvo imaj la rete `pending`; lis piblik la retounen sèlman tit/lejand ak lyen tanporè pou foto ki gen konsantman konfime epi ki apwouve. Lyen yo siyen pou yon tan limite; bouton kache anpeche lyen nouvo, men pa pretann li efase objè depo a.
+
+`parent_feedback` mare soumèt la ak imèl paran ki otantifye a sèlman apre sèvè a verifye imèl sa a kòm responsab legal omwen yon dosye elèv epi wòl la pa anbig. Fòm nan gen limit longè 20–2,000 karaktè ak plafon 3 mesaj pou chak 24 èdtan; tranzaksyon an pran lock sou dosye responsab la anvan li konte epi sove, pou demann konkiran pa depase plafon an. Bwat resepsyon an se admin-only. Nan vèsyon sa a fidbak yo pa gen endpoint piblik ni mekanis piblikasyon; sa ta mande pèmisyon apa.
 
 ## Desizyon vizyèl
 
@@ -80,7 +89,7 @@ Portal paran an gen kategori/onglet rapid pou **Apèsi, Klas, Nòt, Prezans, Pem
 
 Pwototip sa a se yon vèsyon pou direksyon CEBB teste epi revize anvan nenpòt lansman piblik. Li deja gen login Manus pwoteje, espas admin pou dosye lekòl yo, portal paran/elèv ki limite ak dosye verifye yo, klas Kindergarten–NS4, prezans, nòt, rejis peman fizik, ak anyè pèsonèl. Li pa gen done elèv demonstrasyon; paj aksè a montre kategori san revele dosye prive. Otomatik piblikasyon rete etenn.
 
-Koneksyon OAuth Manus bay non, imèl ak ID kont men li pa bay drapo `email_verified`. Se poutèt sa administratè dwe konfime manyèlman imèl paran/elèv la sou dosye CEBB la anvan aksè prive; si imèl la chanje, apwobasyon an retire. Anplwaye ki nan anyè a poko gen wòl login operasyonèl nan pwototip aktyèl la; kounye a se sèlman imèl direktè otorize a ki ka antre nan zouti admin konplè a.
+Koneksyon OAuth Manus bay non, imèl ak ID kont men li pa bay drapo `email_verified`. Se poutèt sa administratè dwe konfime manyèlman imèl paran/elèv la sou dosye CEBB la anvan aksè prive; si imèl la chanje, apwobasyon an retire. De imèl ki otorize pou admin yo se `bijouxroosevelt0@gmail.com` (BIJOUX Roosevelt, direktè) ak `bijouxchrisling63@gmail.com` (dezyèm kont admin); dezyèm kont lan pa prezante kòm direktè. Anplwaye ki nan anyè a poko gen wòl login operasyonèl nan pwototip aktyèl la.
 
 ## Faz fonksyonèl pou lekòl la valide
 
