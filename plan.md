@@ -17,6 +17,9 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 - **Klas**: estrikti baz la se Kindergarten, 1re AF rive 9e AF, epi NS1 rive NS4; chak nivo gen yon plas nan DB. Lekòl la kapab ajoute seksyon/klas, lokal ak anseyan.
 - **Operasyon akademik**: prezans pa dat, nòt pa matyè/peryòd, ak peman/resi/balans dwe sove nan DB. Se sèlman admin ki ka chèche, modifye oswa wè dosye konplè tout timoun.
 - **Pèsonèl**: anyè pou ajoute/modifye non ak fonksyon pèsonèl lekòl la; ladan l enfòmasyon direktè ak administratè itilizatè a bay.
+- **Espas Administratè**: administratè prensipal ki otorize a gen tout aksè platfòm ki nesesè pou wè/enfòme tèt li sou done yo, ajoute/modifye/mete ajou/efase sa ki otorize, kontwole seksyon yo, epi jere kont direktè, pwofesè ak paran ansanm ak pèmisyon yo. Jere piblikasyon lekòl nan sistèm nan pa vle di pibliye sit la piblik; lansman/piblikasyon sit la toujou mande otorizasyon apa.
+- **Espas Enseignants**: pwofesè konekte ak kont pèsonèl; yo wè klas/matyè yo resevwa sèlman, antre nòt ak prezans/absans pou elèv responsab yo, mete ajou done akademik nan kad dwa yo, epi resevwa anons/kominikasyon direksyon.
+- **Kalandriye lekòl**: montre dat jounen an (jou, mwa, ane) ak lè aktyèl; li ajou otomatikman chak jou san entèvansyon admin. Administratè otorize ka ajoute/modifye evènman lekòl, reyinyon, egzamen ak lòt dat enpòtan.
 - **Aksè paran**: paran kreye pwòp kont yo atravè Manus OAuth; kont lan antre nan baz users la men li pa jwenn done otomatikman. Lè imèl login lan koresponn ak imèl responsab ki sou dosye a, paran an wè pitit pa li yo (laj, nòt, prezans, peman) ak rezime klas agregate. Li pa wè lòt timoun, laj yo, nòt yo, prezans oswa peman yo.
 - **Aksè elèv**: elèv ki konekte a ka wè non klas pa li ak rezime klas la sèlman; li pa jwenn laj, nòt, prezans, peman oswa idantite lòt elèv atravè portal la. Itilizasyon ki pi limite sa a chwazi pou pwoteje vi prive minè yo.
 - **Rezime klas pou itilizatè konekte**: kantite elèv ak distribisyon sèks nan klas la (fi/gason/pa espesifye) sèlman. Pa montre non, laj, nòt, balans, peman oswa mwayèn nòt lòt timoun; pa kalkile ni ekspoze mwayèn klas la.
@@ -29,11 +32,15 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 - `client/src/components/school/SchoolGalleryAdmin.tsx` ak `ParentFeedbackAdmin.tsx`: jesyon admin pou telechajman/moderasyon foto ak bwat resepsyon fidbak prive.
 - `client/src/components/school/StudentForm.tsx`: fòm admin pou enskripsyon/modifikasyon, enkli enfòmasyon responsab elèv la pou lyen aksè paran.
 - `client/src/components/school/StaffForm.tsx`: fòm anyè pèsonèl pou admin.
+- `client/src/components/school/TeacherWorkspace.tsx` (pou devlope): espas pwofesè ki limite ak klas/matyè admin bay, nòt, prezans, absans ak kominikasyon direksyon.
+- `client/src/components/school/SchoolCalendar.tsx` (pou devlope): dat/lè lokal ki kalkile otomatikman ak jesyon evènman lekòl la.
 - `client/src/lib/school-data.ts`: tip pataje ak ti fonksyon dat/ID sèlman; pa dwe kreye oswa li fo dosye lekòl lokal.
 - `client/src/lib/language.ts`: vokabilè aplikasyon an an kreyòl ayisyen/franse.
 - `server/routers.ts` ak nouvo route/service lekòl nan `server/`: API tRPC ak validation; tout chemen admin separe ak portal paran/elèv.
 - `server/db.ts` ak `drizzle/schema.ts`: MySQL/Drizzle, queries ak modèl done yo.
 - `drizzle/`: migrations aditif ak seed yon sèl fwa pou klas debaz yo ak de fonksyonè CEBB yo; pa seed elèv, prezans, nòt oswa peman demo.
+- `scripts/db-backup.ts` ak `scripts/db-backup-core.ts`: CLI operasyon sèlman pou snapshot bazdone konplè, chifreman, depo ak restore; pa gen endpoint backup/restore piblik.
+- `docs/backup-restore.md`: pwosedi administrasyon pou kenbe kle a, kouri backup, note kle objè a, restore nan bazdone vid, ak fè tès retablisman san manyen bazdone pataje.
 - `client/src/index.css`: vizyèl mak la ak layout ki adapte desktop/mobil.
 - `client/public/cebb-logo.png`: logo lekòl itilizatè a bay.
 - `client/public/cebb-logo-enhanced.png`: ansyen vèsyon rezolisyon wo pou referans; fich orijinal la rete san chanjman.
@@ -91,12 +98,20 @@ Pwototip sa a se yon vèsyon pou direksyon CEBB teste epi revize anvan nenpòt l
 
 Koneksyon OAuth Manus bay non, imèl ak ID kont men li pa bay drapo `email_verified`. Se poutèt sa administratè dwe konfime manyèlman imèl paran/elèv la sou dosye CEBB la anvan aksè prive; si imèl la chanje, apwobasyon an retire. De imèl ki otorize pou admin yo se `bijouxroosevelt0@gmail.com` (BIJOUX Roosevelt, direktè) ak `bijouxchrisling63@gmail.com` (dezyèm kont admin); dezyèm kont lan pa prezante kòm direktè. Anplwaye ki nan anyè a poko gen wòl login operasyonèl nan pwototip aktyèl la.
 
+## Sovgad ak retablisman bazdone
+
+Sovgad la se yon kòmand operasyon ki konekte ak MySQL atravè `DATABASE_URL`, pran yon snapshot `REPEATABLE READ` konsistan schema ak done tab debaz yo, epi chifre payload la ak AES-256-GCM ak kle ki sòti nan `EDUKONT_BACKUP_ENCRYPTION_KEY`. Li upload sèlman bytes chifre yo nan depo objè Manus anba yon kle inik. Kòmand lan dwe sispann si gen views, triggers, routines oswa events li pa ka sovgade, pou li pa bay enpresyon ke snapshot la konplè. Paske depo runtime lan pa bay listing oswa deletion, kòmand la rapòte kle objè a pou admin nan note li nan yon rejis prive apa; pa mete kle chifreman nan bazdone oswa nan Git.
+
+Restore la verifye host target la anvan download oswa koneksyon: sèlman `localhost`, `127.0.0.1` ak `::1` otorize pa default; nenpòt host remote mande flag apa `--authorize-remote-target` apre apwobasyon apa. Apre sa li telechaje snapshot pa kle objè a, verifye tag chifreman, fòma, schema fingerprint ak estrikti tab anvan ekzekite ekriti. Chak restore mande konfimasyon `--confirm-target` ki site ID snapshot ak non DB destinasyon an, epi default la aksepte sèlman yon bazdone destinasyon vid. Ranplasman bazdone ki deja gen tab mande switch separe `--replace-existing`; sa pa ranplase apwobasyon imen apa pou restore sou bazdone CEBB pataje a. Restore a sipòte FK ki refere nan menm tab la. Tès restorasyon fèt sou MariaDB localhost izole ak fixture sentetik sèlman; pa restore snapshot CEBB nan travay sa a.
+
+Pa gen listing/retention otomatik pou depo runtime. Frekans ak responsab backup regilye a bezwen CEBB chwazi; pa mete yon schedule oswa retire backup otomatik san desizyon lekòl la. Kounye a pa gen okenn demann pou pibliye aplikasyon an.
+
 ## Faz fonksyonèl pou lekòl la valide
 
 - **MVP pou itilizasyon entèn**: kont ak pèmisyon pa wòl; direksyon ak aksè konplè; sekretè pou enskripsyon/dosye dapre pèmisyon; pwofesè sèlman pou klas yo ba li, prezans ak nòt; kontab pou frè, peman ak resi. Verifikasyon wòl yo dwe fèt sou sèvè a, epi direksyon dwe kapab bay/retire aksè. Paran wè pwòp pitit yo sèlman; yo pa chanje prezans oswa nòt. Elèv pa jwenn done finansye oswa nòt.
 - **Fonksyon akademik pou finalize**: ane lekòl, kanè pa elèv ak peryòd, kalkil mwayèn ki fèt dapre règ CEBB apwouve, epi enprime/telechaje rapò. Pa montre mwayèn klas bay paran/elèv.
 - **Kominikasyon ak rapò**: anons lekòl pou paran, ak rapò direksyon sou prezans, rezilta, enskripsyon ak finans, avèk filtè/ekspòtasyon selon dwa aksè. Sekretè/pwofesè/kontab pa jwenn rapò ki pa nesesè pou travay yo.
-- **Sovgad ak restorasyon**: anvan itilizasyon reyèl, CEBB dwe chwazi responsab ak frekans sovgad, kenbe kopi an sekirite, epi fè yon tès restorasyon. Pa gen sèvis restore otomatik ki deja konstwi; pa reklame sa fèt jiskaske pwosedi a aplike epi teste.
+- **Sovgad ak restorasyon**: itilize snapshot operasyon AES-256-GCM nan depo objè; pwoteje kle a kòm secret, note kle objè a prive, epi teste restore sou bazdone izole. Anvan itilizasyon reyèl, CEBB dwe konfime responsab ak frekans sovgad; pa fè restore destriktif nan bazdone pataje san otorizasyon apa.
 
 ## Verifikasyon anvan lansman
 

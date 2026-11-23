@@ -72,16 +72,25 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 - Administrasyon an dwe verifye non lekòl la, so/logo ofisyèl la, adrès Beaumont, telefòn, imèl, non/tit direktè ak administratè, nivo Kindergarten–NS4, depatman, ane lekòl ak frè.
 - Pa antre dosye elèv reyèl jiskaske CEBB apwouve pwoteksyon vi prive, wòl ak pwosedi aksè yo; pa mete okenn fo dosye elèv nan baz pataje a.
 
-## Wòl anplwaye ak dwa aksè operasyonèl — Poko fini
-- Direksyon kapab jere kont, elèv, paran, pèsonèl, klas, ane lekòl ak pèmisyon; wè rapò jeneral epi revize aktivite enpòtan.
-- Pwofesè wè klas direksyon ba li yo sèlman; li antre prezans/nòt nan klas sa yo, san aksè ak finans oswa lòt klas.
+## Espas Administratè ak dwa aksè operasyonèl — Poko fini
+- Administratè prensipal ki otorize a kapab aksede tout done/enfòmasyon lekòl la; ajoute, modifye, mete ajou oswa efase enfòmasyon selon bezwen ak règleman lekòl la; kontwole diferan espas yo; jere kont direktè, pwofesè ak paran; jere nòt, prezans, piblikasyon/aktivite administratif; epi bay oswa retire otorizasyon selon responsablite. Pibliye anons lekòl nan platfòm nan pa vle di pibliye sit la piblikman; piblikasyon sit la mande otorizasyon apa.
+- Direksyon kapab jere elèv, paran, pèsonèl, klas, ane lekòl ak pèmisyon; wè rapò jeneral epi revize aktivite enpòtan.
+- Pwofesè konekte ak kont pèsonèl epi wè sèlman klas/matyè admin ba li; li antre/jere nòt, prezans/absans, konsilte klas li, mete ajou done akademik responsab li, epi resevwa enfòmasyon/kominikasyon direksyon. Li pa gen dwa modifye lòt klas oswa lòt matyè.
 - Sekretè jere enskripsyon/dosye sèlman selon pèmisyon direksyon ba li; kontab jere frè, peman fizik ak resi sèlman si dwa finansye a aktive.
-- Verifye tout pèmisyon sou sèvè a; kache bouton oswa seksyon nan frontend pa ase.
+- Verifye tout pèmisyon sou sèvè a; kache bouton oswa seksyon nan frontend pa ase. Pa kite kont ki pa otorize bay tèt yo dwa admin.
+
+## Kalandriye dinamik lekòl — Poko fini
+- Montre dat aktyèl la otomatikman ak jou, mwa, ane epi lè aktyèl; mete ajou chak jou san okenn entèvansyon manyèl admin.
+- Administratè otorize ka ajoute dat enpòtan, aktivite, reyinyon, egzamen ak lòt evènman lekòl; dat/lè yo dwe rete ajou pou itilizatè yo.
 
 ## Ane lekòl, kanè, anons ak rapò — Poko fini
 - Jere ane lekòl ak peryòd evalyasyon, prepare kanè endividyèl, epi kalkile mwayèn dapre règ CEBB apwouve; paran/elèv pa wè mwayèn oswa nòt lòt timoun.
 - Direksyon pibliye anons lekòl pou paran ki otorize, konsilte rapò jeneral sou prezans/nòt/enskripsyon/peman, epi enprime oswa telechaje rapò dapre wòl.
 
-## Sovgad ak retablisman — Poko fini
-- Dokimante kopi sekirite done lekòl la: responsab, frekans, kote ki pwoteje ak aksè limite; pa pwomèt yon endpoint retablisman otomatik ki pa egziste.
-- Fè epi dokimante yon tès restorasyon anvan CEBB sèvi ak done elèv reyèl, paske dev ak piblikasyon pataje baz MySQL la.
+## Sovgad ak retablisman — An pwogrè
+- Bay yon kòmand operasyon ki pran snapshot konsistan schema ak done tout tab MySQL yo, konprese epi chifre AES-256-GCM ak kle ki sòti nan secret `EDUKONT_BACKUP_ENCRYPTION_KEY`, epi mete sèlman snapshot chifre a nan depo objè prive.
+- Pa mete kle chifreman nan dosye, Git, bazdone oswa log. Se sèlman de administratè otorize yo ki dwe jwenn aksè operasyonèl nan kòmand la ak rejis prive kle objè backup yo; note ke depo runtime pa gen listing/retention otomatik.
+- Restore la dwe valide kle/chifreman, entegrite/fòma ak schema anvan ekriti; tout restore mande konfimasyon egzak ki site snapshot ak bazdone destinasyon; default la dwe refize bazdone destinasyon ki pa vid. Kòmand lan bloke host ki pa localhost pa default; operasyon remote mande flag apa `--authorize-remote-target` apre apwobasyon apa. Restore ranplasman mande switch apa `--replace-existing`; pa restore sou bazdone CEBB pataje san apwobasyon apa.
+- Fè epi dokimante tès restorasyon sou bazdone MariaDB/MySQL localhost izole ak fixture sentetik san done elèv, paske dev ak piblikasyon pataje baz MySQL la. Pa antre ni simile dosye elèv reyèl nan tès. Tès unitè ak MariaDB izole kounye a enkli FK autoreferansyèl; tès fixture yo pa ranplase backup reyèl, verifikasyon depo oswa otorizasyon CEBB.
+- Pa gen backup depo verifye ki kreye: kle backup la pa konfigire paske valè preflight yo pa t satisfè minimòm 32 byte; pa gen koneksyon DB, upload ni restore reyèl ki fèt. Pou kreye backup, admin dwe bay yon kle owaza valid nan kat sekrè pwoteje a, epi otorize operasyon backup la apa.
+- Dokimante backup lan: frekans, responsab, kote ki pwoteje ak limit aksè. CEBB poko chwazi frekans/responsab; pa konfigire automation/retention oswa deklare pare pou operasyon lekòl la jiskaske sa apwouve.
