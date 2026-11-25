@@ -14,7 +14,7 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 
 - **Enfòmasyon CEBB**: logo ofisyèl la; Collège Évangélique Baptiste de Beaumont; adrès Beaumont; Direktè BIJOUX Roosevelt, `bijouxroosevelt0@gmail.com`, telefòn `+50936278271 / 32170837`; Administratè Jonas BEAUZILE.
 - **Enskripsyon/elèv**: kreye epi mete ajou dosye, chèche/filtre, mete klas ak depans lekòl. Enskripsyon admin lan ka kenbe imèl elèv, imèl responsab la pou lyen aksè paran, dat nesans ak sèks pou jesyon/estatistik. Pa ekspoze laj yon lòt timoun; okenn paran pa resevwa lis lòt elèv yo.
-- **Klas**: estrikti baz la se Kindergarten, 1re AF rive 9e AF, epi NS1 rive NS4; chak nivo gen yon plas nan DB. Lekòl la kapab ajoute seksyon/klas, lokal ak anseyan.
+- **Klas**: estrikti baz la se Kindergarten, 1re AF rive 9e AF, epi NS1 rive NS4; chak nivo gen yon plas nan DB. Kindergarten gen twa seksyon egzak: **Petit, Moyen, Grand**; responsab depatman an se direktè **BIJOUX Roosevelt**. Lekòl la kapab ajoute lòt seksyon/klas, lokal ak anseyan.
 - **Operasyon akademik**: prezans pa dat, nòt pa matyè/peryòd, ak peman/resi/balans dwe sove nan DB. Se sèlman admin ki ka chèche, modifye oswa wè dosye konplè tout timoun.
 - **Pèsonèl**: anyè pou ajoute/modifye non ak fonksyon pèsonèl lekòl la; ladan l enfòmasyon direktè ak administratè itilizatè a bay.
 - **Espas Administratè**: administratè prensipal ki otorize a gen tout aksè platfòm ki nesesè pou wè/enfòme tèt li sou done yo, ajoute/modifye/mete ajou/efase sa ki otorize, kontwole seksyon yo, epi jere kont direktè, pwofesè ak paran ansanm ak pèmisyon yo. Jere piblikasyon lekòl nan sistèm nan pa vle di pibliye sit la piblik; lansman/piblikasyon sit la toujou mande otorizasyon apa.
@@ -23,12 +23,15 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 - **Aksè paran**: paran kreye pwòp kont yo atravè Manus OAuth; kont lan antre nan baz users la men li pa jwenn done otomatikman. Lè imèl login lan koresponn ak imèl responsab ki sou dosye a, paran an wè pitit pa li yo (laj, nòt, prezans, peman) ak rezime klas agregate. Li pa wè lòt timoun, laj yo, nòt yo, prezans oswa peman yo.
 - **Aksè elèv**: elèv ki konekte a ka wè non klas pa li ak rezime klas la sèlman; li pa jwenn laj, nòt, prezans, peman oswa idantite lòt elèv atravè portal la. Itilizasyon ki pi limite sa a chwazi pou pwoteje vi prive minè yo.
 - **Rezime klas pou itilizatè konekte**: kantite elèv ak distribisyon sèks nan klas la (fi/gason/pa espesifye) sèlman. Pa montre non, laj, nòt, balans, peman oswa mwayèn nòt lòt timoun; pa kalkile ni ekspoze mwayèn klas la.
+- **Demann admisyon sou entènèt**: ajoute sou paj piblik prensipal la yon fòm bileng kreyòl/franse ki mande sèlman non elèv la, nivo li ta renmen antre ladan, non paran/responsab la, imèl, telefòn ak konfimasyon li li avi konfidansyalite a. Pa mande dat nesans, sèks, foto, fichye, nòt oswa lòt detay sansib/lib. Chak soumèt valab rete kòm aplikasyon apa ak eta inisyal `pending`; li pa kreye kont, fich elèv oswa peman. Se de kont administratè CEBB otorize yo sèlman ki ka li aplikasyon yo epi make yo revize/fèmen; pa gen lis, rechèch oswa paj detay piblik. Admin verifye aplikasyon an apa epi enskri elèv la manyèlman.
+- **Tès admisyon separe**: Kindergarten rive 6e AF pa pran tès epi yo pa jwenn assessment token. 7e–9e AF rete sou 20 QCM, 30 minit, yon sèl tantativ. Chak nivo NS1–NS4 gen 50 kesyon, 90 minit, yon sèl tantativ: 10 QCM, 20 kout ak 20 long. Gwoup kout yo separe: Anglè 3, Panyòl 2, Bib 10, Kreyòl 3 ak Franse 2. Gwoup long yo separe: 15 kesyon refleksyon ak 5 matematik; 10 QCM yo se rezònman. Kesyon NS yo pi difisil, ak tèks pi long, epi nivo difikilte a ogmante soti NS1 rive NS4. Tan an kòmanse lè sèvè a kòmanse tantativ la. Tantativ NS 20 kesyon ki te deja kòmanse/soumèt yo rete mare ak bank legacy la; nouvo tantativ yo sèvi ak bank 50 kesyon an. Token owaza a rete hash sèlman nan DB; QCM bay nòt otomatik sèlman, repons ekri yo mande revizyon/nòt manyèl admin. Pa montre nòt kandida a, pa deside admisyon otomatikman, epi pa pibliye kle repons yo piblikman.
 - **Lang**: chwa kreyòl ayisyen/franse rete nan navigatè a; lang lan pa chanje aksè oswa done yo.
 
 ## Estrikti pwojè
 
 - `client/src/pages/Home.tsx`: dashboard CEBB pou administratè, navigasyon, rechèch ak aksyon yo; pa dwe sèvi ak fo done elèv oswa sove dosye lekòl nan `localStorage`.
 - `client/src/pages/Access.tsx` ak `FamilyPortal.tsx`: Manus OAuth login/enskripsyon, pòt aksè admin/paran/elèv, galri piblik sèlman pou foto apwouve, ak fòm fidbak paran prive.
+- `client/src/components/school/AdmissionRequestForm.tsx`, `AdmissionApplicationsAdmin.tsx` ak `client/src/pages/AdmissionAssessment.tsx`: fòm piblik bileng, bwat admin prive pou estati/repons/rubrik/nòt ekri, epi tès token apa pou kandida.
 - `client/src/components/school/SchoolGalleryAdmin.tsx` ak `ParentFeedbackAdmin.tsx`: jesyon admin pou telechajman/moderasyon foto ak bwat resepsyon fidbak prive.
 - `client/src/components/school/StudentForm.tsx`: fòm admin pou enskripsyon/modifikasyon, enkli enfòmasyon responsab elèv la pou lyen aksè paran.
 - `client/src/components/school/StaffForm.tsx`: fòm anyè pèsonèl pou admin.
@@ -81,7 +84,7 @@ Twa direksyon ki te konsidere (pwobabilite chwa ba): **0.07 — Editoryal kanpis
 
 ## Apwòch teknik
 
-Pwojè a sèvi ak React 19, TypeScript, Vite/Tailwind, Lucide, Express, tRPC ak Drizzle/MySQL ki deja enstale. Resous server ak baz done jere deja aktive. Frontend lan li done a atravè tRPC sèlman apre login; sèvis sèvè yo separe aksè admin, paran ak elèv. Kliyan an pa sèvi ak `localStorage` pou dosye elèv, pèsonèl, prezans, nòt oswa peman; chwa lang ka rete lokal. Dev sèvi sou pò 3000 atravè `pnpm dev`. Auto Publish rete etenn; travay la ka sove kòm checkpoint sou `origin/main` san pibliye sit la.
+Pwojè a sèvi ak React 19, TypeScript, Vite/Tailwind, Lucide, Express, tRPC ak Drizzle/MySQL ki deja enstale. Resous server ak baz done jere deja aktive. Frontend lan li done a atravè tRPC sèlman apre login; sèvis sèvè yo separe aksè admin, paran ak elèv. Kliyan an pa sèvi ak `localStorage` pou dosye elèv, pèsonèl, prezans, nòt oswa peman; chwa lang ka rete lokal. Dev sèvi sou pò 3000 atravè `pnpm dev`. Auto Publish aktif nan konfig platform lan; pa fè push/checkpoint pandan li aktif paske itilizatè a mande pou pa pibliye san otorizasyon apa. Migrations yo ka jenere kòm fichye sèlman, san egzekite yo sou baz MySQL pataje a.
 
 
 ## Limit sèvis peman
@@ -94,7 +97,7 @@ Portal paran an gen kategori/onglet rapid pou **Apèsi, Klas, Nòt, Prezans, Pem
 
 ## Pwototip pou revizyon lekòl la ak limit faz aktyèl la
 
-Pwototip sa a se yon vèsyon pou direksyon CEBB teste epi revize anvan nenpòt lansman piblik. Li deja gen login Manus pwoteje, espas admin pou dosye lekòl yo, portal paran/elèv ki limite ak dosye verifye yo, klas Kindergarten–NS4, prezans, nòt, rejis peman fizik, ak anyè pèsonèl. Li pa gen done elèv demonstrasyon; paj aksè a montre kategori san revele dosye prive. Otomatik piblikasyon rete etenn.
+Pwototip sa a se yon vèsyon pou direksyon CEBB teste epi revize anvan nenpòt lansman piblik. Li deja gen login Manus pwoteje, espas admin pou dosye lekòl yo, portal paran/elèv ki limite ak dosye verifye yo, klas Kindergarten–NS4, prezans, nòt, rejis peman fizik, ak anyè pèsonèl. Li pa gen done elèv demonstrasyon; paj aksè a montre kategori san revele dosye prive. Auto Publish aktyèlman aktive nan konfig platform lan, kidonk pa pouse checkpoint jiskaske itilizatè a fèmen li.
 
 Koneksyon OAuth Manus bay non, imèl ak ID kont men li pa bay drapo `email_verified`. Se poutèt sa administratè dwe konfime manyèlman imèl paran/elèv la sou dosye CEBB la anvan aksè prive; si imèl la chanje, apwobasyon an retire. De imèl ki otorize pou admin yo se `bijouxroosevelt0@gmail.com` (BIJOUX Roosevelt, direktè) ak `bijouxchrisling63@gmail.com` (dezyèm kont admin); dezyèm kont lan pa prezante kòm direktè. Anplwaye ki nan anyè a poko gen wòl login operasyonèl nan pwototip aktyèl la.
 

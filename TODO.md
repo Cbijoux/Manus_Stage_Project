@@ -42,8 +42,18 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 - Paran/elèv matche ak imèl sou dosye a sèlman apre administratè konfime imèl la manyèlman; OAuth Manus pa ekspoze `email_verified`.
 - Lis elèv la kòmanse vid; fo non, nòt, prezans ak peman ki te nan demo pa antre nan baz done pataje a.
 
+## Demann admisyon sou entènèt — An pwogrè
+- Mete yon fòm piblik admisyon/enskripsyon sou paj dakèy la pou paran/responsab soumèt yon demann sou entènèt. Kolekte sèlman non elèv la, nivo/klas yo mande a, non responsab la, imèl ak telefòn responsab la, ak konfimasyon yo te li enfòmasyon sou vi prive; pa mande dat nesans, sèks, dokiman, foto, nòt oswa enfòmasyon sante nan fòm sa a.
+- Sove chak soumèt reyèl kòm aplikasyon `pending`, pa kòm dosye elèv; pa enskri otomatikman, bay kont oswa deklanche peman. Se administratè CEBB otorize sèlman ki ka li aplikasyon yo, make yo revize/fèmen yo, epi manyèlman kreye dosye elèv apre verifikasyon apa.
+- Entèfas la bileng HT/FR; valè fòm nan valide sou sèvè a, pwoteje kont spam/depo repete, epi pa gen lis piblik, rechèch piblik, telechajman fichye oswa ekspozisyon enfòmasyon kandida bay lòt paran.
+- Tès fonksyonèl yo itilize done sentetik sèlman; pa ekri aplikasyon fo nan bazdone pataje/pwodiksyon.
+- Apre soumèt la, **pa bay tès pou Kindergarten rive 6e AF**; aplikasyon sa yo pa dwe jwenn token evalyasyon epi admin UI a dwe montre tès la kòm pa nesesè. Tès yo disponib sèlman pou **7e AF, 8e AF, 9e AF, NS1, NS2, NS3, NS4**, yon sèl tantativ pou chak lyen. **7e–9e AF: 20 QCM, 30 minit. NS1–NS4: 50 kesyon, 90 minit chak** (10 QCM, 20 kout, 20 long). Revèy la kòmanse lè sèvè a kòmanse tantativ la. Rezilta yo rete prive pou administratè CEBB; pa montre nòt kandida a ni pran desizyon admisyon otomatik.
+- Pou chak tès NS, 10 QCM yo se rezònman; 20 repons kout yo se 3 Anglè, 2 Panyòl, 10 Bib, 3 Kreyòl ak 2 Franse; 20 repons long yo se 15 refleksyon ak 5 matematik. Gwoup yo pa sipèpoze. Kesyon yo pi difisil, tèks yo pi long, epi difikilte a ogmante soti NS1 rive NS4. Sèl QCM yo fè nòt otomatik; admin korije ekri yo manyèlman, sou baz gid/rubrik prive. Bank legacy la rete an plas pou tantativ NS 20 kesyon ki te deja kòmanse/soumèt; nouvo NS sèvi ak vèsyon 50 kesyon an.
+- Lyen tès la sèvi ak token owaza kote se hash sèlman ki estoke; kòmansman/esoumisyon yon sèl esè ak lè limit la verifye sou sèvè. Repons kandida yo, nòt ak kle yo rete dèyè pwosedi admin; migrasyon nouvo kolòn nan dwe prepare men pa egzekite sou MySQL pataje san otorizasyon apa.
+
 ## Klas Kindergarten–NS4 — An pwogrè
 - Bay yon espas pou chak nivo: **Kindergarten, 1re AF, 2e AF, 3e AF, 4e AF, 5e AF, 6e AF, 7e AF, 8e AF, 9e AF, NS1, NS2, NS3, NS4**.
+- Kindergarten gen twa seksyon sèlman: **Petit, Moyen, Grand**; direktè lekòl la, **BIJOUX Roosevelt**, responsab depatman Kindergarten lan. Pa afekte dosye elèv lè estrikti sa a ajou.
 - Administratè a ka ajoute lòt seksyon/klas epi mete depatman, anseyan prensipal ak lokal.
 - Paran/elèv yo wè klas la ak estatistik kantite/sèks an agregasyon; yo pa wè lis non klas la.
 - Pa mete klas inivèsite tankou Lisans nan estrikti CEBB sa a.
@@ -60,7 +70,7 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 ## Entèfas bileng ak depo — An pwogrè
 - Bouton FR/HT la chanje navigasyon, tit, fòm, mesaj ak portal paran/elèv ant franse ak kreyòl ayisyen; chwa lang lan rete nan navigatè a.
 - Dosye lekòl yo pa dwe sove nan `localStorage`; sèlman preferans lang ak lòt preferans ki pa pèsonèl ka rete lokal.
-- Migrations yo aditif epi prezève done; dev ak sit pibliye a pataje baz done. Auto Publish rete etenn epi sit la pa pibliye san demand apa.
+- Migrations yo aditif epi prezève done; dev ak sit pibliye a pataje baz done. Auto Publish aktif kounye a nan konfig platform lan; pa pouse checkpoint oswa pibliye jiskaske itilizatè a fèmen switch la epi bay otorizasyon apa pou lansman.
 
 ## Limit peman ak navigasyon fanmi
 - Pa ajoute peman sou entènèt, checkout, oswa sèvis MonCash/kart. Elèv yo peye fizikman nan lekòl oswa bank epi prezante fich lekòl la; sèlman admin anrejistre peman an ak detay fich la.

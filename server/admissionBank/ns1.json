@@ -1,0 +1,295 @@
+{
+  "grade": "NS1",
+  "questions": [
+    {
+      "id": "NS1-01",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Li pasaj la: ‘Lè lapli a sispann, Nadège pa t prese soti. Li te gade si dlo a te fin koule nan lari a, paske li te konnen bisiklèt li te ka glise sou wout mouye a.’ Ki pi bon rezon ki fè Nadège te tann?",
+      "choices": [
+        "Li t ap tann yon zanmi pote bisiklèt la.",
+        "Li t ap evite danje pou bisiklèt la glise.",
+        "Li pa t vle ale lekòl jou sa a.",
+        "Li t ap tann lapli a rekòmanse."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Li tann paske wout la te mouye e bisiklèt la te ka glise.",
+      "rubric": "1 mak si repons lan idantifye risk glisad la; 0 sinon."
+    },
+    {
+      "id": "NS1-02",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Chwazi fòm vèb ki kòrèk la: ‘Si nou te konnen reyinyon an te ranvwaye, nou ____ lakay nou.’",
+      "choices": [
+        "rete",
+        "t ap rete",
+        "ap rete",
+        "te rete"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "t ap rete",
+      "rubric": "1 mak pou chwa ki montre konsekans kondisyonèl ki pa t rive; 0 sinon."
+    },
+    {
+      "id": "NS1-03",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Nan fraz ‘Malgre van an te fò, bato a rive nan pò a’, ki sans mo ‘malgre’ bay?",
+      "choices": [
+        "Li montre yon kòz.",
+        "Li montre yon kontrast oswa yon obstak ki pa anpeche aksyon an.",
+        "Li montre yon objektif.",
+        "Li montre yon konsekans dirèk."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "‘Malgre’ prezante yon kontrast: van an te fò, men bato a rive kanmenm.",
+      "rubric": "1 mak si repons lan di kontrast/obstak san anpeche aksyon an; 0 sinon."
+    },
+    {
+      "id": "NS1-04",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Ekri fraz sa a nan tan pase: ‘Timoun yo ap plante pye bwa nan lakou lekòl la.’",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Timoun yo t ap plante pye bwa nan lakou lekòl la.",
+      "rubric": "1 mak si tan pase a byen fòme epi sans fraz la rete menm; 0 si non."
+    },
+    {
+      "id": "NS1-05",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Lisez le texte : « Inès a emprunté un livre à la bibliothèque. Elle voulait d’abord consulter le chapitre sur les volcans, puis elle a rendu le livre avant la fermeture. » Pourquoi Inès est-elle allée à la bibliothèque ?",
+      "choices": [
+        "Pour emprunter un livre et consulter le chapitre sur les volcans.",
+        "Pour rendre un livre qu’elle n’avait jamais emprunté.",
+        "Pour rencontrer l’auteur du livre.",
+        "Pour étudier la fermeture de la bibliothèque."
+      ],
+      "correctIndex": 0,
+      "answerGuide": "Elle est allée emprunter un livre afin de consulter le chapitre sur les volcans.",
+      "rubric": "1 point si la réponse mentionne l’emprunt du livre et le chapitre sur les volcans; 0 sinon."
+    },
+    {
+      "id": "NS1-06",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Complétez correctement : « Hier, mes cousines ____ leurs devoirs avant le dîner. »",
+      "choices": [
+        "finissent",
+        "ont fini",
+        "finiront",
+        "finissaient demain"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "ont fini",
+      "rubric": "1 point pour le passé composé correct avec l’auxiliaire et le participe passé; 0 sinon."
+    },
+    {
+      "id": "NS1-07",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Choisissez la phrase dans laquelle l’adjectif s’accorde correctement avec le nom.",
+      "choices": [
+        "Les exercices difficile sont terminés.",
+        "Les exercice difficiles sont terminés.",
+        "Les exercices difficiles sont terminés.",
+        "Les exercices difficiles est terminés."
+      ],
+      "correctIndex": 2,
+      "answerGuide": "Les exercices difficiles sont terminés.",
+      "rubric": "1 point si la phrase choisie respecte les accords du nom, de l’adjectif et du verbe; 0 sinon."
+    },
+    {
+      "id": "NS1-08",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "short",
+      "prompt": "Mettez la phrase au futur simple : « Nous choisissons une expérience pour la classe. »",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Nous choisirons une expérience pour la classe.",
+      "rubric": "1 point si « choisirons » est correctement conjugué au futur simple et le reste de la phrase est conservé; 0 sinon."
+    },
+    {
+      "id": "NS1-09",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Ki valè ki egal ak 3/4 nan 28?",
+      "choices": [
+        "18",
+        "21",
+        "24",
+        "7"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "3/4 × 28 = 3 × 7 = 21.",
+      "rubric": "1 mak pou 21; 0 sinon."
+    },
+    {
+      "id": "NS1-10",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon jakèt ki te koute 800 goud gen yon rabè 15%. Konbyen goud rabè a ye?",
+      "choices": [
+        "80 goud",
+        "100 goud",
+        "120 goud",
+        "680 goud"
+      ],
+      "correctIndex": 2,
+      "answerGuide": "0.15 × 800 = 120 goud.",
+      "rubric": "1 mak pou 120 goud; 0 sinon."
+    },
+    {
+      "id": "NS1-11",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Rezoud ekwasyon an: 3x − 5 = 16. Bay valè x la.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "3x = 21, kidonk x = 7.",
+      "rubric": "1 mak si x = 7; 0 sinon."
+    },
+    {
+      "id": "NS1-12",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "long",
+      "prompt": "Yon jaden rektangilè mezire 8 m nan longè ak 5 m nan lajè. Kalkile perimèt jaden an ak sipèfisi li. Montre fòmil oswa etap kalkil yo epi bay inite yo.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Perimèt = 2 × (8 + 5) = 26 m. Sipèfisi = 8 × 5 = 40 m².",
+      "rubric": "2 mak total: 1 mak pou perimèt 26 m avèk metòd kòrèk; 1 mak pou sipèfisi 40 m² avèk metòd kòrèk. Bay 0 pou chak pati ki pa kòrèk."
+    },
+    {
+      "id": "NS1-13",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon blòk gen mas 120 g ak volim 40 cm³. Ki dansite blòk la?",
+      "choices": [
+        "0.33 g/cm³",
+        "3 g/cm³",
+        "80 g/cm³",
+        "4,800 g/cm³"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Dansite = mas ÷ volim = 120 g ÷ 40 cm³ = 3 g/cm³.",
+      "rubric": "1 mak pou 3 g/cm³; 0 sinon."
+    },
+    {
+      "id": "NS1-14",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon elèv vle teste si limyè afekte kwasans plant. Ki plan ki pi bon pou konpare rezilta yo?",
+      "choices": [
+        "Bay yon plant dlo chak jou epi kite lòt la san dlo ak san limyè.",
+        "Mete de plant menm kalite nan menm tè, bay yo menm kantite dlo, men bay youn limyè epi lòt la pa bay limyè.",
+        "Sèvi ak de plant diferan, diferan kantite tè ak diferan kantite dlo.",
+        "Mezire yon plant yon sèl fwa san note kantite limyè li resevwa."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Kenbe lòt kondisyon yo menm, epi chanje sèlman ekspozisyon ak limyè a.",
+      "rubric": "1 mak si repons lan chwazi plan kote limyè se sèl varyab ki chanje; 0 sinon."
+    },
+    {
+      "id": "NS1-15",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Yon bisiklèt vwayaje 36 km nan 2 èdtan ak vitès mwayèn konstan. Ki vitès mwayèn li an km/h?",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Vitès mwayèn = distans ÷ tan = 36 ÷ 2 = 18 km/h.",
+      "rubric": "1 mak si repons lan se 18 km/h; 0 sinon."
+    },
+    {
+      "id": "NS1-16",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "long",
+      "prompt": "Nan yon eksperyans, yon elèv mezire longè yon plant chak semèn pandan twa semèn. Plant A resevwa 100 mL dlo pa jou; plant B resevwa 200 mL pa jou. Toude plant yo nan menm kalite po, menm tè ak menm kote ki resevwa menm limyè. Idantifye varyab endepandan an ak yon varyab depandan an. Eksplike yon bagay elèv la dwe kenbe menm pou konparezon an jis.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Varyab endepandan an se kantite dlo pa jou. Yon varyab depandan se longè/kwasans plant lan. Pou konparezon an jis, kenbe menm kalite plant la, menm tè/po, menm limyè ak menm dire mezi a (omwen youn nan sa yo).",
+      "rubric": "2 mak total: 1 mak pou idantifye kantite dlo kòm varyab endepandan; 1 mak pou bay longè/kwasans kòm depandan epi/oswa eksplike kòrèkteman yon kondisyon pou kenbe menm (bay mak sa a si youn nan de eleman sa yo kòrèk)."
+    },
+    {
+      "id": "NS1-17",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Ki nonb ki dwe vini apre nan sekans sa a? 4, 7, 13, 22, 34, ____",
+      "choices": [
+        "46",
+        "47",
+        "49",
+        "52"
+      ],
+      "correctIndex": 2,
+      "answerGuide": "Diferans yo se +3, +6, +9, +12; pwochen diferans lan se +15. 34 + 15 = 49.",
+      "rubric": "1 mak pou 49; 0 sinon."
+    },
+    {
+      "id": "NS1-18",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Tout manm klib syans lan pote yon kat idantite. Lila se manm klib syans lan. Ki konklizyon ki nesesèman vre?",
+      "choices": [
+        "Lila pote yon kat idantite.",
+        "Tout moun ki gen kat idantite se manm klib syans lan.",
+        "Lila se prezidant klib la.",
+        "Gen kèk manm ki pa pote kat idantite."
+      ],
+      "correctIndex": 0,
+      "answerGuide": "Paske tout manm klib la pote kat idantite epi Lila se manm, Lila pote kat idantite.",
+      "rubric": "1 mak pou dediksyon ki nesesè a; 0 sinon."
+    },
+    {
+      "id": "NS1-19",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon kòd gen fòm sa a: ▲, ●, ●, ▲, ●, ●, ▲, ____. Ki siy ki vini apre?",
+      "choices": [
+        "▲",
+        "●",
+        "■",
+        "◆"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Modèl la repete yon triyang ki swiv de sèk; apre dènye triyang lan, vini yon sèk.",
+      "rubric": "1 mak pou ●; 0 sinon."
+    },
+    {
+      "id": "NS1-20",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Twa bwat gen etikèt ‘Pòm’, ‘Zoranj’ ak ‘Melanje’. Yo konnen tout etikèt yo mal plase. Ou ka pran yon sèl fwi nan yon sèl bwat, san gade anndan. Nan ki bwat ou dwe pran fwi a pou kapab idantifye sa ki nan tout twa bwat yo?",
+      "choices": [
+        "Bwat ki make ‘Pòm’.",
+        "Bwat ki make ‘Zoranj’.",
+        "Bwat ki make ‘Melanje’.",
+        "Nenpòt bwat; youn pa pi bon pase lòt."
+      ],
+      "correctIndex": 2,
+      "answerGuide": "Pran nan bwat ‘Melanje’ a. Paske etikèt la mal plase, bwat sa a pa melanje; fwi a montre si se pòm sèlman oswa zoranj sèlman. Lè sa a, règ etikèt ki mal plase yo pèmèt idantifye de lòt bwat yo.",
+      "rubric": "1 mak pou chwazi bwat ‘Melanje’; 0 sinon."
+    }
+  ]
+}

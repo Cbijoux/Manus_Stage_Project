@@ -13,6 +13,7 @@ import {
 import { startLogin } from "@/const";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { LanguageContext, tr, type Language } from "@/lib/language";
+import AdmissionRequestForm from "@/components/school/AdmissionRequestForm";
 import FamilyPortal from "@/pages/FamilyPortal";
 import Home from "@/pages/Home";
 
@@ -68,6 +69,7 @@ function LoginScreen({ language, setLanguage, onLogin, loginError }: { language:
           <a className="access-gallery-link" href="/galri"><Image size={16} />{txt("Galri foto elèv yo")}</a>
         </section>
       </section>
+      <AdmissionRequestForm />
       <footer className="access-footer"><span>© 2026 EduKont · Collège Évangélique Baptiste de Beaumont (CEBB)</span><span>{txt("Konfidansyalite")}</span></footer>
     </div>
   </main>;

@@ -13,6 +13,7 @@ import {
   ChevronRight,
   CircleCheck,
   ClipboardCheck,
+  ClipboardList,
   Clock3,
   CreditCard,
   Pencil,
@@ -39,6 +40,7 @@ import {
 import { toast } from "sonner";
 import StudentForm from "@/components/school/StudentForm";
 import StaffForm from "@/components/school/StaffForm";
+import AdmissionApplicationsAdmin from "@/components/school/AdmissionApplicationsAdmin";
 import ParentFeedbackAdmin from "@/components/school/ParentFeedbackAdmin";
 import SchoolGalleryAdmin from "@/components/school/SchoolGalleryAdmin";
 import { fromFrench, LanguageContext, tr, useLanguage, type Language } from "@/lib/language";
@@ -57,7 +59,7 @@ import {
 } from "@/lib/school-data";
 import { trpc } from "@/lib/trpc";
 
-type PageId = "overview" | "students" | "classes" | "attendance" | "grades" | "payments" | "staff" | "gallery" | "feedback";
+type PageId = "overview" | "students" | "classes" | "attendance" | "grades" | "payments" | "staff" | "gallery" | "feedback" | "admissions";
 type ModalId = "student" | "class" | "department" | "grade" | "payment" | "staff" | null;
 
 const navigation: { id: PageId; label: string; icon: LucideIcon }[] = [
@@ -70,6 +72,7 @@ const navigation: { id: PageId; label: string; icon: LucideIcon }[] = [
   { id: "staff", label: "Pèsonèl", icon: UsersRound },
   { id: "gallery", label: "Galri foto", icon: Image },
   { id: "feedback", label: "Fidbak paran prive", icon: MessageSquareText },
+  { id: "admissions", label: "Demann admisyon", icon: ClipboardList },
 ];
 
 const titles: Record<PageId, { title: string; subtitle: string }> = {
@@ -82,6 +85,7 @@ const titles: Record<PageId, { title: string; subtitle: string }> = {
   staff: { title: "Pèsonèl", subtitle: "Jere dosye pèsonèl administratif ak akademik lekòl la." },
   gallery: { title: "Galri foto", subtitle: "Telechaje ak modere foto sèlman apre konfimasyon konsantman ekri." },
   feedback: { title: "Fidbak paran prive", subtitle: "Li mesaj paran verifye yo nan bwat admin prive a." },
+  admissions: { title: "Demann admisyon", subtitle: "Revize demann paran yo epi pran yon desizyon san kreye fich elèv otomatikman." },
 };
 
 const money = (value: number) => `${Math.round(value).toLocaleString("fr-FR")} Gdes`;
@@ -494,6 +498,7 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
           {page === "staff" && renderStaff()}
           {page === "gallery" && <SchoolGalleryAdmin />}
           {page === "feedback" && <ParentFeedbackAdmin />}
+          {page === "admissions" && <AdmissionApplicationsAdmin />}
           <footer className="page-footer"><span>{txt("© EduKont · Administrasyon akademik")}</span><span><span className="privacy-dot" />{txt("Done akademik prive · Aksè administratè sèlman")}</span></footer>
           </>}
         </div>

@@ -1,5 +1,6 @@
 import {
   boolean,
+  double,
   index,
   int,
   mysqlEnum,
@@ -200,6 +201,45 @@ export const parentFeedback = mysqlTable(
   })
 );
 
+export const admissionApplications = mysqlTable(
+  "admission_applications",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    studentName: varchar("studentName", { length: 200 }).notNull(),
+    requestedClass: varchar("requestedClass", { length: 24 }).notNull(),
+    guardianName: varchar("guardianName", { length: 200 }).notNull(),
+    guardianEmail: varchar("guardianEmail", { length: 320 }).notNull(),
+    guardianPhone: varchar("guardianPhone", { length: 48 }).notNull(),
+    privacyAcknowledgedAt: timestamp("privacyAcknowledgedAt").notNull(),
+    status: mysqlEnum("status", ["pending", "approved", "rejected"])
+      .notNull()
+      .default("pending"),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    reviewedByEmail: varchar("reviewedByEmail", { length: 320 }),
+    reviewedAt: timestamp("reviewedAt"),
+    assessmentTokenHash: varchar("assessmentTokenHash", { length: 64 }),
+    assessmentStartedAt: timestamp("assessmentStartedAt"),
+    assessmentExpiresAt: timestamp("assessmentExpiresAt"),
+    assessmentSubmittedAt: timestamp("assessmentSubmittedAt"),
+    assessmentAnswers: text("assessmentAnswers"),
+    assessmentAutoScore: int("assessmentAutoScore"),
+    assessmentWrittenScore: double("assessmentWrittenScore"),
+    assessmentScore: double("assessmentScore"),
+    assessmentReviewedByEmail: varchar("assessmentReviewedByEmail", { length: 320 }),
+    assessmentReviewedAt: timestamp("assessmentReviewedAt"),
+  },
+  table => ({
+    guardianCreatedIdx: index("admission_applications_guardian_created_idx").on(
+      table.guardianEmail,
+      table.createdAt
+    ),
+    statusCreatedIdx: index("admission_applications_status_created_idx").on(
+      table.status,
+      table.createdAt
+    ),
+  })
+);
+
 export type Department = typeof departments.$inferSelect;
 export type SchoolClass = typeof schoolClasses.$inferSelect;
 export type Student = typeof students.$inferSelect;
@@ -209,3 +249,4 @@ export type Payment = typeof payments.$inferSelect;
 export type SchoolStaff = typeof schoolStaff.$inferSelect;
 export type SchoolGalleryItem = typeof schoolGallery.$inferSelect;
 export type ParentFeedback = typeof parentFeedback.$inferSelect;
+export type AdmissionApplication = typeof admissionApplications.$inferSelect;

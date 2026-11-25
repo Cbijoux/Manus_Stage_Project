@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Access from "./pages/Access";
 import SchoolGallery from "./pages/SchoolGallery";
+import AdmissionAssessment from "./pages/AdmissionAssessment";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -13,6 +14,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Access} />
       <Route path={"/galri"} component={SchoolGallery} />
+      <Route path={"/admission-test"} component={AdmissionAssessment} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

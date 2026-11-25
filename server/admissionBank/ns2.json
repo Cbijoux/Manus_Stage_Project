@@ -1,0 +1,295 @@
+{
+  "grade": "NS2",
+  "questions": [
+    {
+      "id": "NS2-01",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Li pasaj la: «Lè Natacha rive nan depo a, li remake dlo t ap koule anba pòt la. Olye li tann responsab la, li mete bwat grenn yo sou etajè ki pi wo a epi li deplase sak siman yo.» Ki pi bon dediksyon sou sa ki te motive Natacha?",
+      "choices": [
+        "Li t ap chèche kache grenn yo pou pèsonn pa jwenn yo.",
+        "Li te vle pwoteje materyèl yo kont dlo a anvan domaj la vin pi grav.",
+        "Li te bezwen fè plas pou responsab la antre.",
+        "Li te kwè sak siman yo t ap absòbe dlo a nèt."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Natacha deplase bwat ak sak yo paske dlo a ka domaje yo; li aji san pèdi tan pou pwoteje materyèl yo.",
+      "rubric": "1 pwen si chwa a se 1; sinon 0."
+    },
+    {
+      "id": "NS2-02",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Chwazi fòm vèb ki pi byen konplete fraz la: «Yè, pandan m t ap li rapò a, telefòn nan ___ de fwa.»",
+      "choices": [
+        "sonnen",
+        "t ap sonnen",
+        "sonnenn",
+        "ap sonnen"
+      ],
+      "correctIndex": 0,
+      "answerGuide": "sonnen. Aksyon kout ki te rive pandan yon lòt aksyon t ap kontinye a pran fòm pase senp la nan kontèks sa a.",
+      "rubric": "1 pwen si chwa a se 0; sinon 0."
+    },
+    {
+      "id": "NS2-03",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Chwazi fraz ki byen konstwi a.",
+      "choices": [
+        "Malgre lapli a te fò, ekip la kontinye travay sou pon an.",
+        "Malgre lapli a te fò, men ekip la kontinye travay sou pon an.",
+        "Malgre ekip la kontinye travay, poutèt lapli a te fò.",
+        "Malgre lapli a fò, ekip la te kontinye travay yè demen."
+      ],
+      "correctIndex": 0,
+      "answerGuide": "«Malgre lapli a te fò, ekip la kontinye travay sou pon an» sèvi ak makè opozisyon an san doub konektè oswa kontradiksyon tan.",
+      "rubric": "1 pwen si chwa a se 0; sinon 0."
+    },
+    {
+      "id": "NS2-04",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Li pasaj la: «Lè Natacha rive nan depo a, li remake dlo t ap koule anba pòt la. Olye li tann responsab la, li mete bwat grenn yo sou etajè ki pi wo a epi li deplase sak siman yo.» Bay yon detay nan pasaj la ki montre Natacha te pran inisyativ.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Li aji san tann responsab la: li mete bwat grenn yo anlè epi/oswa li deplase sak siman yo.",
+      "rubric": "1 pwen pou yon detay kòrèk ki montre aksyon pa li san li pa t tann; 0 si repons lan pa apiye sou pasaj la. Maksimòm 1 pwen."
+    },
+    {
+      "id": "NS2-05",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Lis ce passage : «Même si le car avait déjà quitté le village, Élise est retournée chercher le carnet oublié. Elle savait que l'équipe en aurait besoin pour vérifier les mesures avant la réunion.» Quelle conclusion est la mieux appuyée par le texte ?",
+      "choices": [
+        "Élise voulait retarder la réunion parce qu'elle n'avait pas pris les mesures.",
+        "Élise jugeait le carnet nécessaire au travail de l'équipe.",
+        "Le car est revenu au village pour rapporter le carnet.",
+        "L'équipe avait décidé d'annuler la vérification des mesures."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Élise juge le carnet nécessaire : le texte précise que l'équipe en a besoin pour vérifier les mesures.",
+      "rubric": "1 point si le choix est 1 ; sinon 0."
+    },
+    {
+      "id": "NS2-06",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Choisis la forme verbale qui complète correctement la phrase : « Quand la technicienne est arrivée, les élèves ___ déjà le circuit. »",
+      "choices": [
+        "ont terminé",
+        "terminaient",
+        "avaient terminé",
+        "termineront"
+      ],
+      "correctIndex": 2,
+      "answerGuide": "avaient terminé : le plus-que-parfait indique que l'action était achevée avant l'arrivée de la technicienne.",
+      "rubric": "1 point si le choix est 2 ; sinon 0."
+    },
+    {
+      "id": "NS2-07",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Choisis la phrase correctement construite.",
+      "choices": [
+        "Si nous avions davantage de temps, nous vérifierons chaque résultat.",
+        "Si nous aurions davantage de temps, nous vérifierions chaque résultat.",
+        "Si nous avions davantage de temps, nous vérifierions chaque résultat.",
+        "Si nous avons davantage de temps, nous vérifierions chaque résultat hier."
+      ],
+      "correctIndex": 2,
+      "answerGuide": "Avec si + imparfait pour une hypothèse, la principale se met au conditionnel présent : « nous vérifierions ».",
+      "rubric": "1 point si le choix est 2 ; sinon 0."
+    },
+    {
+      "id": "NS2-08",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "short",
+      "prompt": "Lis le passage : « Même si le car avait déjà quitté le village, Élise est retournée chercher le carnet oublié. Elle savait que l'équipe en aurait besoin pour vérifier les mesures avant la réunion. » Cite un élément du passage qui montre qu'Élise agit pour aider l'équipe.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Elle est retournée chercher le carnet parce que l'équipe en aurait besoin pour vérifier les mesures.",
+      "rubric": "1 point pour un élément exact qui relie son retour au besoin de l'équipe ; 0 sinon. Maximum 1 point."
+    },
+    {
+      "id": "NS2-09",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Rezoud ekwasyon an: 3(2x − 1) = 2x + 13.",
+      "choices": [
+        "x = 3",
+        "x = 4",
+        "x = 5",
+        "x = 8"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "3(2x−1)=2x+13 bay 6x−3=2x+13, kidonk 4x=16 epi x=4.",
+      "rubric": "1 pwen si chwa a se 1; sinon 0."
+    },
+    {
+      "id": "NS2-10",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Apre yo fin bay yon rabè 20%, yon valiz koute 960 goud. Ki pri valiz la te genyen anvan rabè a?",
+      "choices": [
+        "1 152 goud",
+        "1 180 goud",
+        "1 200 goud",
+        "1 920 goud"
+      ],
+      "correctIndex": 2,
+      "answerGuide": "960 goud reprezante 80% pri orijinal la; 960 ÷ 0,8 = 1 200 goud.",
+      "rubric": "1 pwen si chwa a se 2; sinon 0."
+    },
+    {
+      "id": "NS2-11",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Nan yon bwat gen boul wouj ak ble nan rapò 3:5. Gen 64 boul an tout. Konbyen boul wouj ki genyen? Montre kalkil esansyèl la.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Gen 3+5=8 pati; chak pati se 64÷8=8 boul. Boul wouj yo se 3×8=24.",
+      "rubric": "1 pwen pou repons 24 ak metòd ki montre 3/8 × 64 oswa kalkil pati ekivalan; 0 sinon. Maksimòm 1 pwen."
+    },
+    {
+      "id": "NS2-12",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "long",
+      "prompt": "Yon tank gen dlo ki rive nan 3/5 kapasite li. Apre yo ajoute 24 lit dlo, li rive nan 9/10 kapasite li. Kalkile kapasite total tank la ak kantite dlo ki te ladan l anvan yo ajoute dlo a. Montre etap kalkil yo.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Diferans lan se 9/10−3/5 = 9/10−6/10 = 3/10 kapasite tank la. Kidonk 3/10 C=24, C=80 lit. Kantite inisyal la se 3/5×80=48 lit.",
+      "rubric": "1 pwen pou jwenn 3/10 C=24 epi kapasite a 80 lit; 1 pwen pou kalkile kantite inisyal la kòm 48 lit ak etap valab. Maksimòm 2 pwen."
+    },
+    {
+      "id": "NS2-13",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon kiyè metal rete nan yon chodyè soup cho pandan kèk minit. Manch kiyè a vin cho, menm si li pa nan soup la. Ki prensip ki esplike sa pi byen?",
+      "choices": [
+        "Chalè deplase nan metal la pa kondiksyon.",
+        "Likid soup la deplase nan manch lan pa konveksyon.",
+        "Manch lan pwodui chalè pa fotosentèz.",
+        "Chalè a deplase sèlman nan vakyòm pa radyasyon."
+      ],
+      "correctIndex": 0,
+      "answerGuide": "Metal la fè chalè pase soti nan pati ki pi cho a pou rive nan manch lan pa kondiksyon.",
+      "rubric": "1 pwen si chwa a se 0; sinon 0."
+    },
+    {
+      "id": "NS2-14",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "De anpoul konekte youn apre lòt nan yon sèl bouk elektrik fèmen (an seri). Si youn nan anpoul yo devise, kisa k ap rive lòt la, epi poukisa?",
+      "choices": [
+        "Lòt la ap rete limen, paske kouran an divize ant anpoul yo.",
+        "Lòt la ap etenn, paske devise anpoul la kase sèl chemen kouran an.",
+        "Lòt la ap vin pi klere, paske vòltaj la double otomatikman.",
+        "Lòt la ap etenn sèlman si pil la fini."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Nan yon sikwi an seri, tout konpozan yo pataje menm chemen; retire youn nan kase sikwi a epi sispann kouran an.",
+      "rubric": "1 pwen si chwa a se 1; sinon 0."
+    },
+    {
+      "id": "NS2-15",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Nan yon ekosistèm, chèn alimantè a se: fèy plant → cheni → krapo. Si pestisid diminye kantite cheni yo anpil, ki chanjman dirèk ou prevwa nan kantite krapo yo, epi poukisa?",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Kantite krapo yo ka diminye paske y ap jwenn mwens cheni pou manje.",
+      "rubric": "1 pwen pou predi krapo yo diminye epi bay mank cheni kòm rezon; 0 sinon. Maksimòm 1 pwen."
+    },
+    {
+      "id": "NS2-16",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "long",
+      "prompt": "Yo mete menm kantite dlo cho nan de tas ki idantik. Yo vlope premye tas la ak lenn, men yo kite dezyèm nan san kouvèti. Apre 10 minit, ki tas ou prevwa ki ap pi cho? Eksplike ak prensip transfè chalè a, epi site yon mezi yo dwe kenbe menm pou konparezon an jis.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Tas ki vlope ak lenn lan ta dwe rete pi cho. Lenn se yon bon izolan: li ralanti pèt chalè nan anviwònman an (sitou pa kondiksyon ak mouvman lè). Pou tès la jis, kenbe menm tan an, menm volim ak menm tanperati inisyal dlo a, menm tas yo, oswa menm kote a.",
+      "rubric": "1 pwen pou predi tas lenn lan rete pi cho epi bay eksplikasyon izolasyon/pèt chalè; 1 pwen pou nonmen omwen yon varyab kontwole ki apwopriye. Maksimòm 2 pwen."
+    },
+    {
+      "id": "NS2-17",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Ki nonb ki dwe vini apre nan seri a: 2, 6, 12, 20, 30, ___ ?",
+      "choices": [
+        "36",
+        "40",
+        "42",
+        "44"
+      ],
+      "correctIndex": 2,
+      "answerGuide": "Diferans yo se 4, 6, 8, 10; pwochen diferans lan se 12, donk 30+12=42.",
+      "rubric": "1 pwen si chwa a se 2; sinon 0."
+    },
+    {
+      "id": "NS2-18",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Kat elèv klase dapre nòt yo. Nòt C pi wo pase nòt A; nòt A pi wo pase nòt B; nòt D pi ba pase nòt B. Kiyès ki nesesèman gen pi gwo nòt la?",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correctIndex": 2,
+      "answerGuide": "Paske C>A>B>D, C nesesèman gen pi gwo nòt la.",
+      "rubric": "1 pwen si chwa a se 2; sinon 0."
+    },
+    {
+      "id": "NS2-19",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon kòd fèt an de etap: premye etap la ranplase chak lèt ak lèt ki vini tousuit apre li nan alfabè a; dezyèm etap la ranvèse lòd lèt yo. Pa egzanp, KAT vin UBL. Kijan mo SOL ap ekri nan kòd la?",
+      "choices": [
+        "TPM",
+        "MPT",
+        "NPM",
+        "MQU"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Avanse chak lèt yon plas: SOL vin TPM; ranvèse lòd la pou jwenn MPT.",
+      "rubric": "1 pwen si chwa a se 1; sinon 0."
+    },
+    {
+      "id": "NS2-20",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Nan yon sistèm, si alam nan sonnen, gad la louvri baryè a; si baryè a louvri, limyè avètisman an limen. Kounye a, limyè a etenn. Ki konklizyon ki nesesè dapre règ sa yo?",
+      "choices": [
+        "Alam nan sonnen, men gad la pa tande li.",
+        "Baryè a louvri, men limyè a pa fonksyone.",
+        "Alam nan pa t sonnen, epi baryè a pa t louvri.",
+        "Nou pa ka dedui anyen sou alam nan oswa baryè a."
+      ],
+      "correctIndex": 2,
+      "answerGuide": "Si limyè a etenn, baryè a pa t louvri (kontrpozisyon dezyèm règ la); donk alam nan pa t sonnen (kontrpozisyon premye règ la).",
+      "rubric": "1 pwen si chwa a se 2; sinon 0."
+    }
+  ]
+}

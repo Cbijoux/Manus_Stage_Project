@@ -3,7 +3,13 @@ import { z } from "zod";
 import { protectedProcedure, publicProcedure } from "./_core/trpc";
 import { schoolAdminProcedure, router } from "./_core/trpc";
 import * as school from "./school";
-import { paymentSchema } from "./schoolValidation";
+import {
+  admissionApplicationSchema,
+  admissionApplicationStatusSchema,
+  admissionAssessmentSubmissionSchema,
+  admissionAssessmentTokenSchema,
+  paymentSchema,
+} from "./schoolValidation";
 
 const validDate = z
   .string()
@@ -91,6 +97,23 @@ const galleryUploadSchema = z.object({
 });
 
 export const schoolRouter = router({
+  admissions: router({
+    submit: publicProcedure
+      .input(admissionApplicationSchema)
+      .mutation(({ input }) => {
+        if (input.website.trim()) return { submitted: true as const };
+        return school.submitAdmissionApplication(input);
+      }),
+    assessment: publicProcedure
+      .input(z.object({ token: admissionAssessmentTokenSchema }))
+      .query(({ input }) => school.getAdmissionAssessment(input.token)),
+    startAssessment: publicProcedure
+      .input(z.object({ token: admissionAssessmentTokenSchema }))
+      .mutation(({ input }) => school.startAdmissionAssessment(input.token)),
+    submitAssessment: publicProcedure
+      .input(admissionAssessmentSubmissionSchema)
+      .mutation(({ input }) => school.submitAdmissionAssessment(input.token, input.answers)),
+  }),
   gallery: router({
     publicList: publicProcedure.query(() => school.getPublicGallery()),
   }),
@@ -118,6 +141,29 @@ export const schoolRouter = router({
         if (!ctx.user.email)
           throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
         return school.markParentFeedbackReviewed(input.id, ctx.user.email);
+      }),
+    admissionApplications: schoolAdminProcedure.query(() =>
+      school.getAdmissionApplicationsForAdmin()
+    ),
+    setAdmissionApplicationStatus: schoolAdminProcedure
+      .input(z.object({ id: idSchema, status: admissionApplicationStatusSchema }))
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email)
+          throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
+        return school.setAdmissionApplicationStatus(input.id, input.status, ctx.user.email);
+      }),
+    admissionAssessmentReview: schoolAdminProcedure
+      .input(z.object({ id: idSchema }))
+      .query(({ input }) => school.getAdmissionAssessmentForAdmin(input.id)),
+    setAdmissionAssessmentWrittenScore: schoolAdminProcedure
+      .input(z.object({
+        id: idSchema,
+        writtenScore: z.number().min(0).max(8).refine(value => Number.isInteger(value * 2), "Score must use half-point increments"),
+      }))
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email)
+          throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
+        return school.setAdmissionAssessmentWrittenScore(input.id, input.writtenScore, ctx.user.email);
       }),
     saveStudent: schoolAdminProcedure
       .input(z.object({ id: idSchema.optional(), student: studentSchema }))

@@ -1,8 +1,9 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { and, asc, desc, eq, gte } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import {
   attendance,
+  admissionApplications,
   departments,
   grades,
   parentFeedback,
@@ -22,6 +23,13 @@ import {
 } from "./schoolAccess";
 import { getDb } from "./db";
 import { sanitizeSchoolImage, type SchoolImageMime } from "./galleryImage";
+import { getAdmissionAssessmentDurationMinutes, requiresAdmissionAssessment } from "./schoolValidation";
+import {
+  getAdmissionAssessmentQuestions,
+  getAdmissionAssessmentWrittenMaximum,
+  getPublicAssessmentQuestions,
+  scoreAdmissionAssessment,
+} from "./admissionAssessmentBank";
 import { storageGetSignedUrl, storagePut } from "./storage";
 
 async function requireDb() {
@@ -337,6 +345,380 @@ export async function markParentFeedbackReviewed(id: string, adminEmail: string)
     throw new TRPCError({ code: "NOT_FOUND", message: "Feedback not found" });
   }
   return { id, status: "reviewed" as const };
+}
+
+export async function submitAdmissionApplication(application: {
+  studentName: string;
+  requestedClass: string;
+  guardianName: string;
+  guardianEmail: string;
+  guardianPhone: string;
+  privacyAcknowledged: true;
+}) {
+  const email = normalizeSchoolEmail(application.guardianEmail);
+  if (!email)
+    throw new TRPCError({ code: "BAD_REQUEST", message: "A valid guardian email is required" });
+  const db = await requireDb();
+  const now = new Date();
+  const assessmentRequired = requiresAdmissionAssessment(application.requestedClass);
+  const assessmentToken = assessmentRequired ? randomBytes(32).toString("base64url") : null;
+  const assessmentTokenHash = assessmentToken
+    ? createHash("sha256").update(assessmentToken).digest("hex")
+    : null;
+  const since = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  await db.transaction(async tx => {
+    const recent = await tx
+      .select({ id: admissionApplications.id })
+      .from(admissionApplications)
+      .where(
+        and(
+          eq(admissionApplications.guardianEmail, email),
+          gte(admissionApplications.createdAt, since)
+        )
+      )
+      .orderBy(asc(admissionApplications.createdAt))
+      .limit(3)
+      .for("update");
+    if (recent.length >= 3)
+      throw new TRPCError({
+        code: "TOO_MANY_REQUESTS",
+        message: "The daily admission application limit has been reached",
+      });
+
+    await tx.insert(admissionApplications).values({
+      id: randomUUID(),
+      studentName: application.studentName.trim(),
+      requestedClass: application.requestedClass,
+      guardianName: application.guardianName.trim(),
+      guardianEmail: email,
+      guardianPhone: application.guardianPhone.trim(),
+      privacyAcknowledgedAt: now,
+      status: "pending",
+      createdAt: now,
+      assessmentTokenHash,
+    });
+  });
+  return assessmentToken
+    ? { submitted: true as const, testToken: assessmentToken }
+    : { submitted: true as const };
+}
+
+export async function getAdmissionApplicationsForAdmin() {
+  const db = await requireDb();
+  const applications = await db
+    .select({
+      id: admissionApplications.id,
+      studentName: admissionApplications.studentName,
+      requestedClass: admissionApplications.requestedClass,
+      guardianName: admissionApplications.guardianName,
+      guardianEmail: admissionApplications.guardianEmail,
+      guardianPhone: admissionApplications.guardianPhone,
+      privacyAcknowledgedAt: admissionApplications.privacyAcknowledgedAt,
+      status: admissionApplications.status,
+      createdAt: admissionApplications.createdAt,
+      reviewedByEmail: admissionApplications.reviewedByEmail,
+      reviewedAt: admissionApplications.reviewedAt,
+      assessmentStartedAt: admissionApplications.assessmentStartedAt,
+      assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+      assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
+      assessmentAutoScore: admissionApplications.assessmentAutoScore,
+      assessmentWrittenScore: admissionApplications.assessmentWrittenScore,
+      assessmentScore: admissionApplications.assessmentScore,
+      assessmentReviewedByEmail: admissionApplications.assessmentReviewedByEmail,
+      assessmentReviewedAt: admissionApplications.assessmentReviewedAt,
+    })
+    .from(admissionApplications)
+    .orderBy(desc(admissionApplications.createdAt))
+    .limit(300);
+  return applications.map(application => {
+    const durationMinutes = getAttemptDurationMinutes(
+      application.requestedClass,
+      application.assessmentStartedAt,
+      application.assessmentExpiresAt,
+    );
+    const questions = requiresAdmissionAssessment(application.requestedClass)
+      ? getAdmissionAssessmentQuestions(application.requestedClass, durationMinutes)
+      : [];
+    return {
+      ...application,
+      assessmentAutoMaximum: questions.filter(question => question.type === "mcq").length,
+    };
+  });
+}
+
+export async function setAdmissionApplicationStatus(
+  id: string,
+  status: "pending" | "approved" | "rejected",
+  adminEmail: string
+) {
+  const db = await requireDb();
+  const email = normalizeSchoolEmail(adminEmail);
+  if (!email)
+    throw new TRPCError({ code: "FORBIDDEN", message: "A verified school administrator is required" });
+  const now = new Date();
+  const result = await db
+    .update(admissionApplications)
+    .set({
+      status,
+      reviewedByEmail: status === "pending" ? null : email,
+      reviewedAt: status === "pending" ? null : now,
+    })
+    .where(eq(admissionApplications.id, id));
+  if (result[0].affectedRows === 0)
+    throw new TRPCError({ code: "NOT_FOUND", message: "Admission application not found" });
+  return { id, status };
+}
+
+export async function getAdmissionAssessmentForAdmin(id: string) {
+  const db = await requireDb();
+  const [row] = await db
+    .select({
+      id: admissionApplications.id,
+      requestedClass: admissionApplications.requestedClass,
+      assessmentAnswers: admissionApplications.assessmentAnswers,
+      assessmentAutoScore: admissionApplications.assessmentAutoScore,
+      assessmentWrittenScore: admissionApplications.assessmentWrittenScore,
+      assessmentScore: admissionApplications.assessmentScore,
+      assessmentStartedAt: admissionApplications.assessmentStartedAt,
+      assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+      assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
+      assessmentReviewedByEmail: admissionApplications.assessmentReviewedByEmail,
+      assessmentReviewedAt: admissionApplications.assessmentReviewedAt,
+    })
+    .from(admissionApplications)
+    .where(eq(admissionApplications.id, id))
+    .limit(1);
+  if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Admission application not found" });
+  if (!row.assessmentSubmittedAt || !row.assessmentAnswers)
+    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The assessment has not been submitted" });
+
+  let answers: Array<{ questionId: string; value: number | string }>;
+  try {
+    answers = JSON.parse(row.assessmentAnswers);
+  } catch {
+    throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Assessment responses could not be read" });
+  }
+  const answerById = new Map(answers.map(answer => [answer.questionId, answer.value]));
+  const durationMinutes = getAttemptDurationMinutes(
+    row.requestedClass,
+    row.assessmentStartedAt,
+    row.assessmentExpiresAt,
+  );
+  const questions = getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes);
+  return {
+    id: row.id,
+    grade: row.requestedClass,
+    submittedAt: row.assessmentSubmittedAt,
+    autoScore: row.assessmentAutoScore,
+    writtenScore: row.assessmentWrittenScore,
+    score: row.assessmentScore,
+    reviewedByEmail: row.assessmentReviewedByEmail,
+    reviewedAt: row.assessmentReviewedAt,
+    autoMaximum: questions.filter(question => question.type === "mcq").length,
+    writtenMaximum: getAdmissionAssessmentWrittenMaximum(row.requestedClass, durationMinutes),
+    questions: questions.map(question => ({
+      ...question,
+      answer: answerById.get(question.id) ?? "",
+    })),
+  };
+}
+
+export async function setAdmissionAssessmentWrittenScore(
+  id: string,
+  writtenScore: number,
+  adminEmail: string
+) {
+  const db = await requireDb();
+  const email = normalizeSchoolEmail(adminEmail);
+  if (!email)
+    throw new TRPCError({ code: "FORBIDDEN", message: "A verified school administrator is required" });
+  const [row] = await db
+    .select({
+      requestedClass: admissionApplications.requestedClass,
+      assessmentAutoScore: admissionApplications.assessmentAutoScore,
+      assessmentStartedAt: admissionApplications.assessmentStartedAt,
+      assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+      assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
+    })
+    .from(admissionApplications)
+    .where(eq(admissionApplications.id, id))
+    .limit(1);
+  if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Admission application not found" });
+  if (!row.assessmentSubmittedAt || row.assessmentAutoScore === null)
+    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The submitted assessment is not ready for review" });
+  const maximum = getAdmissionAssessmentWrittenMaximum(
+    row.requestedClass,
+    getAttemptDurationMinutes(row.requestedClass, row.assessmentStartedAt, row.assessmentExpiresAt),
+  );
+  if (writtenScore < 0 || writtenScore > maximum)
+    throw new TRPCError({ code: "BAD_REQUEST", message: `Written score must be between 0 and ${maximum}` });
+  if (!Number.isInteger(writtenScore * 2))
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Written score must use half-point increments" });
+
+  await db
+    .update(admissionApplications)
+    .set({
+      assessmentWrittenScore: writtenScore,
+      assessmentScore: row.assessmentAutoScore + writtenScore,
+      assessmentReviewedByEmail: email,
+      assessmentReviewedAt: new Date(),
+    })
+    .where(eq(admissionApplications.id, id));
+  return { id, assessmentScore: row.assessmentAutoScore + writtenScore };
+}
+
+function hashAdmissionAssessmentToken(token: string) {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+function getAttemptDurationMinutes(grade: string, startedAt: Date | null, expiresAt: Date | null) {
+  if (!startedAt || !expiresAt) return getAdmissionAssessmentDurationMinutes(grade);
+  return Math.round((expiresAt.getTime() - startedAt.getTime()) / 60_000);
+}
+
+function publicAssessment(row: {
+  requestedClass: string;
+  assessmentStartedAt: Date | null;
+  assessmentExpiresAt: Date | null;
+  assessmentSubmittedAt: Date | null;
+}) {
+  if (row.assessmentSubmittedAt) return { status: "submitted" as const };
+  const durationMinutes = getAttemptDurationMinutes(
+    row.requestedClass,
+    row.assessmentStartedAt,
+    row.assessmentExpiresAt,
+  );
+  if (!row.assessmentStartedAt || !row.assessmentExpiresAt)
+    return {
+      status: "ready" as const,
+      grade: row.requestedClass,
+      durationMinutes,
+      questionCount: getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes).length,
+    };
+  if (row.assessmentExpiresAt.getTime() <= Date.now())
+    return { status: "expired" as const };
+  return {
+    status: "in_progress" as const,
+    grade: row.requestedClass,
+    durationMinutes,
+    expiresAt: row.assessmentExpiresAt,
+    questions: getPublicAssessmentQuestions(row.requestedClass, durationMinutes),
+  };
+}
+
+export async function getAdmissionAssessment(token: string) {
+  const db = await requireDb();
+  const [row] = await db
+    .select({
+      requestedClass: admissionApplications.requestedClass,
+      status: admissionApplications.status,
+      assessmentStartedAt: admissionApplications.assessmentStartedAt,
+      assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+      assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
+    })
+    .from(admissionApplications)
+    .where(eq(admissionApplications.assessmentTokenHash, hashAdmissionAssessmentToken(token)))
+    .limit(1);
+  if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Assessment link was not found" });
+  if (row.status === "rejected")
+    throw new TRPCError({ code: "FORBIDDEN", message: "This admission request is closed" });
+  return publicAssessment(row);
+}
+
+export async function startAdmissionAssessment(token: string) {
+  const db = await requireDb();
+  const tokenHash = hashAdmissionAssessmentToken(token);
+  return db.transaction(async tx => {
+    const [row] = await tx
+      .select({
+        id: admissionApplications.id,
+        requestedClass: admissionApplications.requestedClass,
+        status: admissionApplications.status,
+        assessmentStartedAt: admissionApplications.assessmentStartedAt,
+        assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+        assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
+      })
+      .from(admissionApplications)
+      .where(eq(admissionApplications.assessmentTokenHash, tokenHash))
+      .limit(1)
+      .for("update");
+    if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Assessment link was not found" });
+    if (row.status === "rejected")
+      throw new TRPCError({ code: "FORBIDDEN", message: "This admission request is closed" });
+    if (row.assessmentSubmittedAt) return { status: "submitted" as const };
+    if (row.assessmentStartedAt && row.assessmentExpiresAt)
+      return publicAssessment(row);
+
+    const startedAt = new Date();
+    const durationMinutes = getAdmissionAssessmentDurationMinutes(row.requestedClass);
+    const expiresAt = new Date(startedAt.getTime() + durationMinutes * 60 * 1000);
+    await tx
+      .update(admissionApplications)
+      .set({ assessmentStartedAt: startedAt, assessmentExpiresAt: expiresAt })
+      .where(eq(admissionApplications.id, row.id));
+    return publicAssessment({ ...row, assessmentStartedAt: startedAt, assessmentExpiresAt: expiresAt });
+  });
+}
+
+export async function submitAdmissionAssessment(
+  token: string,
+  answers: Array<{ questionId: string; value: number | string | null }>
+) {
+  const db = await requireDb();
+  const tokenHash = hashAdmissionAssessmentToken(token);
+  await db.transaction(async tx => {
+    const [row] = await tx
+      .select({
+        id: admissionApplications.id,
+        requestedClass: admissionApplications.requestedClass,
+        status: admissionApplications.status,
+        assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+        assessmentStartedAt: admissionApplications.assessmentStartedAt,
+        assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
+        assessmentAnswers: admissionApplications.assessmentAnswers,
+      })
+      .from(admissionApplications)
+      .where(eq(admissionApplications.assessmentTokenHash, tokenHash))
+      .limit(1)
+      .for("update");
+    if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Assessment link was not found" });
+    if (row.status === "rejected")
+      throw new TRPCError({ code: "FORBIDDEN", message: "This admission request is closed" });
+    if (row.assessmentSubmittedAt)
+      throw new TRPCError({ code: "CONFLICT", message: "The assessment has already been submitted" });
+    if (!row.assessmentStartedAt || !row.assessmentExpiresAt)
+      throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Start the assessment before submitting" });
+    if (row.assessmentExpiresAt.getTime() <= Date.now())
+      throw new TRPCError({ code: "FORBIDDEN", message: "The assessment time has expired" });
+
+    const durationMinutes = getAttemptDurationMinutes(
+      row.requestedClass,
+      row.assessmentStartedAt,
+      row.assessmentExpiresAt,
+    );
+    let autoScore: number;
+    try {
+      autoScore = scoreAdmissionAssessment(row.requestedClass, answers, durationMinutes);
+    } catch {
+      throw new TRPCError({
+        code: "BAD_REQUEST",
+        message: "Assessment responses are invalid for this question set",
+      });
+    }
+    const hasWrittenQuestions = getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes).some(
+      question => question.type !== "mcq"
+    );
+    await tx
+      .update(admissionApplications)
+      .set({
+        assessmentSubmittedAt: new Date(),
+        assessmentAnswers: JSON.stringify(answers),
+        assessmentAutoScore: autoScore,
+        assessmentScore: hasWrittenQuestions ? null : autoScore,
+      })
+      .where(eq(admissionApplications.id, row.id));
+  });
+  return { submitted: true as const };
 }
 
 export async function saveStudent(

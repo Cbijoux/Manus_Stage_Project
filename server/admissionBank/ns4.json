@@ -1,0 +1,280 @@
+{
+  "grade": "NS4",
+  "questions": [
+    {
+      "id": "NS4-01",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Li agiman sa a: ‘Lekòl la ta dwe mete yon demièdtan lekti lib nan orè a. Elèv ki li regilyèman rankontre plis vokabilè epi yo pratike konprann lide yo. Se poutèt sa, lekti lib ka ede elèv yo devlope konpetans lang yo.’ Ki konklizyon prensipal agiman an soutni?",
+      "choices": [
+        "Tout elèv ki li chak jou ap jwenn menm nòt nan tout matyè.",
+        "Lekòl la ta dwe konsidere mete lekti lib nan orè a pou ede konpetans lang elèv yo.",
+        "Vokabilè se sèl konpetans yon elèv bezwen pou reyisi.",
+        "Lekti lib dwe ranplase tout lòt aktivite nan lekòl la."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Konklizyon an se lekòl la ta dwe konsidere lekti lib paske sa ka ede devlopman konpetans lang.",
+      "rubric": "1 pwen pou chwazi repons ki idantifye konklizyon agiman an; 0 sinon."
+    },
+    {
+      "id": "NS4-02",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Nan fraz ‘Malgre lapli a te tonbe fò, ekip la kontinye travay jiskaske yo fini’, ki relasyon ekspresyon ‘malgre’ a mete ant de pati fraz la?",
+      "choices": [
+        "Kòz ak konsekans nòmal",
+        "Kontras ant yon obstak ak aksyon ki fèt kanmenm",
+        "De aksyon ki fèt youn apre lòt san kontradiksyon",
+        "Yon kondisyon ki dwe rive anvan aksyon an"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "‘Malgre’ make opozisyon oswa kontras: lapli a se yon obstak, men ekip la kontinye.",
+      "rubric": "1 pwen pou repons ki montre relasyon kontras la; 0 sinon."
+    },
+    {
+      "id": "NS4-03",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Ki fraz ki gen pi bon akò gramatikal epi ki pi klè?",
+      "choices": [
+        "Chak nan elèv yo pote kaye pa yo nan laboratwa a.",
+        "Elèv yo chak pote kaye pa li nan laboratwa a.",
+        "Chak elèv pote kaye pa li nan laboratwa a.",
+        "Chak elèv yo pote kaye pa yo nan laboratwa a."
+      ],
+      "correctIndex": 2,
+      "answerGuide": "Fòm ‘Chak elèv pote kaye pa li’ kenbe sijè sengilye ‘chak elèv’ ak referans sengilye ‘li’.",
+      "rubric": "1 pwen pou chwazi fraz ki gen akò ak referans ki pi klè; 0 sinon."
+    },
+    {
+      "id": "NS4-04",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Ekri de fraz ki fòme yon ti paragraf sou yon desizyon lekòl ou ta renmen amelyore. Fè yon fraz bay pozisyon ou, epi lòt la bay yon rezon presi. Itilize omwen yon konektè lojik.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Repons lan dwe prezante yon pozisyon ki konprann, yon rezon ki gen rapò avè l, epi yon konektè apwopriye tankou ‘paske’, ‘kidonk’ oswa ‘sepandan’.",
+      "rubric": "1 pwen: pozisyon klè ak rezon ki enpòtan; 0 pwen: youn nan de eleman sa yo manke oswa repons lan pa konprann."
+    },
+    {
+      "id": "NS4-05",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Dans la phrase « Bien que les résultats soient encourageants, l'équipe doit répéter l'expérience », quel est le rôle de « bien que » ?",
+      "choices": [
+        "Exprimer une cause certaine",
+        "Introduire une concession ou une opposition",
+        "Indiquer une conséquence directe",
+        "Présenter une condition nécessaire"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "« Bien que » introduit une concession : les résultats sont encourageants, mais une répétition reste nécessaire.",
+      "rubric": "1 point pour l'identification de la concession ou de l'opposition; 0 sinon."
+    },
+    {
+      "id": "NS4-06",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Choisissez la phrase dont l'accord est correct.",
+      "choices": [
+        "Les données que nous avons recueilli confirment l'hypothèse.",
+        "Les données que nous avons recueillies confirment l'hypothèse.",
+        "Les données que nous avons recueillies confirme l'hypothèse.",
+        "Les donnée que nous avons recueillies confirment l'hypothèse."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "« Données » est féminin pluriel; le participe passé de « recueillir » s'accorde avec le complément direct placé avant, et le verbe « confirment » s'accorde avec le sujet pluriel.",
+      "rubric": "1 point pour la phrase correctement accordée; 0 sinon."
+    },
+    {
+      "id": "NS4-07",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Une enquête indique que 62 % des élèves interrogés préfèrent commencer les cours plus tard. Quelle conclusion est la plus rigoureuse ?",
+      "choices": [
+        "Tous les élèves de la région veulent commencer plus tard.",
+        "Dans le groupe interrogé, une majorité préfère commencer plus tard.",
+        "Commencer plus tard améliore nécessairement les résultats scolaires.",
+        "Les élèves qui préfèrent commencer plus tard sont moins motivés."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "La conclusion respecte les données et leur portée: elles concernent le groupe interrogé et indiquent une majorité.",
+      "rubric": "1 point pour une conclusion limitée aux répondants et fidèle au pourcentage; 0 sinon."
+    },
+    {
+      "id": "NS4-08",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "short",
+      "prompt": "En deux ou trois phrases, défendez une mesure concrète qui pourrait réduire les déchets dans votre école. Donnez un argument et utilisez au moins un connecteur logique.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Toute proposition réalisable et cohérente convient, par exemple installer des points de tri parce qu'ils facilitent le recyclage. Le texte doit présenter la mesure, un argument pertinent et un connecteur logique.",
+      "rubric": "1 point: mesure concrète et argument pertinent, exprimés dans un français compréhensible; 0 point si la mesure ou l'argument manque, ou si la réponse est incompréhensible."
+    },
+    {
+      "id": "NS4-09",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Fonksyon an defini pa f(x)=2x²−3x+1. Ki valè f(−2)?",
+      "choices": ["3", "9", "15", "11"],
+      "correctIndex": 2,
+      "answerGuide": "f(−2)=2(−2)²−3(−2)+1=2·4+6+1=15.",
+      "rubric": "1 pwen pou repons 15; 0 sinon."
+    },
+    {
+      "id": "NS4-10",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon triyang rektang gen de kote ki fòme ang dwat la ki mezire 9 cm ak 12 cm. Ki longè ipotenuz la?",
+      "choices": ["13 cm", "15 cm", "18 cm", "21 cm"],
+      "correctIndex": 1,
+      "answerGuide": "Dapre teyorèm Pitagò: c²=9²+12²=81+144=225, kidonk c=15 cm.",
+      "rubric": "1 pwen pou 15 cm; 0 sinon."
+    },
+    {
+      "id": "NS4-11",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Rezoud ekwasyon 3(2x−1)=2x+13. Bay valè x la epi montre yon liy kalkil ki jistifye repons lan.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "6x−3=2x+13; 4x=16; x=4.",
+      "rubric": "1 pwen: x=4 epi gen omwen yon etap kalkil kòrèk ki mennen nan repons lan; 0 pwen: repons lan oswa rezònman an pa kòrèk."
+    },
+    {
+      "id": "NS4-12",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "long",
+      "prompt": "Yon klib lekòl ap vann tikè pou yon aktivite. Pri nòmal la se 250 goud pou chak tikè, epi gen yon frè fiks 1 500 goud pou lwe sal la. Depans total yo se 6 500 goud. Klib la vann x tikè epi revni nèt la (lajan ki rete apre depans) se R(x)=250x−6 500. (a) Ekri fonksyon pou revni total avan depans yo. (b) Konbyen tikè klib la dwe vann pou revni nèt li rive 3 500 goud? (c) Si li vann 40 tikè, èske li fè pwofi oswa pèt, e konbyen? Montre kalkil yo.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "(a) Revni total la se V(x)=250x. (b) 250x−6 500=3 500; 250x=10 000; x=40 tikè. (c) R(40)=250(40)−6 500=10 000−6 500=3 500 goud; se pwofi 3 500 goud.",
+      "rubric": "2 pwen total: 1 pwen pou V(x)=250x ak ekwasyon/rezolisyon ki bay x=40; 1 pwen pou kalkil R(40)=3 500 goud ak konklizyon pwofi 3 500 goud. Bay pwen pasyèl pou etap ki kòrèk yo menm si gen yon ti erè aritmetik pita."
+    },
+    {
+      "id": "NS4-13",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon elèv vle teste si kantite limyè afekte kwasans plant pwa. Ki konsepsyon eksperyans ki pi bon pou teste sa?",
+      "choices": [
+        "Mete yon plant nan solèy ak yon lòt nan lonbraj, men wouze yo diferan epi sèvi ak tè diferan.",
+        "Sèvi ak plizyè plant ki sanble, bay yo menm dlo, tè ak tanperati, varye kantite limyè sèlman, epi mezire kwasans yo sou menm dire a.",
+        "Mete yon plant nan solèy epi mezire wotè li yon sèl fwa, san konparezon.",
+        "Chwazi plant ki deja pi wo yo pou mete nan limyè epi pi piti yo nan fènwa."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Bon konsepsyon an varye yon sèl faktè endepandan (limyè), kontwole lòt kondisyon yo, epi mezire rezilta sou plizyè plant pandan menm dire a.",
+      "rubric": "1 pwen pou konsepsyon ki izole kantite limyè kòm sèl varyab epi pèmèt konparezon; 0 sinon."
+    },
+    {
+      "id": "NS4-14",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Nan yon rapò, yon ekip mezire tan yon boul pran pou desann yon ranp: 2.1 s, 2.0 s, 2.2 s. Yon lòt ekip jwenn 3.0 s, men boul pa yo te gen yon lòt mas. Ki pi bon fason pou ekip la prezante rezilta pa l yo?",
+      "choices": [
+        "Ekri sèlman 2.0 s paske se tan ki pi kout la.",
+        "Bay twa mezi yo, kalkile mwayèn nan (2.1 s), epi presize mas boul la ak lòt kondisyon mezi yo.",
+        "Konbine tout mezi toude ekip yo epi deklare mwayèn nan pou menm boul la.",
+        "Kache mezi ki pi diferan nan chak seri pou rapò a parèt pi pwòp."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Mwayèn twa mezi yo se (2.1+2.0+2.2)/3=6.3/3=2.1 s. Rapò a dwe bay mezi yo ak kondisyon eksperyans lan; rezilta boul ki gen lòt mas la pa dwe melanje san kontwòl.",
+      "rubric": "1 pwen pou chwazi prezantasyon transparan ak mwayèn kòrèk 2.1 s; 0 sinon."
+    },
+    {
+      "id": "NS4-15",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Yon siklis vwayaje 150 mèt nan 12 segonn ak vitès ki rete konstan. Kalkile vitès mwayèn li an m/s, epi ekri fòmil ou itilize a.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Vitès = distans ÷ tan = 150 m ÷ 12 s = 12.5 m/s.",
+      "rubric": "1 pwen: fòmil vitès=distans/tan ak repons 12.5 m/s; 0 pwen si valè oswa inite a pa kòrèk."
+    },
+    {
+      "id": "NS4-16",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "long",
+      "prompt": "Nan yon etid sou fotosentèz, elèv yo mezire kantite bul oksijèn yon plant akwatik pwodui nan yon minit. Yo jwenn mwayèn sa yo: 5 bul/min nan limyè fèb, 12 bul/min nan limyè mwayen, 18 bul/min nan limyè fò. Eksplike modèl done yo, bay yon konklizyon ki limite ak sa done yo soutni, epi pwopoze yon amelyorasyon pou fè eksperyans lan pi fyab. Montre kijan pwopozisyon ou a ta ede.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Done yo montre pwodiksyon bul la ogmante lè entansite limyè a pase fèb pou rive fò (5, 12, 18 bul/min). Sa soutni lide ke nan kondisyon tès sa a plis limyè te asosye ak plis pwodiksyon oksijèn; li pa pwouve sa ap kontinye ogmante san limit ni pou tout plant. Repete mezi yo plizyè fwa pou chak nivo limyè epi kalkile mwayèn (kenbe lòt faktè tankou tanperati ak distans fiks) ta diminye efè erè aza epi ogmante fyab la.",
+      "rubric": "2 pwen total: 1 pwen pou dekri tandans done yo epi bay konklizyon ki pa depase prèv la; 1 pwen pou yon amelyorasyon apwopriye (tankou repete mezi oswa kontwole lòt varyab) ak eksplikasyon kijan li amelyore fyab la."
+    },
+    {
+      "id": "NS4-17",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Tout manm klib deba yo li omwen yon atik pa semèn. Nadia se manm klib deba a. Ki konklizyon ki suiv lojikman?",
+      "choices": [
+        "Nadia li omwen yon atik pa semèn.",
+        "Nadia li egzakteman yon atik pa semèn.",
+        "Tout moun ki li atik yo se manm klib deba a.",
+        "Nadia li yon atik chak jou."
+      ],
+      "correctIndex": 0,
+      "answerGuide": "Règ la aplike pou tout manm klib la, epi Nadia se manm; kidonk li li omwen yon atik pa semèn.",
+      "rubric": "1 pwen pou konklizyon ki nesesè a; 0 sinon."
+    },
+    {
+      "id": "NS4-18",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Si yon rapò egzakteman ekilibre, pwa bò gòch la egal pwa bò dwat la. Nan rapò P a, bò gòch la pi lou pase bò dwat la. Ki konklizyon ki valab?",
+      "choices": [
+        "Rapò P a egzakteman ekilibre.",
+        "Rapò P a pa egzakteman ekilibre.",
+        "Bò dwat rapò P a pi lou.",
+        "De bò yo gen menm pwa."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Si pwa yo pa egal, kondisyon pou ekilib egzak la pa satisfè.",
+      "rubric": "1 pwen pou dedwi rapò a pa ekilibre; 0 sinon."
+    },
+    {
+      "id": "NS4-19",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Nan yon kòd, chak lèt ranplase ak pwochen lèt nan alfabè a: A vin B, B vin C, elatriye, epi Z vin A. Dapre menm règ la, ki sa mo ‘LAK’ vin?",
+      "choices": ["MBL", "KZJ", "MAL", "LBK"],
+      "correctIndex": 0,
+      "answerGuide": "L vin M, A vin B, K vin L; kidonk LAK vin MBL.",
+      "rubric": "1 pwen pou MBL; 0 sinon."
+    },
+    {
+      "id": "NS4-20",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Twa dosye A, B ak C klase nan twa plas youn dèyè lòt. A vini anvan B, epi C vini apre B. Ki lòd ki satisfè toude kondisyon yo?",
+      "choices": [
+        "A, B, C",
+        "B, A, C",
+        "C, B, A",
+        "A, C, B"
+      ],
+      "correctIndex": 0,
+      "answerGuide": "A dwe vini anvan B; C dwe vini apre B. Se sèlman lòd A, B, C ki satisfè toude kondisyon yo.",
+      "rubric": "1 pwen pou A, B, C; 0 sinon."
+    }
+  ]
+}
