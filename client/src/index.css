@@ -675,6 +675,11 @@ html, body { background: var(--canvas); }
 .access-assurance { margin: 17px 0; border-color: #e8e2d5; color: #4f6958; background: #f9f7ef; font-size: 10px; }
 .access-assurance svg { color: #96752f; }
 .access-login-button { min-height: 45px; border-radius: 8px; background: #1b5a45; }
+.access-auth-actions { display: grid; gap: 9px; }
+.access-auth-actions .access-login-button, .access-login-secondary { width: 100%; min-height: 44px; justify-content: center; gap: 8px; font-size: 12px; }
+.access-login-secondary { border: 1px solid #dce7df; border-radius: 8px; color: #1b5a45; background: #fff; }
+.access-login-secondary:hover { border-color: #a9c9b7; background: #f7fbf8; }
+.access-auth-note { margin: 9px 0 0; color: #77847a; font-size: 10px; line-height: 1.55; }
 .access-language { margin-top: 19px; padding-top: 14px; border-color: #eee8db; }
 .access-language .language-toggle { width: auto; min-height: 31px; padding: 0 8px; font-size: 10px; }
 .access-contact { display: grid; grid-template-columns: 1fr; align-items: start; gap: 5px; margin-top: 14px; color: #7e887c; font-size: 9px; }

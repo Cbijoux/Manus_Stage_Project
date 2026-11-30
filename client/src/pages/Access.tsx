@@ -7,6 +7,7 @@ import {
   LockKeyhole,
   LogIn,
   ShieldCheck,
+  UserPlus,
   UsersRound,
   WalletCards,
 } from "lucide-react";
@@ -59,9 +60,13 @@ function LoginScreen({ language, setLanguage, onLogin, loginError }: { language:
         <section className="access-card">
           <span className="access-kicker"><LockKeyhole size={15} />{txt("Aksè pwoteje")}</span>
           <h2>{txt("Espas dijital CEBB")}</h2>
-          <p className="access-description">{txt("Paran ka kreye kont yo oswa konekte ak kont Manus yo. Apre sa, sèvi ak imèl ki sou dosye CEBB pitit la; se administrasyon an ki dwe verifye imèl la anvan portal la montre done prive.")}</p>
+          <p className="access-description">{txt("Paran oswa responsab ki poko gen kont ka chwazi “Kreye kont”; moun ki deja gen kont chwazi “Konekte”. Nouvo kont yo pase atravè otantifikasyon Manus, epi aksè a done CEBB mande imèl la matche ak dosye pitit la ak verifikasyon administrasyon an.")}</p>
           <div className="access-assurance"><ShieldCheck size={18} /><span>{txt("Admin yo jere sistèm nan. Paran ak elèv yo wè sèlman enfòmasyon ki otorize pou yo.")}</span></div>
-          <button className="button button-primary access-login-button" type="button" onClick={onLogin}><LogIn size={17} />{txt("Kreye kont oswa konekte an sekirite")}</button>
+          <div className="access-auth-actions">
+            <button className="button button-primary access-login-button" type="button" onClick={onLogin}><UserPlus size={17} />{txt("Kreye kont")}</button>
+            <button className="button access-login-secondary" type="button" onClick={onLogin}><LogIn size={17} />{txt("Mwen deja gen kont — konekte")}</button>
+          </div>
+          <p className="access-auth-note">{txt("Kreye kont la ouvri pòtay sekirite Manus la; sèvi ak opsyon kreyasyon kont ki parèt la si ou se nouvo itilizatè.")}</p>
           {loginError && <p className="form-error" role="alert">{loginError}</p>}
           <div className="access-language"><span>{txt("Lang entèfas")}</span><button type="button" className="language-toggle" onClick={() => setLanguage(language === "ht" ? "fr" : "ht")}><span>{language === "ht" ? "FR" : "HT"}</span>{language === "ht" ? "Français" : "Kreyòl"}</button></div>
           <div className="access-contact"><strong>{txt("Sipò lekòl")}</strong><a href={`mailto:${DIRECTOR_EMAIL}`}>bijouxroosevelt0@gmail.com</a><a href="tel:+50936278271">+50936278271 / 32170837</a><span>{txt("Beaumont, Ayiti")}</span></div>

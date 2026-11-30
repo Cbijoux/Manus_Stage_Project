@@ -28,6 +28,7 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 
 ## Aksè pa wòl ak vi prive — An pwogrè
 - Sèvi ak login Manus OAuth ki deja nan pwojè a; paran yo ka kreye pwòp kont yo; baz done pataje MySQL la se sèl sous done akademik.
+- Paj antre a montre de bouton vizib apa: **Kreye kont** pou nouvo itilizatè ak **Mwen deja gen kont — konekte** pou itilizatè ki deja gen kont. Toulede sèvi ak Manus OAuth; kont lan pou kont li pa bay aksè prive, epi imèl paran an dwe matche ak dosye CEBB a apre administrasyon verifye li.
 - Direksyon gen aksè konplè; pwofesè, sekretè ak kontab dwe resevwa sèlman dwa ki nesesè pou travay yo, epi yo poko gen login/wòl operasyonèl nan pwototip aktyèl la.
 - Kreye yon kont pou kont li pa bay aksè ak enfòmasyon CEBB; imèl kont lan dwe matche ak imèl responsab ki sou dosye elèv la anvan paran jwenn aksè.
 - OAuth Manus pa bay `email_verified`; administratè dwe konfime manyèlman imèl paran/elèv ki sou fich la. Chanje adrès la dwe retire apwobasyon an jiskaske admin verifye nouvo adrès la.
