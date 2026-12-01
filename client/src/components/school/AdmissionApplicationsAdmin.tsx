@@ -3,6 +3,7 @@ import { Check, Clock3, GraduationCap, ShieldCheck, X } from "lucide-react";
 import { toast } from "sonner";
 import { tr, useLanguage } from "@/lib/language";
 import { trpc } from "@/lib/trpc";
+import AdmissionQuestionSettings from "./AdmissionQuestionSettings";
 
 type ApplicationStatus = "pending" | "approved" | "rejected";
 type AdmissionRow = {
@@ -77,6 +78,8 @@ export default function AdmissionApplicationsAdmin() {
         <div><span className="eyebrow">{txt("Dosye konfidansyèl")}</span><h2 id="admission-admin-title">{txt("Demann admisyon")}</h2><p>{txt("Aplikasyon yo vizib sèlman pou administratè CEBB otorize yo. Apwobasyon an pa kreye yon fich elèv; enskripsyon an fèt manyèlman apre verifikasyon.")}</p></div>
         <span className="privacy-mark"><ShieldCheck size={17} />{txt("Admin sèlman")}</span>
       </header>
+
+      <AdmissionQuestionSettings />
 
       <section className="panel feedback-admin-list">
         <div className="panel-heading"><div><span className="eyebrow">{txt("Bwat resepsyon prive")}</span><h3>{txt("Aplikasyon resevwa")}</h3></div><span className="soft-count" aria-label={`${pendingCount} ${txt("an atant")}`}>{pendingCount}</span></div>

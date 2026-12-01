@@ -4,6 +4,7 @@ import { TRPCError } from "@trpc/server";
 import {
   attendance,
   admissionApplications,
+  admissionAssessmentSettings,
   departments,
   grades,
   parentFeedback,
@@ -23,7 +24,7 @@ import {
 } from "./schoolAccess";
 import { getDb } from "./db";
 import { sanitizeSchoolImage, type SchoolImageMime } from "./galleryImage";
-import { getAdmissionAssessmentDurationMinutes, requiresAdmissionAssessment } from "./schoolValidation";
+import { getAdmissionAssessmentDurationMinutes, isAdmissionAssessmentSubmissionWithinGrace, requiresAdmissionAssessment } from "./schoolValidation";
 import {
   getAdmissionAssessmentQuestions,
   getAdmissionAssessmentWrittenMaximum,
@@ -31,6 +32,17 @@ import {
   scoreAdmissionAssessment,
 } from "./admissionAssessmentBank";
 import { storageGetSignedUrl, storagePut } from "./storage";
+import {
+  ADMISSION_ASSESSMENT_CLASSES,
+  ADMISSION_ASSESSMENT_SUBJECTS,
+  admissionAssessmentQuestionBank,
+  getAdmissionAssessmentGradeBand,
+  getAdmissionAssessmentQuestionPool,
+  getAdmissionAssessmentQuestionsByIds,
+  getDefaultAdmissionAssessmentQuestionIds,
+  parseAdmissionAssessmentQuestionIds,
+  scoreAdmissionMCQAssessment,
+} from "./admissionAssessmentQuestionBank";
 
 async function requireDb() {
   const db = await getDb();
@@ -40,6 +52,98 @@ async function requireDb() {
       message: "Database is not available",
     });
   return db;
+}
+
+function getAttemptQuestions(grade: string, durationMinutes: number, serializedIds: string | null) {
+  if (!serializedIds) return getAdmissionAssessmentQuestions(grade, durationMinutes);
+  let ids: string[];
+  try {
+    ids = parseAdmissionAssessmentQuestionIds(serializedIds);
+    return getAdmissionAssessmentQuestionsByIds(ids, grade).map(question => ({
+      id: question.id,
+      subject: question.subject,
+      language: question.language,
+      type: "mcq" as const,
+      prompt: question.prompt,
+      choices: question.choices,
+      correctIndex: question.correctIndex,
+      answerGuide: question.explanation,
+      rubric: "1 point for the correct option; 0 otherwise.",
+    }));
+  } catch {
+    throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Saved admission assessment questions are invalid" });
+  }
+}
+
+function getPublicAttemptQuestions(grade: string, durationMinutes: number, serializedIds: string | null) {
+  if (!serializedIds) return getPublicAssessmentQuestions(grade, durationMinutes);
+  return getAttemptQuestions(grade, durationMinutes, serializedIds).map(question => ({
+    id: question.id,
+    subject: question.subject,
+    language: question.language,
+    type: "mcq" as const,
+    prompt: question.prompt,
+    choices: question.choices,
+  }));
+}
+
+export async function getAdmissionAssessmentQuestionSettingsForAdmin() {
+  const db = await requireDb();
+  const rows = await db.select().from(admissionAssessmentSettings);
+  const saved = new Map(rows.map(row => [row.grade, row]));
+  return {
+    subjects: ADMISSION_ASSESSMENT_SUBJECTS,
+    grades: ADMISSION_ASSESSMENT_CLASSES.map(grade => {
+      const row = saved.get(grade);
+      let questionIds: string[];
+      try {
+        questionIds = row ? parseAdmissionAssessmentQuestionIds(row.questionIds) : getDefaultAdmissionAssessmentQuestionIds(grade);
+        getAdmissionAssessmentQuestionsByIds(questionIds, grade);
+      } catch {
+        questionIds = getDefaultAdmissionAssessmentQuestionIds(grade);
+      }
+      return {
+        grade,
+        questionIds,
+        durationMinutes: row?.durationMinutes ?? getAdmissionAssessmentDurationMinutes(grade),
+        updatedAt: row?.updatedAt ?? null,
+        updatedByEmail: row?.updatedByEmail ?? null,
+      };
+    }),
+    questions: admissionAssessmentQuestionBank,
+  };
+}
+
+export async function saveAdmissionAssessmentQuestionSettings(input: {
+  grade: string;
+  questionIds: string[];
+  durationMinutes: number;
+}, adminEmail: string) {
+  const email = normalizeSchoolEmail(adminEmail);
+  if (!email) throw new TRPCError({ code: "FORBIDDEN", message: "A verified school administrator is required" });
+  try {
+    getAdmissionAssessmentGradeBand(input.grade);
+    if (!Number.isInteger(input.durationMinutes) || input.durationMinutes < 1 || input.durationMinutes > 240)
+      throw new Error("Invalid duration");
+    getAdmissionAssessmentQuestionsByIds(input.questionIds, input.grade);
+  } catch {
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Select valid questions for this class and a duration from 1 to 240 minutes" });
+  }
+  const db = await requireDb();
+  await db.insert(admissionAssessmentSettings).values({
+    grade: input.grade,
+    questionIds: JSON.stringify(input.questionIds),
+    durationMinutes: input.durationMinutes,
+    updatedByEmail: email,
+  }).onDuplicateKeyUpdate({
+    set: {
+      questionIds: JSON.stringify(input.questionIds),
+      durationMinutes: input.durationMinutes,
+      updatedByEmail: email,
+      updatedAt: new Date(),
+    },
+  });
+  return { grade: input.grade, questionCount: input.questionIds.length, durationMinutes: input.durationMinutes };
 }
 
 async function requireStudent(studentId: string) {
@@ -420,6 +524,7 @@ export async function getAdmissionApplicationsForAdmin() {
       reviewedAt: admissionApplications.reviewedAt,
       assessmentStartedAt: admissionApplications.assessmentStartedAt,
       assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+      assessmentQuestionIds: admissionApplications.assessmentQuestionIds,
       assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
       assessmentAutoScore: admissionApplications.assessmentAutoScore,
       assessmentWrittenScore: admissionApplications.assessmentWrittenScore,
@@ -437,7 +542,7 @@ export async function getAdmissionApplicationsForAdmin() {
       application.assessmentExpiresAt,
     );
     const questions = requiresAdmissionAssessment(application.requestedClass)
-      ? getAdmissionAssessmentQuestions(application.requestedClass, durationMinutes)
+      ? getAttemptQuestions(application.requestedClass, durationMinutes, application.assessmentQuestionIds)
       : [];
     return {
       ...application,
@@ -481,6 +586,7 @@ export async function getAdmissionAssessmentForAdmin(id: string) {
       assessmentScore: admissionApplications.assessmentScore,
       assessmentStartedAt: admissionApplications.assessmentStartedAt,
       assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+      assessmentQuestionIds: admissionApplications.assessmentQuestionIds,
       assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
       assessmentReviewedByEmail: admissionApplications.assessmentReviewedByEmail,
       assessmentReviewedAt: admissionApplications.assessmentReviewedAt,
@@ -504,7 +610,7 @@ export async function getAdmissionAssessmentForAdmin(id: string) {
     row.assessmentStartedAt,
     row.assessmentExpiresAt,
   );
-  const questions = getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes);
+  const questions = getAttemptQuestions(row.requestedClass, durationMinutes, row.assessmentQuestionIds);
   return {
     id: row.id,
     grade: row.requestedClass,
@@ -515,7 +621,7 @@ export async function getAdmissionAssessmentForAdmin(id: string) {
     reviewedByEmail: row.assessmentReviewedByEmail,
     reviewedAt: row.assessmentReviewedAt,
     autoMaximum: questions.filter(question => question.type === "mcq").length,
-    writtenMaximum: getAdmissionAssessmentWrittenMaximum(row.requestedClass, durationMinutes),
+    writtenMaximum: row.assessmentQuestionIds ? 0 : getAdmissionAssessmentWrittenMaximum(row.requestedClass, durationMinutes),
     questions: questions.map(question => ({
       ...question,
       answer: answerById.get(question.id) ?? "",
@@ -538,6 +644,7 @@ export async function setAdmissionAssessmentWrittenScore(
       assessmentAutoScore: admissionApplications.assessmentAutoScore,
       assessmentStartedAt: admissionApplications.assessmentStartedAt,
       assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+      assessmentQuestionIds: admissionApplications.assessmentQuestionIds,
       assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
     })
     .from(admissionApplications)
@@ -546,7 +653,7 @@ export async function setAdmissionAssessmentWrittenScore(
   if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Admission application not found" });
   if (!row.assessmentSubmittedAt || row.assessmentAutoScore === null)
     throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The submitted assessment is not ready for review" });
-  const maximum = getAdmissionAssessmentWrittenMaximum(
+  const maximum = row.assessmentQuestionIds ? 0 : getAdmissionAssessmentWrittenMaximum(
     row.requestedClass,
     getAttemptDurationMinutes(row.requestedClass, row.assessmentStartedAt, row.assessmentExpiresAt),
   );
@@ -581,6 +688,7 @@ function publicAssessment(row: {
   assessmentStartedAt: Date | null;
   assessmentExpiresAt: Date | null;
   assessmentSubmittedAt: Date | null;
+  assessmentQuestionIds?: string | null;
 }) {
   if (row.assessmentSubmittedAt) return { status: "submitted" as const };
   const durationMinutes = getAttemptDurationMinutes(
@@ -593,7 +701,9 @@ function publicAssessment(row: {
       status: "ready" as const,
       grade: row.requestedClass,
       durationMinutes,
-      questionCount: getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes).length,
+      questionCount: row.assessmentQuestionIds
+        ? parseAdmissionAssessmentQuestionIds(row.assessmentQuestionIds).length
+        : getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes).length,
     };
   if (row.assessmentExpiresAt.getTime() <= Date.now())
     return { status: "expired" as const };
@@ -602,7 +712,7 @@ function publicAssessment(row: {
     grade: row.requestedClass,
     durationMinutes,
     expiresAt: row.assessmentExpiresAt,
-    questions: getPublicAssessmentQuestions(row.requestedClass, durationMinutes),
+    questions: getPublicAttemptQuestions(row.requestedClass, durationMinutes, row.assessmentQuestionIds ?? null),
   };
 }
 
@@ -614,6 +724,7 @@ export async function getAdmissionAssessment(token: string) {
       status: admissionApplications.status,
       assessmentStartedAt: admissionApplications.assessmentStartedAt,
       assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+      assessmentQuestionIds: admissionApplications.assessmentQuestionIds,
       assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
     })
     .from(admissionApplications)
@@ -622,6 +733,20 @@ export async function getAdmissionAssessment(token: string) {
   if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Assessment link was not found" });
   if (row.status === "rejected")
     throw new TRPCError({ code: "FORBIDDEN", message: "This admission request is closed" });
+  if (!row.assessmentStartedAt && !row.assessmentSubmittedAt) {
+    const [savedSettings] = await db.select().from(admissionAssessmentSettings)
+      .where(eq(admissionAssessmentSettings.grade, row.requestedClass)).limit(1);
+    const ids = savedSettings
+      ? parseAdmissionAssessmentQuestionIds(savedSettings.questionIds)
+      : getDefaultAdmissionAssessmentQuestionIds(row.requestedClass);
+    getAdmissionAssessmentQuestionsByIds(ids, row.requestedClass);
+    return {
+      status: "ready" as const,
+      grade: row.requestedClass,
+      durationMinutes: savedSettings?.durationMinutes ?? getAdmissionAssessmentDurationMinutes(row.requestedClass),
+      questionCount: ids.length,
+    };
+  }
   return publicAssessment(row);
 }
 
@@ -636,6 +761,7 @@ export async function startAdmissionAssessment(token: string) {
         status: admissionApplications.status,
         assessmentStartedAt: admissionApplications.assessmentStartedAt,
         assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
+        assessmentQuestionIds: admissionApplications.assessmentQuestionIds,
         assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
       })
       .from(admissionApplications)
@@ -649,14 +775,22 @@ export async function startAdmissionAssessment(token: string) {
     if (row.assessmentStartedAt && row.assessmentExpiresAt)
       return publicAssessment(row);
 
+    const [savedSettings] = await tx.select().from(admissionAssessmentSettings)
+      .where(eq(admissionAssessmentSettings.grade, row.requestedClass)).limit(1);
+    const questionIds = savedSettings
+      ? parseAdmissionAssessmentQuestionIds(savedSettings.questionIds)
+      : getDefaultAdmissionAssessmentQuestionIds(row.requestedClass);
+    getAdmissionAssessmentQuestionsByIds(questionIds, row.requestedClass);
+    const durationMinutes = savedSettings?.durationMinutes ?? getAdmissionAssessmentDurationMinutes(row.requestedClass);
     const startedAt = new Date();
-    const durationMinutes = getAdmissionAssessmentDurationMinutes(row.requestedClass);
     const expiresAt = new Date(startedAt.getTime() + durationMinutes * 60 * 1000);
-    await tx
-      .update(admissionApplications)
-      .set({ assessmentStartedAt: startedAt, assessmentExpiresAt: expiresAt })
-      .where(eq(admissionApplications.id, row.id));
-    return publicAssessment({ ...row, assessmentStartedAt: startedAt, assessmentExpiresAt: expiresAt });
+    const serializedIds = JSON.stringify(questionIds);
+    await tx.update(admissionApplications).set({
+      assessmentStartedAt: startedAt,
+      assessmentExpiresAt: expiresAt,
+      assessmentQuestionIds: serializedIds,
+    }).where(eq(admissionApplications.id, row.id));
+    return publicAssessment({ ...row, assessmentStartedAt: startedAt, assessmentExpiresAt: expiresAt, assessmentQuestionIds: serializedIds });
   });
 }
 
@@ -676,6 +810,7 @@ export async function submitAdmissionAssessment(
         assessmentStartedAt: admissionApplications.assessmentStartedAt,
         assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
         assessmentAnswers: admissionApplications.assessmentAnswers,
+        assessmentQuestionIds: admissionApplications.assessmentQuestionIds,
       })
       .from(admissionApplications)
       .where(eq(admissionApplications.assessmentTokenHash, tokenHash))
@@ -688,8 +823,8 @@ export async function submitAdmissionAssessment(
       throw new TRPCError({ code: "CONFLICT", message: "The assessment has already been submitted" });
     if (!row.assessmentStartedAt || !row.assessmentExpiresAt)
       throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Start the assessment before submitting" });
-    if (row.assessmentExpiresAt.getTime() <= Date.now())
-      throw new TRPCError({ code: "FORBIDDEN", message: "The assessment time has expired" });
+    if (!isAdmissionAssessmentSubmissionWithinGrace(row.assessmentExpiresAt))
+      throw new TRPCError({ code: "FORBIDDEN", message: "The assessment submission window has expired" });
 
     const durationMinutes = getAttemptDurationMinutes(
       row.requestedClass,
@@ -697,17 +832,23 @@ export async function submitAdmissionAssessment(
       row.assessmentExpiresAt,
     );
     let autoScore: number;
+    let hasWrittenQuestions: boolean;
     try {
-      autoScore = scoreAdmissionAssessment(row.requestedClass, answers, durationMinutes);
+      if (row.assessmentQuestionIds) {
+        const ids = parseAdmissionAssessmentQuestionIds(row.assessmentQuestionIds);
+        const selectedQuestions = getAdmissionAssessmentQuestionsByIds(ids, row.requestedClass);
+        autoScore = scoreAdmissionMCQAssessment(selectedQuestions, answers);
+        hasWrittenQuestions = false;
+      } else {
+        autoScore = scoreAdmissionAssessment(row.requestedClass, answers, durationMinutes);
+        hasWrittenQuestions = getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes).some(question => question.type !== "mcq");
+      }
     } catch {
       throw new TRPCError({
         code: "BAD_REQUEST",
         message: "Assessment responses are invalid for this question set",
       });
     }
-    const hasWrittenQuestions = getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes).some(
-      question => question.type !== "mcq"
-    );
     await tx
       .update(admissionApplications)
       .set({

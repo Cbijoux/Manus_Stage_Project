@@ -55,6 +55,12 @@ export function getAdmissionAssessmentDurationMinutes(grade: string) {
   return ["NS1", "NS2", "NS3", "NS4"].includes(grade) ? 90 : 30;
 }
 
+export const admissionAssessmentSubmissionGraceMs = 15_000;
+
+export function isAdmissionAssessmentSubmissionWithinGrace(expiresAt: Date, submittedAt = Date.now()) {
+  return submittedAt <= expiresAt.getTime() + admissionAssessmentSubmissionGraceMs;
+}
+
 export const admissionApplicationSchema = z.object({
   studentName: z.string().trim().min(2).max(200),
   requestedClass: z.enum(admissionClassOptions),
@@ -89,5 +95,5 @@ export const admissionAssessmentSubmissionSchema = z.object({
       z.string().max(5000),
       z.null(),
     ]),
-  })).min(20).max(50),
+  })).min(1).max(100),
 });

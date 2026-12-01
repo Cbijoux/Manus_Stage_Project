@@ -31,6 +31,7 @@ export default function AdmissionAssessment() {
   const [submitError, setSubmitError] = useState("");
   const submittingRef = useRef(false);
   const autoSubmitRef = useRef(false);
+  const autoRetryAfterRef = useRef(0);
   const state = attempt ?? assessment.data;
   const questions: TestQuestion[] = state?.status === "in_progress" ? state.questions : [];
   const expiresAt = state?.status === "in_progress" ? state.expiresAt : null;
@@ -55,6 +56,10 @@ export default function AdmissionAssessment() {
         onSuccess: () => setSubmitted(true),
         onError: () => {
           submittingRef.current = false;
+          if (automatic) {
+            autoSubmitRef.current = false;
+            autoRetryAfterRef.current = Date.now() + 3000;
+          }
           setSubmitError(txt(automatic
             ? "Tan an fini, men repons yo pa t kapab transmèt. Tcheke koneksyon an epi eseye voye yo ankò."
             : "Nou pa t kapab soumèt tès la. Verifye koneksyon an epi eseye ankò."));
@@ -68,7 +73,7 @@ export default function AdmissionAssessment() {
     const tick = () => {
       const remaining = Math.max(0, Math.ceil((new Date(expiresAt).getTime() - Date.now()) / 1000));
       setSecondsLeft(remaining);
-      if (remaining <= 5 && !autoSubmitRef.current && !submitted) {
+      if (remaining <= 5 && !autoSubmitRef.current && !submitted && Date.now() >= autoRetryAfterRef.current) {
         autoSubmitRef.current = true;
         submitNow(true);
       }
@@ -110,7 +115,12 @@ export default function AdmissionAssessment() {
         </div>
 
         {!token ? (
-          <div className="admission-test-state"><ShieldCheck /><strong>{txt("Lyen tès la pa konplè.")}</strong><p>{txt("Sèvi ak lyen prive CEBB te bay apre demann admisyon an.")}</p></div>
+          <div className="admission-test-state">
+            <ShieldCheck />
+            <strong>{txt("Lyen tès la pa konplè.")}</strong>
+            <p>{txt("Sèvi ak lyen prive CEBB te bay apre demann admisyon an.")}</p>
+            <a className="button button-outline" href="/#admission-title">{txt("Voye demann admisyon")}</a>
+          </div>
         ) : assessment.isLoading && !attempt ? (
           <div className="admission-test-state"><Clock3 /><p>{txt("N ap verifye lyen tès la…")}</p></div>
         ) : assessment.isError && !attempt ? (
@@ -125,7 +135,7 @@ export default function AdmissionAssessment() {
         ) : state?.status === "ready" ? (
           <div className="admission-test-state">
             <ShieldCheck /><strong>{txt("Tès la pare")}: {txt(state.grade)}</strong>
-            <p>{state.questionCount} {txt("kesyon")} · {state.durationMinutes} {txt("minit")} · {txt("yon sèl tantativ")}. {txt("Revèy la kòmanse lè ou peze Kòmanse.")} {txt(state.grade.startsWith("NS") ? "Tès NS1–NS4 la gen 10 QCM, 20 repons kout ak 20 repons long." : "Tès 7e–9e AF la gen 20 kesyon chwa miltip.")}</p>
+            <p>{state.questionCount} {txt("kesyon chwa miltip")} · {state.durationMinutes} {txt("minit")} · {txt("yon sèl tantativ")}. {txt("Revèy la kòmanse lè ou peze Kòmanse.")} {txt("Koreksyon an fèt otomatikman; nòt la rete prive pou CEBB.")}</p>
             <button className="button button-primary" type="button" onClick={startAttempt} disabled={start.isPending}>{start.isPending ? txt("N ap kòmanse…") : txt("Kòmanse tès admisyon an")}</button>
             {start.isError && <p className="form-error" role="alert">{txt("Nou pa t kapab kòmanse tès la. Eseye ankò.")}</p>}
           </div>
@@ -165,7 +175,7 @@ export default function AdmissionAssessment() {
                 </fieldset>
               ))}
               {submitError && <div className="inline-error" role="alert">{submitError}</div>}
-              <div className="admission-test-submitbar"><small>{txt("Repons ekri yo pral korije manyèlman pa administrasyon CEBB. Nòt la rete prive.")}</small><button className="button button-primary" type="submit" disabled={submit.isPending || (secondsLeft !== null && secondsLeft <= 0)}>{submit.isPending ? txt("Ap voye…") : txt("Soumèt tès la")}</button></div>
+              <div className="admission-test-submitbar"><small>{txt("Koreksyon an fèt otomatikman; nòt la rete prive pou CEBB.")}</small><button className="button button-primary" type="submit" disabled={submit.isPending || (secondsLeft !== null && secondsLeft <= 0)}>{submit.isPending ? txt("Ap voye…") : txt("Soumèt tès la")}</button></div>
             </form>
           </>
         ) : null}

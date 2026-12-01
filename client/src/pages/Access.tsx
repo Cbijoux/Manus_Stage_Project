@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import {
   BookOpen,
   CalendarDays,
+  ArrowRight,
+  ClipboardCheck,
   GraduationCap,
   Image,
   LockKeyhole,
@@ -53,6 +55,18 @@ function LoginScreen({ language, setLanguage, onLogin, loginError }: { language:
           <h1>{txt("Aprann jodi a.")}<em>{txt("Dirije demen.")}</em></h1>
           <p>{txt("Nan Collège Évangélique Baptiste de Beaumont, nou akonpaye chak elèv pou l aprann, grandi nan bon prensip, epi prepare tèt li pou lavni.")}</p>
           <div className="access-hero-proof"><ShieldCheck size={17} /><span>{txt("Yon espas dijital ki òganize, bileng epi pwoteje pou kominote CEBB la.")}</span></div>
+          <nav className="access-family-options" aria-label={txt("Opsyon pou paran ak responsab")}>
+            <a className="access-family-option" href="#admission-title">
+              <span className="access-family-option-icon"><UserPlus size={18} /></span>
+              <span className="access-family-option-copy"><strong>{txt("Demann admisyon")}</strong><small>{txt("Kòmanse yon demann pou pitit ou a.")}</small></span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a className="access-family-option access-family-option-test" href="/admission-test">
+              <span className="access-family-option-icon"><ClipboardCheck size={18} /></span>
+              <span className="access-family-option-copy"><strong>{txt("Tès admisyon")}</strong><small>{txt("Ou gen lyen prive CEBB la? Ouvri tès la la.")}</small></span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </nav>
           <div className="access-module-grid" aria-label={txt("Kategori sistèm lekòl la")}>
             {ACCESS_CATEGORIES.map(({ label, icon: Icon }) => <div className="access-module-card" key={label}><span><Icon size={17} /></span><strong>{txt(label)}</strong></div>)}
           </div>

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { admissionApplicationSchema, admissionAssessmentSubmissionSchema, getAdmissionAssessmentDurationMinutes, paymentSchema, requiresAdmissionAssessment } from "./schoolValidation";
+import { admissionApplicationSchema, admissionAssessmentSubmissionSchema, getAdmissionAssessmentDurationMinutes, isAdmissionAssessmentSubmissionWithinGrace, admissionAssessmentSubmissionGraceMs, paymentSchema, requiresAdmissionAssessment } from "./schoolValidation";
 import { getAdmissionAssessmentQuestions, getAdmissionAssessmentWrittenMaximum, scoreAdmissionAssessment } from "./admissionAssessmentBank";
+import {
+  ADMISSION_ASSESSMENT_SUBJECTS,
+  admissionAssessmentQuestionBank,
+  getAdmissionAssessmentQuestionPool,
+  getAdmissionAssessmentQuestionsByIds,
+  getDefaultAdmissionAssessmentQuestionIds,
+  scoreAdmissionMCQAssessment,
+} from "./admissionAssessmentQuestionBank";
 
 const validPayment = {
   studentId: "student-123",
@@ -78,6 +86,13 @@ describe("admission assessment validation and scoring", () => {
       expect(requiresAdmissionAssessment(grade)).toBe(true);
   });
 
+  it("allows a short network-only submission grace without changing the assessment timer", () => {
+    const expiresAt = new Date(1_000_000);
+    expect(isAdmissionAssessmentSubmissionWithinGrace(expiresAt, expiresAt.getTime())).toBe(true);
+    expect(isAdmissionAssessmentSubmissionWithinGrace(expiresAt, expiresAt.getTime() + admissionAssessmentSubmissionGraceMs)).toBe(true);
+    expect(isAdmissionAssessmentSubmissionWithinGrace(expiresAt, expiresAt.getTime() + admissionAssessmentSubmissionGraceMs + 1)).toBe(false);
+  });
+
   it("keeps AF assessments at 30 minutes and gives NS1–NS4 90 minutes", () => {
     for (const grade of ["7e AF", "8e AF", "9e AF"])
       expect(getAdmissionAssessmentDurationMinutes(grade)).toBe(30);
@@ -131,15 +146,17 @@ describe("admission assessment validation and scoring", () => {
     expect(meanLength("NS3")).toBeLessThan(meanLength("NS4"));
   });
 
-  it("accepts 20–50 submitted answers to preserve old attempts and support new NS tests", () => {
+  it("accepts submitted answer counts matching configured QCM sets while preserving legacy ranges", () => {
     const makeAnswers = (count: number) => Array.from({ length: count }, (_, index) => ({
       questionId: `question-${index}`,
       value: null,
     }));
+    expect(admissionAssessmentSubmissionSchema.safeParse({ token: "A".repeat(43), answers: makeAnswers(1) }).success).toBe(true);
     expect(admissionAssessmentSubmissionSchema.safeParse({ token: "A".repeat(43), answers: makeAnswers(20) }).success).toBe(true);
     expect(admissionAssessmentSubmissionSchema.safeParse({ token: "A".repeat(43), answers: makeAnswers(50) }).success).toBe(true);
-    expect(admissionAssessmentSubmissionSchema.safeParse({ token: "A".repeat(43), answers: makeAnswers(19) }).success).toBe(false);
-    expect(admissionAssessmentSubmissionSchema.safeParse({ token: "A".repeat(43), answers: makeAnswers(51) }).success).toBe(false);
+    expect(admissionAssessmentSubmissionSchema.safeParse({ token: "A".repeat(43), answers: makeAnswers(100) }).success).toBe(true);
+    expect(admissionAssessmentSubmissionSchema.safeParse({ token: "A".repeat(43), answers: makeAnswers(0) }).success).toBe(false);
+    expect(admissionAssessmentSubmissionSchema.safeParse({ token: "A".repeat(43), answers: makeAnswers(101) }).success).toBe(false);
   });
 
   it("accepts null for unanswered questions and counts them as zero without exposing a score to the applicant", () => {
@@ -163,5 +180,50 @@ describe("admission assessment validation and scoring", () => {
     const answers = questions.map(question => ({ questionId: question.id, value: question.correctIndex }));
     expect(() => scoreAdmissionAssessment("7e AF", [...answers.slice(0, 19), answers[0]!])).toThrow();
     expect(() => scoreAdmissionAssessment("7e AF", answers.map((answer, index) => index === 0 ? { ...answer, value: 9 } : answer))).toThrow();
+  });
+});
+
+
+describe("CEBB configurable admission question bank", () => {
+  it("contains 200 unique French QCM questions with 40 per subject and 20 per subject-band", () => {
+    expect(admissionAssessmentQuestionBank).toHaveLength(200);
+    expect(new Set(admissionAssessmentQuestionBank.map(question => question.id)).size).toBe(200);
+    for (const subject of ADMISSION_ASSESSMENT_SUBJECTS) {
+      const subjectQuestions = admissionAssessmentQuestionBank.filter(question => question.subject === subject);
+      expect(subjectQuestions).toHaveLength(40);
+      expect(subjectQuestions.filter(question => question.gradeBand === "7e–9e AF")).toHaveLength(20);
+      expect(subjectQuestions.filter(question => question.gradeBand === "NS1–NS4")).toHaveLength(20);
+    }
+    for (const question of admissionAssessmentQuestionBank) {
+      expect(question.language).toBe("fr");
+      expect(question.choices).toHaveLength(4);
+      expect(question.correctIndex).toBeGreaterThanOrEqual(0);
+      expect(question.correctIndex).toBeLessThan(4);
+    }
+  });
+
+  it("uses 20/30-minute AF and 50/90-minute NS initial sets, balanced across five subjects", () => {
+    for (const grade of ["7e AF", "8e AF", "9e AF"]) {
+      const ids = getDefaultAdmissionAssessmentQuestionIds(grade);
+      expect(ids).toHaveLength(20);
+      expect(getAdmissionAssessmentQuestionsByIds(ids, grade)).toHaveLength(20);
+    }
+    for (const grade of ["NS1", "NS2", "NS3", "NS4"]) {
+      const ids = getDefaultAdmissionAssessmentQuestionIds(grade);
+      expect(ids).toHaveLength(50);
+      expect(getAdmissionAssessmentQuestionsByIds(ids, grade)).toHaveLength(50);
+    }
+    expect(() => getAdmissionAssessmentQuestionPool("6e AF")).toThrow();
+  });
+
+  it("scores only the selected answers on the server and rejects invalid snapshots", () => {
+    const ids = getDefaultAdmissionAssessmentQuestionIds("7e AF");
+    const questions = getAdmissionAssessmentQuestionsByIds(ids, "7e AF");
+    const answers = questions.map(question => ({ questionId: question.id, value: question.correctIndex }));
+    expect(scoreAdmissionMCQAssessment(questions, answers)).toBe(20);
+    expect(scoreAdmissionMCQAssessment(questions, answers.map(answer => ({ ...answer, value: null })))).toBe(0);
+    expect(() => getAdmissionAssessmentQuestionsByIds([ids[0]!, ids[0]!], "7e AF")).toThrow();
+    expect(() => getAdmissionAssessmentQuestionsByIds(["SCI-021"], "7e AF")).toThrow();
+    expect(() => scoreAdmissionMCQAssessment(questions, answers.slice(1))).toThrow();
   });
 });

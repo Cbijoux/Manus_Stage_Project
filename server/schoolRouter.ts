@@ -142,6 +142,20 @@ export const schoolRouter = router({
           throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
         return school.markParentFeedbackReviewed(input.id, ctx.user.email);
       }),
+    admissionAssessmentQuestionSettings: schoolAdminProcedure.query(() =>
+      school.getAdmissionAssessmentQuestionSettingsForAdmin()
+    ),
+    saveAdmissionAssessmentQuestionSettings: schoolAdminProcedure
+      .input(z.object({
+        grade: z.enum(["7e AF", "8e AF", "9e AF", "NS1", "NS2", "NS3", "NS4"]),
+        questionIds: z.array(z.string().min(1).max(32)).min(1).max(100),
+        durationMinutes: z.number().int().min(1).max(240),
+      }))
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email)
+          throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
+        return school.saveAdmissionAssessmentQuestionSettings(input, ctx.user.email);
+      }),
     admissionApplications: schoolAdminProcedure.query(() =>
       school.getAdmissionApplicationsForAdmin()
     ),

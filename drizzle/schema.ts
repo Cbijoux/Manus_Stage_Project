@@ -220,6 +220,7 @@ export const admissionApplications = mysqlTable(
     assessmentTokenHash: varchar("assessmentTokenHash", { length: 64 }),
     assessmentStartedAt: timestamp("assessmentStartedAt"),
     assessmentExpiresAt: timestamp("assessmentExpiresAt"),
+    assessmentQuestionIds: text("assessmentQuestionIds"),
     assessmentSubmittedAt: timestamp("assessmentSubmittedAt"),
     assessmentAnswers: text("assessmentAnswers"),
     assessmentAutoScore: int("assessmentAutoScore"),
@@ -240,9 +241,18 @@ export const admissionApplications = mysqlTable(
   })
 );
 
+export const admissionAssessmentSettings = mysqlTable("admission_assessment_settings", {
+  grade: varchar("grade", { length: 24 }).primaryKey(),
+  questionIds: text("questionIds").notNull(),
+  durationMinutes: int("durationMinutes").notNull(),
+  updatedByEmail: varchar("updatedByEmail", { length: 320 }).notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
 export type Department = typeof departments.$inferSelect;
 export type SchoolClass = typeof schoolClasses.$inferSelect;
 export type Student = typeof students.$inferSelect;
+export type AdmissionAssessmentSetting = typeof admissionAssessmentSettings.$inferSelect;
 export type Attendance = typeof attendance.$inferSelect;
 export type Grade = typeof grades.$inferSelect;
 export type Payment = typeof payments.$inferSelect;

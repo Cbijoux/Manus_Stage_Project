@@ -25,7 +25,6 @@ export default function AdmissionRequestForm() {
   const txt = (text: string) => tr(language, text);
   const [submitted, setSubmitted] = useState(false);
   const [assessmentLink, setAssessmentLink] = useState("");
-  const [assessmentDurationMinutes, setAssessmentDurationMinutes] = useState(30);
   const [noTestRequired, setNoTestRequired] = useState(false);
   const [error, setError] = useState("");
   const submit = trpc.school.admissions.submit.useMutation();
@@ -54,7 +53,6 @@ export default function AdmissionRequestForm() {
           const token = "testToken" in result && typeof result.testToken === "string" ? result.testToken : "";
           setAssessmentLink(token ? `/admission-test#${encodeURIComponent(token)}` : "");
           const requestedClass = String(values.get("requestedClass") ?? "");
-          setAssessmentDurationMinutes(["NS1", "NS2", "NS3", "NS4"].includes(requestedClass) ? 90 : 30);
           setNoTestRequired(["Kindergarten", "1e AF", "2e AF", "3e AF", "4e AF", "5e AF", "6e AF"].includes(requestedClass));
           setSubmitted(true);
         },
@@ -81,7 +79,7 @@ export default function AdmissionRequestForm() {
         {submitted ? (
           <div className="admission-success" role="status" aria-live="polite">
             <CheckCircle2 size={23} />
-            <div><strong>{txt("Nou resevwa demann lan.")}</strong>{assessmentLink ? <><p>{txt(assessmentDurationMinutes === 90 ? "Demann lan anrejistre an atant. Lè elèv la pare, louvri lyen sa a pou pase tès admisyon an yon sèl fwa. Tan limit 90 minit la kòmanse lè li peze Kòmanse." : "Demann lan anrejistre an atant. Lè elèv la pare, louvri lyen sa a pou pase tès admisyon an yon sèl fwa. Tan limit 30 minit la kòmanse lè li peze Kòmanse.")}</p><a className="button button-primary admission-assessment-link" href={assessmentLink}>{txt("Pase tès admisyon an")}</a><small>{txt("Kenbe lyen prive sa a; li bay aksè ak tès la.")}</small></> : <p>{noTestRequired ? txt("Pou Kindergarten rive nan 6e AF, pa gen tès admisyon. Administrasyon CEBB ap kontakte paran oswa responsab la.") : txt("Nou resevwa demann lan.")}</p>}</div>
+            <div><strong>{txt("Nou resevwa demann lan.")}</strong>{assessmentLink ? <><p>{txt("Demann lan anrejistre an atant. Lè elèv la pare, louvri lyen prive sa a pou pase tès admisyon an yon sèl fwa. Kantite kesyon ak dire a depann de nivo elèv la epi administratè CEBB fikse yo. Revèy la kòmanse lè li peze Kòmanse.")}</p><a className="button button-primary admission-assessment-link" href={assessmentLink}>{txt("Pase tès admisyon an")}</a><small>{txt("Kenbe lyen prive sa a; li bay aksè ak tès la.")}</small></> : <p>{noTestRequired ? txt("Pou Kindergarten rive nan 6e AF, pa gen tès admisyon. Administrasyon CEBB ap kontakte paran oswa responsab la.") : txt("Nou resevwa demann lan.")}</p>}</div>
           </div>
         ) : (
           <form className="admission-form" onSubmit={handleSubmit}>

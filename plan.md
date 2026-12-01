@@ -24,14 +24,14 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 - **Aksè elèv**: elèv ki konekte a ka wè non klas pa li ak rezime klas la sèlman; li pa jwenn laj, nòt, prezans, peman oswa idantite lòt elèv atravè portal la. Itilizasyon ki pi limite sa a chwazi pou pwoteje vi prive minè yo.
 - **Rezime klas pou itilizatè konekte**: kantite elèv ak distribisyon sèks nan klas la (fi/gason/pa espesifye) sèlman. Pa montre non, laj, nòt, balans, peman oswa mwayèn nòt lòt timoun; pa kalkile ni ekspoze mwayèn klas la.
 - **Demann admisyon sou entènèt**: ajoute sou paj piblik prensipal la yon fòm bileng kreyòl/franse ki mande sèlman non elèv la, nivo li ta renmen antre ladan, non paran/responsab la, imèl, telefòn ak konfimasyon li li avi konfidansyalite a. Pa mande dat nesans, sèks, foto, fichye, nòt oswa lòt detay sansib/lib. Chak soumèt valab rete kòm aplikasyon apa ak eta inisyal `pending`; li pa kreye kont, fich elèv oswa peman. Se de kont administratè CEBB otorize yo sèlman ki ka li aplikasyon yo epi make yo revize/fèmen; pa gen lis, rechèch oswa paj detay piblik. Admin verifye aplikasyon an apa epi enskri elèv la manyèlman.
-- **Tès admisyon separe**: Kindergarten rive 6e AF pa pran tès epi yo pa jwenn assessment token. 7e–9e AF rete sou 20 QCM, 30 minit, yon sèl tantativ. Chak nivo NS1–NS4 gen 50 kesyon, 90 minit, yon sèl tantativ: 10 QCM, 20 kout ak 20 long. Gwoup kout yo separe: Anglè 3, Panyòl 2, Bib 10, Kreyòl 3 ak Franse 2. Gwoup long yo separe: 15 kesyon refleksyon ak 5 matematik; 10 QCM yo se rezònman. Kesyon NS yo pi difisil, ak tèks pi long, epi nivo difikilte a ogmante soti NS1 rive NS4. Tan an kòmanse lè sèvè a kòmanse tantativ la. Tantativ NS 20 kesyon ki te deja kòmanse/soumèt yo rete mare ak bank legacy la; nouvo tantativ yo sèvi ak bank 50 kesyon an. Token owaza a rete hash sèlman nan DB; QCM bay nòt otomatik sèlman, repons ekri yo mande revizyon/nòt manyèl admin. Pa montre nòt kandida a, pa deside admisyon otomatikman, epi pa pibliye kle repons yo piblikman.
+- **Tès admisyon separe**: Apre paran an soumèt aplikasyon an, tès la disponib otomatikman pou 7e AF, 8e AF, 9e AF, NS1, NS2, NS3 ak NS4; Kindergarten–6e AF pa resevwa token tès. Nouvo bank lan gen 200 QCM: 40 kesyon pou chak matyè (Français, Bible, Mathématiques, Sciences expérimentales, Sciences sociales). Admin chwazi kesyon yo, kantite kestyon an ak dire a pou chak klas kalifye; kantite a se kantite ID ki nan seleksyon an. Revèy la kòmanse sou sèvè a, yon sèl tantativ sèlman, epi koreksyon QCM yo otomatik sou sèvè a. Rezilta yo rete prive pou admin CEBB; pa bay kandida a nòt/kle repons epi pa pran desizyon admisyon otomatik. Lang kestyon yo poko te espesifye, kidonk premye seri a se yon bouyon an franse pou validasyon CEBB. Tantativ ki deja kòmanse/soumèt yo kenbe bank ak repons legacy yo; nouvo tantativ yo sèvi ak snapshot seleksyon admin nan moman kòmansman an.
 - **Lang**: chwa kreyòl ayisyen/franse rete nan navigatè a; lang lan pa chanje aksè oswa done yo.
 
 ## Estrikti pwojè
 
 - `client/src/pages/Home.tsx`: dashboard CEBB pou administratè, navigasyon, rechèch ak aksyon yo; pa dwe sèvi ak fo done elèv oswa sove dosye lekòl nan `localStorage`.
 - `client/src/pages/Access.tsx` ak `FamilyPortal.tsx`: Manus OAuth login/enskripsyon, bouton antre separe pou kreye kont oswa konekte, pòt aksè admin/paran/elèv, galri piblik sèlman pou foto apwouve, ak fòm fidbak paran prive.
-- `client/src/components/school/AdmissionRequestForm.tsx`, `AdmissionApplicationsAdmin.tsx` ak `client/src/pages/AdmissionAssessment.tsx`: fòm piblik bileng, bwat admin prive pou estati/repons/rubrik/nòt ekri, epi tès token apa pou kandida.
+- `client/src/components/school/AdmissionRequestForm.tsx`, `AdmissionApplicationsAdmin.tsx`, `AdmissionQuestionSettings.tsx` ak `client/src/pages/AdmissionAssessment.tsx`: fòm piblik bileng, bwat admin prive pou aplikasyon/rezilta, zouti pou konfigire kestyon ak dire pa nivo, epi tès token apa pou kandida.
 - `client/src/components/school/SchoolGalleryAdmin.tsx` ak `ParentFeedbackAdmin.tsx`: jesyon admin pou telechajman/moderasyon foto ak bwat resepsyon fidbak prive.
 - `client/src/components/school/StudentForm.tsx`: fòm admin pou enskripsyon/modifikasyon, enkli enfòmasyon responsab elèv la pou lyen aksè paran.
 - `client/src/components/school/StaffForm.tsx`: fòm anyè pèsonèl pou admin.
@@ -39,9 +39,9 @@ Baz done devlopman ak aplikasyon ki ka pibliye a se menm baz done a; migrations 
 - `client/src/components/school/SchoolCalendar.tsx` (pou devlope): dat/lè lokal ki kalkile otomatikman ak jesyon evènman lekòl la.
 - `client/src/lib/school-data.ts`: tip pataje ak ti fonksyon dat/ID sèlman; pa dwe kreye oswa li fo dosye lekòl lokal.
 - `client/src/lib/language.ts`: vokabilè aplikasyon an an kreyòl ayisyen/franse.
-- `server/routers.ts` ak nouvo route/service lekòl nan `server/`: API tRPC ak validation; tout chemen admin separe ak portal paran/elèv.
+- `server/routers.ts` ak nouvo route/service lekòl nan `server/`: API tRPC ak validation; config, bank ak kle repons yo rete dèyè `schoolAdminProcedure`; chemen kandida yo pa janm retounen kle/nòt.
 - `server/db.ts` ak `drizzle/schema.ts`: MySQL/Drizzle, queries ak modèl done yo.
-- `drizzle/`: migrations aditif ak seed yon sèl fwa pou klas debaz yo ak de fonksyonè CEBB yo; pa seed elèv, prezans, nòt oswa peman demo.
+- `drizzle/`: migrations aditif ak seed yon sèl fwa pou klas debaz yo ak de fonksyonè CEBB yo; konfig tès admin ak snapshot kestyon yo pèsiste san efase done; pa seed elèv, prezans, nòt oswa peman demo.
 - `scripts/db-backup.ts` ak `scripts/db-backup-core.ts`: CLI operasyon sèlman pou snapshot bazdone konplè, chifreman, depo ak restore; pa gen endpoint backup/restore piblik.
 - `docs/backup-restore.md`: pwosedi administrasyon pou kenbe kle a, kouri backup, note kle objè a, restore nan bazdone vid, ak fè tès retablisman san manyen bazdone pataje.
 - `client/src/index.css`: vizyèl mak la ak layout ki adapte desktop/mobil.
@@ -84,7 +84,7 @@ Twa direksyon ki te konsidere (pwobabilite chwa ba): **0.07 — Editoryal kanpis
 
 ## Apwòch teknik
 
-Pwojè a sèvi ak React 19, TypeScript, Vite/Tailwind, Lucide, Express, tRPC ak Drizzle/MySQL ki deja enstale. Resous server ak baz done jere deja aktive. Frontend lan li done a atravè tRPC sèlman apre login; sèvis sèvè yo separe aksè admin, paran ak elèv. Kliyan an pa sèvi ak `localStorage` pou dosye elèv, pèsonèl, prezans, nòt oswa peman; chwa lang ka rete lokal. Dev sèvi sou pò 3000 atravè `pnpm dev`. Auto Publish aktif nan konfig platform lan; pa fè push/checkpoint pandan li aktif paske itilizatè a mande pou pa pibliye san otorizasyon apa. Migrations yo ka jenere kòm fichye sèlman, san egzekite yo sou baz MySQL pataje a.
+Pwojè a sèvi ak React 19, TypeScript, Vite/Tailwind, Lucide, Express, tRPC ak Drizzle/MySQL ki deja enstale. Resous server ak baz done jere deja aktive. Frontend lan li done a atravè tRPC sèlman apre login; sèvis sèvè yo separe aksè admin, paran ak elèv. Kliyan an pa sèvi ak `localStorage` pou dosye elèv, pèsonèl, prezans, nòt oswa peman; chwa lang ka rete lokal. Dev sèvi sou pò 3000 atravè `pnpm dev`. Auto Publish deja aktif; itilizatè a otorize migrasyon aditif bank admisyon sa a sou DB pataje a, epi konfig piblikasyon an swiv eta platform lan apre tès yo pase. Pa fè okenn operasyon destriktif sou dosye elèv/aplikasyon ki la deja.
 
 
 ## Limit sèvis peman
