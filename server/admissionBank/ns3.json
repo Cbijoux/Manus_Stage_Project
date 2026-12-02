@@ -1,0 +1,295 @@
+{
+  "grade": "NS3",
+  "questions": [
+    {
+      "id": "NS3-01",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Li pasaj la: «Lè bibliyotèk katye a fèmen bonè, se pa sèlman liv yo ki vin mwens aksesib; se opòtinite pou jèn yo travay ansanm tou ki diminye. Konsèy la ta dwe teste yon orè pwolonje pandan peryòd egzamen an anvan li deside si sa vo lapenn.» Ki pozisyon otè a pran?",
+      "choices": [
+        "Li mande pou bibliyotèk la rete ouvè tout lannuit pandan tout ane a.",
+        "Li pwopoze teste yon orè ki pi long pandan yon peryòd limite.",
+        "Li kwè bibliyotèk la pa itil jèn ki ap prepare egzamen.",
+        "Li mande pou konsèy la fèmen bibliyotèk la pandan egzamen yo."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Otè a sipòte yon esè limite pou orè pwolonje pandan peryòd egzamen an, pa yon chanjman pèmanan tousuit.",
+      "rubric": "1 pwen si chwa B; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-02",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Nan pasaj sa a, ki wòl mo «men» jwe? «Nou dakò pou repare teren an, men nou dwe konnen davans kiyès ki pral pran swen li apre reparasyon an.»",
+      "choices": [
+        "Li ajoute yon lòt rezon ki soutni menm lide a.",
+        "Li entwodui yon opozisyon oswa yon rezèv sou lide ki vini anvan an.",
+        "Li montre yon konsekans ki deja rive.",
+        "Li bay yon egzanp pou esplike mo teren an."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "«Men» make yon kontrast: yo dakò sou reparasyon an, men yo poze yon kondisyon oswa yon kesyon sou antretyen.",
+      "rubric": "1 pwen si chwa B; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-03",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Chwazi fraz kote akò ant sijè a ak vèb la kòrèk, epi kote pwonon «yo» a gen yon referans klè.",
+      "choices": [
+        "Komite a, ansanm ak de konseye yo, deside yo pral pibliye rapò pa li.",
+        "Komite a ak de konseye yo deside yo pral pibliye rapò pa yo.",
+        "Komite a ak de konseye yo deside yo pral pibliye rapò pa yo a.",
+        "Komite a ak de konseye yo deside l pral pibliye rapò pa li."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Lè de gwoup yo konekte ak «ak», yo fòme yon sijè pliryèl; «yo» refere ak komite a ansanm ak konseye yo.",
+      "rubric": "1 pwen si chwa B; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-04",
+      "subject": "Kreyòl",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Nan 2–3 fraz, esplike diferans ant reklamasyon prensipal otè pasaj NS3-01 la ak prèv li bay. Site yon detay nan pasaj la epi di poukisa li soutni reklamasyon an.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Reklamasyon an se bibliyotèk la ta dwe teste yon orè pwolonje pandan egzamen. Detay/prèv la se fèmti bonè diminye aksè ak liv epi opòtinite pou jèn yo travay ansanm. Eksplikasyon an dwe konekte limit aksè sa yo ak rezon pou eseye lòt orè a.",
+      "rubric": "0.5 pwen pou idantifye reklamasyon an; 0.5 pwen pou bay yon detay ki enpòtan epi eksplike koneksyon li. Maksimòm 1 pwen."
+    },
+    {
+      "id": "NS3-05",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Choisissez la phrase dont l'accord du participe passé est correct.",
+      "choices": [
+        "Les lettres que Mari a écrit seront envoyées demain.",
+        "Les lettres que Mari a écrites seront envoyées demain.",
+        "Les lettres que Mari a écrite seront envoyées demain.",
+        "Les lettres que Mari a écrits seront envoyées demain."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Avec l'auxiliaire avoir, le participe passé s'accorde avec le COD placé avant le verbe. «Que» reprend «les lettres», féminin pluriel : écrites.",
+      "rubric": "1 point si la réponse B est choisie; 0 sinon."
+    },
+    {
+      "id": "NS3-06",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Dans cette phrase, que signifie «cependant»? «L'équipe avait peu de temps; cependant, elle a vérifié chaque résultat avant de publier le tableau.»",
+      "choices": [
+        "La vérification est la cause du manque de temps.",
+        "La seconde proposition oppose une difficulté à l'action accomplie.",
+        "La vérification aura lieu après la publication.",
+        "Le mot annonce une liste d'exemples."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "«Cependant» est un connecteur d'opposition/concession : malgré le peu de temps, l'équipe a vérifié les résultats.",
+      "rubric": "1 point si la réponse B est choisie; 0 sinon."
+    },
+    {
+      "id": "NS3-07",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "mcq",
+      "prompt": "Quelle transformation au discours indirect respecte les temps et la personne? Léa dit : «Je terminerai l'expérience demain.» Le lendemain, Léa a dit…",
+      "choices": [
+        "qu'elle terminera l'expérience demain.",
+        "qu'elle terminerait l'expérience le lendemain.",
+        "que je terminerais l'expérience le lendemain.",
+        "qu'elle avait terminé l'expérience la veille."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Dans le récit au passé, le futur devient généralement le conditionnel présent; «je» devient «elle» et «demain» devient «le lendemain».",
+      "rubric": "1 point si la réponse B est choisie; 0 sinon."
+    },
+    {
+      "id": "NS3-08",
+      "subject": "Franse",
+      "language": "fr",
+      "type": "short",
+      "prompt": "En deux ou trois phrases, distingue la thèse et l'argument dans cette affirmation : «Les écoles devraient prévoir un temps hebdomadaire de lecture personnelle, car lire régulièrement aide les élèves à interpréter des textes complexes.»",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "La thèse est que les écoles devraient réserver chaque semaine un temps de lecture personnelle. L'argument est que la lecture régulière aide à interpréter des textes complexes.",
+      "rubric": "0,5 point pour la thèse et 0,5 point pour l'argument correctement distingués. Maximum 1 point."
+    },
+    {
+      "id": "NS3-09",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon boutik diminye pri yon sak 20%, epi li ajoute yon taks 10% sou nouvo pri a. Si pri inisyal la se 2 500 goud, ki pri final la?",
+      "choices": [
+        "2 000 goud",
+        "2 200 goud",
+        "2 250 goud",
+        "2 750 goud"
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Apre rabè a: 2 500 × 0,80 = 2 000 goud. Taks la: 2 000 × 1,10 = 2 200 goud.",
+      "rubric": "1 pwen si chwa B; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-10",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Nan yon triyang, de ang yo mezire x + 15° ak 2x − 5°. Twazyèm ang lan mezire 50°. Ki valè x?",
+      "choices": [
+        "30°",
+        "35°",
+        "40°",
+        "45°"
+      ],
+      "correctIndex": 2,
+      "answerGuide": "(x + 15) + (2x − 5) + 50 = 180; 3x + 60 = 180; 3x = 120; x = 40°. Ang yo mezire 55°, 75° ak 50°, ki fè 180°.",
+      "rubric": "1 pwen si repons lan kòrèk; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-11",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Yon melanj ji gen rapò ji konsantre ak dlo 3:5. Si yo prepare 2 lit melanj, konbyen lit dlo ladan l? Montre kalkil la.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Rapò total pati a se 3 + 5 = 8. Dlo a se 5/8 × 2 = 10/8 = 1,25 lit.",
+      "rubric": "0,5 pwen pou jwenn 8 pati epi idantifye 5 pati dlo; 0,5 pwen pou kalkile 1,25 lit. Maksimòm 1 pwen."
+    },
+    {
+      "id": "NS3-12",
+      "subject": "Matematik",
+      "language": "ht",
+      "type": "long",
+      "prompt": "Yon jaden rektangilè gen longè ki 4 m plis pase lajè li. Perimèt li se 44 m. Kalkile lajè a, longè a ak sipèfisi a. Ekri ekwasyon ou itilize a epi montre etap rezònman yo.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Se pou lajè a x m; longè a x + 4 m. 2[x + (x + 4)] = 44; 4x + 8 = 44; 4x = 36; x = 9 m. Longè a = 13 m. Sipèfisi a = 9 × 13 = 117 m².",
+      "rubric": "1 pwen pou modèl/ekwasyon kòrèk ak rezoud li pou lajè 9 m ak longè 13 m; 1 pwen pou sipèfisi 117 m² ak etap ki montre rezònman an. Maksimòm 2 pwen."
+    },
+    {
+      "id": "NS3-13",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon elèv teste kijan kantite limyè afekte kwasans plant. Li mete 3 plant menm espès nan limyè fèb ak 3 nan limyè fò, ak menm kalite tè, menm kantite dlo ak menm dire eksperyans lan. Ki mezi ki pi byen sèvi kòm varyab depandan an?",
+      "choices": [
+        "Kantite limyè plant yo resevwa.",
+        "Wotè chak plant apre 14 jou.",
+        "Kalite tè tout plant yo genyen.",
+        "Kantite dlo yo bay chak jou."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Wotè plant la se rezilta yo mezire, kidonk se varyab depandan an. Kantite limyè a se varyab endepandan; tè ak dlo se varyab kontwole.",
+      "rubric": "1 pwen si chwa B; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-14",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Yon bwat ki peze 4 kg akselere a 3 m/s² sou yon plan san friksyon. Dapre F = ma, ki fòs nèt ki aji sou bwat la?",
+      "choices": [
+        "1,33 N",
+        "7 N",
+        "12 N",
+        "24 N"
+      ],
+      "correctIndex": 2,
+      "answerGuide": "F = ma = 4 kg × 3 m/s² = 12 N.",
+      "rubric": "1 pwen si chwa C; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-15",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "short",
+      "prompt": "Yon aparèy transfòme 600 J enèji elektrik an 450 J enèji itil. Konbyen enèji ki pa sèvi itilman? Bay repons lan an joul epi ekri soustraksyon an.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Enèji ki pa sèvi itilman = enèji antre − enèji itil = 600 J − 450 J = 150 J.",
+      "rubric": "0,5 pwen pou mete relasyon an kòrèk; 0,5 pwen pou repons 150 J. Maksimòm 1 pwen."
+    },
+    {
+      "id": "NS3-16",
+      "subject": "Syans",
+      "language": "ht",
+      "type": "long",
+      "prompt": "Yon elèv vle teste si tanperati dlo a chanje vitès yon grenn ki fonn. Dekri yon eksperyans jis ak de tanperati dlo diferan. Idantifye varyab endepandan an, varyab depandan an, omwen de varyab pou kenbe menm jan, epi di kijan repete tès la amelyore konklizyon an.",
+      "choices": [],
+      "correctIndex": -1,
+      "answerGuide": "Varyab endepandan: tanperati dlo a. Varyab depandan: tan/grenn pran pou fonn (oswa yon mezi estanda vitès). Kenbe menm volim dlo, menm kalite ak mas grenn, menm veso, menm fason pou brase, epi konpare tanperati ki fikse. Repete plizyè tès pou chak tanperati, kalkile mwayèn, epi konpare rezilta yo; sa redui efè chans/erè mezi. Pa konkli tanperati se kòz chanjman si lòt kondisyon yo pa kontwole.",
+      "rubric": "1 pwen pou yon konsepsyon konparatif ki idantifye kòrèkteman varyab endepandan/depanndan an epi kontwole omwen de lòt faktè; 1 pwen pou repete tès yo, konpare mwayèn/oswa konsistans rezilta yo, epi esplike kijan sa rann konklizyon an pi fyab. Maksimòm 2 pwen."
+    },
+    {
+      "id": "NS3-17",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Tout manm ekip rechèch la te li rapò a. Gen kèk manm ekip rechèch la ki te prezante rezilta yo. Ki deklarasyon ki dwe vre?",
+      "choices": [
+        "Tout moun ki te li rapò a te prezante rezilta yo.",
+        "Gen kèk moun ki te prezante rezilta yo ki te li rapò a.",
+        "Okenn moun ki te li rapò a pa t prezante rezilta yo.",
+        "Tout prezantatè yo te chèchè, men yo pa t li rapò a."
+      ],
+      "correctIndex": 1,
+      "answerGuide": "Moun ki te prezante yo se kèk manm ekip rechèch la, epi tout manm ekip la te li rapò a. Kidonk kèk prezantatè te li rapò a.",
+      "rubric": "1 pwen si chwa B; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-18",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Senk fichye A, B, C, D, E klase youn apre lòt. A vini anvan C; D vini tousuit apre B; E vini apre C. Ki lòd ki posib?",
+      "choices": [
+        "A, B, D, C, E",
+        "B, D, C, E, A",
+        "C, A, B, D, E",
+        "A, C, E, D, B"
+      ],
+      "correctIndex": 0,
+      "answerGuide": "Nan A, B, D, C, E, A vini anvan C; D vini tousuit apre B; epi E vini apre C. Lòt opsyon yo vyole omwen youn nan kondisyon sa yo.",
+      "rubric": "1 pwen si chwa A; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-19",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Si laboratwa a louvri, swa Mira oswa Jo ap antre ladan l. Laboratwa a louvri, epi Mira pa antre. Ki konklizyon ki lojikman swiv?",
+      "choices": [
+        "Jo antre nan laboratwa a.",
+        "Jo pa antre nan laboratwa a.",
+        "Mira ak Jo antre ansanm.",
+        "Laboratwa a pa t louvri."
+      ],
+      "correctIndex": 0,
+      "answerGuide": "Pwopozisyon an garanti omwen youn nan Mira oswa Jo antre. Piske Mira pa antre, Jo dwe antre.",
+      "rubric": "1 pwen si chwa A; 0 pwen sinon."
+    },
+    {
+      "id": "NS3-20",
+      "subject": "Rezònman",
+      "language": "ht",
+      "type": "mcq",
+      "prompt": "Tablo a montre kantite pwoblèm yon elèv rezoud kòrèkteman nan twa tès ki gen menm kantite kesyon: Lendi 18, Mèkredi 21, Vandredi 24. Ki konklizyon done yo jistifye pi byen?",
+      "choices": [
+        "Nòt la ogmante 3 pwoblèm chak fwa yo fè tès la, men done sa yo poukont yo pa pwouve poukisa.",
+        "Kantite pwoblèm yo ogmante paske tès Vandredi a te pi fasil.",
+        "Elèv la ap toujou ajoute 3 repons kòrèk chak fwa, san eksepsyon.",
+        "Elèv la te fè 24 repons kòrèk nan Mèkredi."
+      ],
+      "correctIndex": 0,
+      "answerGuide": "Done yo montre diferans +3 ant Lendi ak Mèkredi, epi +3 ant Mèkredi ak Vandredi. Yo pa bay enfòmasyon sou kòz la ni yo pa jistifye yon prediksyon san limit.",
+      "rubric": "1 pwen si chwa A; 0 pwen sinon."
+    }
+  ]
+}
