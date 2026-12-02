@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { admissionApplicationSchema, admissionAssessmentSubmissionSchema, getAdmissionAssessmentDurationMinutes, isAdmissionAssessmentSubmissionWithinGrace, admissionAssessmentSubmissionGraceMs, paymentSchema, requiresAdmissionAssessment } from "./schoolValidation";
+import { admissionApplicationSchema, admissionAssessmentSubmissionSchema, getAdmissionAssessmentDurationMinutes, getPublicAdmissionAssessmentScore, isAdmissionAssessmentSubmissionWithinGrace, admissionAssessmentSubmissionGraceMs, paymentSchema, requiresAdmissionAssessment } from "./schoolValidation";
 import { getAdmissionAssessmentQuestions, getAdmissionAssessmentWrittenMaximum, scoreAdmissionAssessment } from "./admissionAssessmentBank";
 import {
   ADMISSION_ASSESSMENT_SUBJECTS,
@@ -225,5 +225,37 @@ describe("CEBB configurable admission question bank", () => {
     expect(() => getAdmissionAssessmentQuestionsByIds([ids[0]!, ids[0]!], "7e AF")).toThrow();
     expect(() => getAdmissionAssessmentQuestionsByIds(["SCI-021"], "7e AF")).toThrow();
     expect(() => scoreAdmissionMCQAssessment(questions, answers.slice(1))).toThrow();
+  });
+
+  it("returns the candidate's own QCM score immediately without answer-key data", () => {
+    expect(getPublicAdmissionAssessmentScore({
+      autoScore: 18,
+      finalScore: 18,
+      autoMaximum: 20,
+      writtenMaximum: 0,
+    })).toEqual({
+      score: 18,
+      autoScore: 18,
+      autoMaximum: 20,
+      writtenMaximum: 0,
+      maxScore: 20,
+      writtenPending: false,
+    });
+  });
+
+  it("shows only the auto-corrected subtotal while legacy written answers await review", () => {
+    expect(getPublicAdmissionAssessmentScore({
+      autoScore: 14,
+      finalScore: null,
+      autoMaximum: 20,
+      writtenMaximum: 30,
+    })).toEqual({
+      score: null,
+      autoScore: 14,
+      autoMaximum: 20,
+      writtenMaximum: 30,
+      maxScore: 50,
+      writtenPending: true,
+    });
   });
 });
