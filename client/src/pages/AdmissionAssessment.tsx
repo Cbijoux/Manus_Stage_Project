@@ -53,7 +53,10 @@ export default function AdmissionAssessment() {
         })),
       },
       {
-        onSuccess: () => setSubmitted(true),
+        onSuccess: result => {
+          setAttempt(result);
+          setSubmitted(true);
+        },
         onError: () => {
           submittingRef.current = false;
           if (automatic) {
@@ -96,6 +99,7 @@ export default function AdmissionAssessment() {
     ? "--:--"
     : `${String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:${String(secondsLeft % 60).padStart(2, "0")}`;
   const done = submitted || state?.status === "submitted";
+  const submittedResult = state?.status === "submitted" ? state : null;
 
   return (
     <main className="admission-test-page">
@@ -111,7 +115,7 @@ export default function AdmissionAssessment() {
         <div className="admission-test-heading">
           <span className="eyebrow">{txt("Aksè prive pou tès la")}</span>
           <h1><GraduationCap size={27} />{txt("Tès admisyon CEBB")}</h1>
-          <p>{txt("Tès sa a se yon bouyon pou CEBB revize, se pa yon pwogram ofisyèl. Rezilta yo rete prive pou administrasyon an epi yo pa deside admisyon otomatikman.")}</p>
+          <p>{txt("Tès sa a se yon bouyon pou CEBB revize, se pa yon pwogram ofisyèl. Koreksyon an fèt otomatikman epi nòt kandida a parèt tousuit apre soumèt. Sistèm nan pa pran desizyon admisyon otomatik.")}</p>
         </div>
 
         {!token ? (
@@ -128,14 +132,22 @@ export default function AdmissionAssessment() {
         ) : done ? (
           <div className="admission-test-state admission-test-success" role="status">
             <CheckCircle2 /><strong>{txt("Nou resevwa tès la.")}</strong>
-            <p>{txt("Repons yo rete prive pou administrasyon CEBB; yo pral revize yo. Paj sa a pa montre nòt la epi sistèm nan pa pran desizyon admisyon otomatik.")}</p>
+            {submittedResult?.score !== null && submittedResult ? (
+              <p><strong>{txt("Nòt ou")}:</strong> {submittedResult.score}/{submittedResult.maxScore}. {txt("Koreksyon an fèt otomatikman.")}</p>
+            ) : submittedResult ? (
+              <>
+                <p><strong>{txt("Nòt QCM ou")}:</strong> {submittedResult.autoScore ?? "—"}/{submittedResult.autoMaximum}.</p>
+                {submittedResult.writtenPending && <p>{txt("Kesyon ekri yo poko korije pa administrasyon an; nòt QCM sa a se rezilta ki disponib tousuit.")}</p>}
+              </>
+            ) : null}
+            <p>{txt("Sistèm nan pa pran desizyon admisyon otomatik.")}</p>
           </div>
         ) : state?.status === "expired" ? (
           <div className="admission-test-state admission-test-error"><Clock3 /><strong>{txt("Tan tès la fini.")}</strong><p>{txt("Tantativ sa a fini. Kontakte administrasyon CEBB la pou asistans.")}</p></div>
         ) : state?.status === "ready" ? (
           <div className="admission-test-state">
             <ShieldCheck /><strong>{txt("Tès la pare")}: {txt(state.grade)}</strong>
-            <p>{state.questionCount} {txt("kesyon chwa miltip")} · {state.durationMinutes} {txt("minit")} · {txt("yon sèl tantativ")}. {txt("Revèy la kòmanse lè ou peze Kòmanse.")} {txt("Koreksyon an fèt otomatikman; nòt la rete prive pou CEBB.")}</p>
+            <p>{state.questionCount} {txt("kesyon chwa miltip")} · {state.durationMinutes} {txt("minit")} · {txt("yon sèl tantativ")}. {txt("Revèy la kòmanse lè ou peze Kòmanse.")} {txt("Koreksyon an fèt otomatikman epi nòt la ap parèt tousuit apre soumèt.")}</p>
             <button className="button button-primary" type="button" onClick={startAttempt} disabled={start.isPending}>{start.isPending ? txt("N ap kòmanse…") : txt("Kòmanse tès admisyon an")}</button>
             {start.isError && <p className="form-error" role="alert">{txt("Nou pa t kapab kòmanse tès la. Eseye ankò.")}</p>}
           </div>
@@ -175,7 +187,7 @@ export default function AdmissionAssessment() {
                 </fieldset>
               ))}
               {submitError && <div className="inline-error" role="alert">{submitError}</div>}
-              <div className="admission-test-submitbar"><small>{txt("Koreksyon an fèt otomatikman; nòt la rete prive pou CEBB.")}</small><button className="button button-primary" type="submit" disabled={submit.isPending || (secondsLeft !== null && secondsLeft <= 0)}>{submit.isPending ? txt("Ap voye…") : txt("Soumèt tès la")}</button></div>
+              <div className="admission-test-submitbar"><small>{txt("Apre soumèt, nòt ou ap parèt tousuit.")}</small><button className="button button-primary" type="submit" disabled={submit.isPending || (secondsLeft !== null && secondsLeft <= 0)}>{submit.isPending ? txt("Ap voye…") : txt("Soumèt tès la")}</button></div>
             </form>
           </>
         ) : null}

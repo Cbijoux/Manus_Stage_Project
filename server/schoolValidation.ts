@@ -61,6 +61,22 @@ export function isAdmissionAssessmentSubmissionWithinGrace(expiresAt: Date, subm
   return submittedAt <= expiresAt.getTime() + admissionAssessmentSubmissionGraceMs;
 }
 
+export function getPublicAdmissionAssessmentScore(input: {
+  autoScore: number | null;
+  finalScore: number | null;
+  autoMaximum: number;
+  writtenMaximum: number;
+}) {
+  return {
+    score: input.finalScore ?? (input.writtenMaximum === 0 ? input.autoScore : null),
+    autoScore: input.autoScore,
+    autoMaximum: input.autoMaximum,
+    writtenMaximum: input.writtenMaximum,
+    maxScore: input.autoMaximum + input.writtenMaximum,
+    writtenPending: input.writtenMaximum > 0 && input.finalScore === null,
+  };
+}
+
 export const admissionApplicationSchema = z.object({
   studentName: z.string().trim().min(2).max(200),
   requestedClass: z.enum(admissionClassOptions),

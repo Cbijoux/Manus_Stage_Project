@@ -24,7 +24,7 @@ import {
 } from "./schoolAccess";
 import { getDb } from "./db";
 import { sanitizeSchoolImage, type SchoolImageMime } from "./galleryImage";
-import { getAdmissionAssessmentDurationMinutes, isAdmissionAssessmentSubmissionWithinGrace, requiresAdmissionAssessment } from "./schoolValidation";
+import { getAdmissionAssessmentDurationMinutes, getPublicAdmissionAssessmentScore, isAdmissionAssessmentSubmissionWithinGrace, requiresAdmissionAssessment } from "./schoolValidation";
 import {
   getAdmissionAssessmentQuestions,
   getAdmissionAssessmentWrittenMaximum,
@@ -688,9 +688,39 @@ function publicAssessment(row: {
   assessmentStartedAt: Date | null;
   assessmentExpiresAt: Date | null;
   assessmentSubmittedAt: Date | null;
+  assessmentAutoScore: number | null;
+  assessmentScore: number | null;
   assessmentQuestionIds?: string | null;
 }) {
-  if (row.assessmentSubmittedAt) return { status: "submitted" as const };
+  if (row.assessmentSubmittedAt) {
+    const durationMinutes = getAttemptDurationMinutes(
+      row.requestedClass,
+      row.assessmentStartedAt,
+      row.assessmentExpiresAt,
+    );
+    let autoMaximum: number;
+    let writtenMaximum: number;
+    if (row.assessmentQuestionIds) {
+      autoMaximum = getAdmissionAssessmentQuestionsByIds(
+        parseAdmissionAssessmentQuestionIds(row.assessmentQuestionIds),
+        row.requestedClass,
+      ).length;
+      writtenMaximum = 0;
+    } else {
+      const questions = getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes);
+      autoMaximum = questions.filter(question => question.type === "mcq").length;
+      writtenMaximum = getAdmissionAssessmentWrittenMaximum(row.requestedClass, durationMinutes);
+    }
+    return {
+      status: "submitted" as const,
+      ...getPublicAdmissionAssessmentScore({
+        autoScore: row.assessmentAutoScore,
+        finalScore: row.assessmentScore,
+        autoMaximum,
+        writtenMaximum,
+      }),
+    };
+  }
   const durationMinutes = getAttemptDurationMinutes(
     row.requestedClass,
     row.assessmentStartedAt,
@@ -726,6 +756,8 @@ export async function getAdmissionAssessment(token: string) {
       assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
       assessmentQuestionIds: admissionApplications.assessmentQuestionIds,
       assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
+      assessmentAutoScore: admissionApplications.assessmentAutoScore,
+      assessmentScore: admissionApplications.assessmentScore,
     })
     .from(admissionApplications)
     .where(eq(admissionApplications.assessmentTokenHash, hashAdmissionAssessmentToken(token)))
@@ -763,6 +795,8 @@ export async function startAdmissionAssessment(token: string) {
         assessmentExpiresAt: admissionApplications.assessmentExpiresAt,
         assessmentQuestionIds: admissionApplications.assessmentQuestionIds,
         assessmentSubmittedAt: admissionApplications.assessmentSubmittedAt,
+        assessmentAutoScore: admissionApplications.assessmentAutoScore,
+        assessmentScore: admissionApplications.assessmentScore,
       })
       .from(admissionApplications)
       .where(eq(admissionApplications.assessmentTokenHash, tokenHash))
@@ -771,7 +805,7 @@ export async function startAdmissionAssessment(token: string) {
     if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Assessment link was not found" });
     if (row.status === "rejected")
       throw new TRPCError({ code: "FORBIDDEN", message: "This admission request is closed" });
-    if (row.assessmentSubmittedAt) return { status: "submitted" as const };
+    if (row.assessmentSubmittedAt) return publicAssessment(row);
     if (row.assessmentStartedAt && row.assessmentExpiresAt)
       return publicAssessment(row);
 
@@ -800,7 +834,7 @@ export async function submitAdmissionAssessment(
 ) {
   const db = await requireDb();
   const tokenHash = hashAdmissionAssessmentToken(token);
-  await db.transaction(async tx => {
+  return db.transaction(async tx => {
     const [row] = await tx
       .select({
         id: admissionApplications.id,
@@ -832,16 +866,23 @@ export async function submitAdmissionAssessment(
       row.assessmentExpiresAt,
     );
     let autoScore: number;
+    let autoMaximum: number;
+    let writtenMaximum: number;
     let hasWrittenQuestions: boolean;
     try {
       if (row.assessmentQuestionIds) {
         const ids = parseAdmissionAssessmentQuestionIds(row.assessmentQuestionIds);
         const selectedQuestions = getAdmissionAssessmentQuestionsByIds(ids, row.requestedClass);
         autoScore = scoreAdmissionMCQAssessment(selectedQuestions, answers);
+        autoMaximum = selectedQuestions.length;
+        writtenMaximum = 0;
         hasWrittenQuestions = false;
       } else {
         autoScore = scoreAdmissionAssessment(row.requestedClass, answers, durationMinutes);
-        hasWrittenQuestions = getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes).some(question => question.type !== "mcq");
+        const questions = getAdmissionAssessmentQuestions(row.requestedClass, durationMinutes);
+        autoMaximum = questions.filter(question => question.type === "mcq").length;
+        writtenMaximum = getAdmissionAssessmentWrittenMaximum(row.requestedClass, durationMinutes);
+        hasWrittenQuestions = writtenMaximum > 0;
       }
     } catch {
       throw new TRPCError({
@@ -858,8 +899,16 @@ export async function submitAdmissionAssessment(
         assessmentScore: hasWrittenQuestions ? null : autoScore,
       })
       .where(eq(admissionApplications.id, row.id));
+    return {
+      status: "submitted" as const,
+      ...getPublicAdmissionAssessmentScore({
+        autoScore,
+        finalScore: hasWrittenQuestions ? null : autoScore,
+        autoMaximum,
+        writtenMaximum,
+      }),
+    };
   });
-  return { submitted: true as const };
 }
 
 export async function saveStudent(
