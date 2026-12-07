@@ -29,6 +29,7 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 ## Aksè pa wòl ak vi prive — An pwogrè
 - Sèvi ak login Manus OAuth ki deja nan pwojè a; paran yo ka kreye pwòp kont yo; baz done pataje MySQL la se sèl sous done akademik.
 - Paj antre a montre de bouton vizib apa: **Kreye kont** pou nouvo itilizatè ak **Mwen deja gen kont — konekte** pou itilizatè ki deja gen kont. Toulede sèvi ak Manus OAuth; kont lan pou kont li pa bay aksè prive, epi imèl paran an dwe matche ak dosye CEBB a apre administrasyon verifye li.
+- Kont yon administratè ede kreye oswa ouvri atravè **Kreye kont** rete yon kont nòmal tankou kont paran; sa pa bay dwa administratè ni dwa pwofesè otomatikman. Aksè ak dosye pitit mande imèl responsab la matche ak dosye verifye a.
 - Direksyon gen aksè konplè; pwofesè, sekretè ak kontab dwe resevwa sèlman dwa ki nesesè pou travay yo, epi yo poko gen login/wòl operasyonèl nan pwototip aktyèl la.
 - Kreye yon kont pou kont li pa bay aksè ak enfòmasyon CEBB; imèl kont lan dwe matche ak imèl responsab ki sou dosye elèv la anvan paran jwenn aksè.
 - OAuth Manus pa bay `email_verified`; administratè dwe konfime manyèlman imèl paran/elèv ki sou fich la. Chanje adrès la dwe retire apwobasyon an jiskaske admin verifye nouvo adrès la.
@@ -67,6 +68,10 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 
 ## Prezans, nòt ak peman — An pwogrè
 - Prezans pa dat, nòt pa elèv/matyè/peryòd, ak peman/resi/balans dwe sove sou baz done pataje a.
+- Fòm nòt la montre matyè selon nivo elèv la: pou 1e–6e AF se Français, créole, sciences expérimentales, sciences sociales, mathématiques, dessin, musique ak Bible; pou 7e AF–NS4 se philosophie, littérature française, littérature haïtienne, suite, complexe, algèbre, géométrie, trigonométrie, histoire, géographie, connaissance générale, créole, EPS, ETAP, EEA, analyse combinatoire, biologie, géologie, physique, chimie, anglais, espagnol, Bible ak conduite. Itilizatè a chwazi matyè a nan lis nivo a.
+- Nouvo nòt antre sou 10; gen kat trimès, chak gen mwayèn pa matyè ak mwayèn jeneral trimès sou 10. Mwayèn anyèl jeneral la se mwayèn kat mwayèn trimès yo, konvèti sou 20 (mwayèn trimès × 2), epi li parèt lè kat trimès yo gen rezilta; mwayèn pa matyè yo gen menm pwa, Conduite pa antre nan mwayèn akademik la. Nòt istorik sou 100 dwe rete entak epi klèman make ak echèl yo.
+- Pwofesè kapab antre nòt, men sèlman pou klas ak matyè admin ba yo; sèvè a dwe verifye afektasyon an. Admin kapab bay/retire afektasyon yo. Lè admin ouvri yon nòt ki deja anrejistre pou koreksyon, li wè bouton **Siprime nòt**; apre konfimasyon, se nòt sa a sèlman ki efase epi mwayèn nan rekalkile.
+- Mansyon an ka se **Admis(e)**, **Maintenu(e)**, **Admis(e) ailleurs** oswa **Maintenu(e) ailleurs**; Conduite dwe konsidere jan administrasyon an deside. Pa otomatikman pran desizyon akademik jiskaske CEBB bay papòt ak règ egzak; pou kounye a, mansyon dwe rete seleksyon manyèl admin.
 - Aksyon chak jou yo rafrechi estatistik admin yo apati done DB a; pa montre graf oswa montan envante kòm rezilta reyèl.
 - Sèl admin wè dosye total yo; paran konekte ka wè done pitit pa li sèlman; elèv pa wè nòt oswa peman nan portal elèv la.
 
@@ -86,7 +91,7 @@ Dimansyon: sistèm nan fèt sèlman pou **Collège Évangélique Baptiste de Bea
 - Pa antre dosye elèv reyèl jiskaske CEBB apwouve pwoteksyon vi prive, wòl ak pwosedi aksè yo; pa mete okenn fo dosye elèv nan baz pataje a.
 
 ## Espas Administratè ak dwa aksè operasyonèl — Poko fini
-- Administratè prensipal ki otorize a kapab aksede tout done/enfòmasyon lekòl la; ajoute, modifye, mete ajou oswa efase enfòmasyon selon bezwen ak règleman lekòl la; kontwole diferan espas yo; jere kont direktè, pwofesè ak paran; jere nòt, prezans, piblikasyon/aktivite administratif; epi bay oswa retire otorizasyon selon responsablite. Pibliye anons lekòl nan platfòm nan pa vle di pibliye sit la piblikman; piblikasyon sit la mande otorizasyon apa.
+- Administratè prensipal ki otorize a kapab aksede tout done/enfòmasyon lekòl la; ajoute, modifye, mete ajou oswa efase enfòmasyon selon bezwen ak règleman lekòl la; kontwole diferan espas yo; bay oswa retire afektasyon pwofesè yo epi jere nòt, prezans, piblikasyon/aktivite administratif. Kont nòmal paran yo pa resevwa dwa administratè paske yon admin ede kreye yo. Pibliye anons lekòl nan platfòm nan pa vle di pibliye sit la piblikman; piblikasyon sit la mande otorizasyon apa.
 - Direksyon kapab jere elèv, paran, pèsonèl, klas, ane lekòl ak pèmisyon; wè rapò jeneral epi revize aktivite enpòtan.
 - Pwofesè konekte ak kont pèsonèl epi wè sèlman klas/matyè admin ba li; li antre/jere nòt, prezans/absans, konsilte klas li, mete ajou done akademik responsab li, epi resevwa enfòmasyon/kominikasyon direksyon. Li pa gen dwa modifye lòt klas oswa lòt matyè.
 - Sekretè jere enskripsyon/dosye sèlman selon pèmisyon direksyon ba li; kontab jere frè, peman fizik ak resi sèlman si dwa finansye a aktive.

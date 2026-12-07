@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { and, asc, desc, eq, gte } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import {
   attendance,
@@ -12,8 +12,11 @@ import {
   schoolGallery,
   schoolClasses,
   schoolStaff,
+  studentAnnualOutcomes,
   students,
+  teacherAssignments,
 } from "../drizzle/schema";
+import { subjectsForClassName } from "../shared/grades";
 import {
   emailVerificationSurvivesChange,
   exactEmailMatch,
@@ -190,6 +193,8 @@ export async function getAdminData() {
     gradeRows,
     paymentRows,
     staffRows,
+    assignmentRows,
+    outcomeRows,
   ] = await Promise.all([
     db.select().from(students),
     db.select().from(schoolClasses),
@@ -198,6 +203,8 @@ export async function getAdminData() {
     db.select().from(grades),
     db.select().from(payments),
     db.select().from(schoolStaff),
+    db.select().from(teacherAssignments),
+    db.select().from(studentAnnualOutcomes),
   ]);
   return {
     students: studentRows.map(row => ({
@@ -211,6 +218,8 @@ export async function getAdminData() {
     grades: gradeRows,
     payments: paymentRows,
     staff: staffRows,
+    teacherAssignments: assignmentRows,
+    annualOutcomes: outcomeRows,
   };
 }
 
@@ -1049,18 +1058,119 @@ export async function saveGrade(
     studentId: string;
     subject: string;
     score: number;
+    maxScore: number;
     term: string;
+    schoolYear: string;
     date: string;
-  }
+  },
+  teacherEmail?: string,
 ) {
-  await requireStudent(grade.studentId);
   const db = await requireDb();
+  const [student] = await db.select().from(students).where(eq(students.id, grade.studentId)).limit(1);
+  if (!student) throw new TRPCError({ code: "NOT_FOUND", message: "Student not found" });
+  const [schoolClass] = await db.select().from(schoolClasses).where(eq(schoolClasses.id, student.classId)).limit(1);
+  if (!schoolClass) throw new TRPCError({ code: "NOT_FOUND", message: "Class not found" });
+  const [existingGrade] = id ? await db.select().from(grades).where(eq(grades.id, id)).limit(1) : [];
+  if (!/^\d{4}-\d{4}$/.test(grade.schoolYear) && !(id && grade.schoolYear === "" && existingGrade?.schoolYear === ""))
+    throw new TRPCError({ code: "BAD_REQUEST", message: "A valid school year is required for new grades" });
+  if (![10, 100].includes(grade.maxScore) || grade.score < 0 || grade.score > grade.maxScore)
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid grade scale" });
+  const allowedSubjects = subjectsForClassName(schoolClass.name) as readonly string[];
+  if (teacherEmail) {
+    const email = normalizeSchoolEmail(teacherEmail);
+    if (!email || grade.maxScore !== 10 || !allowedSubjects.includes(grade.subject))
+      throw new TRPCError({ code: "FORBIDDEN", message: "Teacher grade is outside the assigned school scale" });
+    const [assignment] = await db.select({ id: teacherAssignments.id }).from(teacherAssignments).where(and(
+      eq(teacherAssignments.teacherEmail, email),
+      eq(teacherAssignments.classId, student.classId),
+      eq(teacherAssignments.subject, grade.subject),
+    )).limit(1);
+    if (!assignment) throw new TRPCError({ code: "FORBIDDEN", message: "This class and subject are not assigned to the teacher" });
+  } else if (!allowedSubjects.includes(grade.subject)) {
+    if (!existingGrade || existingGrade.studentId !== grade.studentId || existingGrade.subject !== grade.subject)
+      throw new TRPCError({ code: "BAD_REQUEST", message: "Select a subject that belongs to the student's class" });
+  }
   const gradeId = id ?? randomUUID();
   await db
     .insert(grades)
     .values({ id: gradeId, ...grade })
     .onDuplicateKeyUpdate({ set: { ...grade } });
   return { id: gradeId };
+}
+
+export async function deleteGrade(id: string) {
+  const db = await requireDb();
+  await db.delete(grades).where(eq(grades.id, id));
+  return { deleted: true };
+}
+
+export async function listTeacherWorkspace(emailValue: string) {
+  const email = normalizeSchoolEmail(emailValue);
+  if (!email) return { assignments: [] };
+  const db = await requireDb();
+  const assignments = await db.select().from(teacherAssignments).where(eq(teacherAssignments.teacherEmail, email));
+  if (!assignments.length) return { assignments: [] };
+  const classIds = [...new Set(assignments.map(item => item.classId))];
+  const [classRows, studentRows] = await Promise.all([
+    db.select().from(schoolClasses).where(inArray(schoolClasses.id, classIds)),
+    db.select({ id: students.id, name: students.name, classId: students.classId }).from(students).where(inArray(students.classId, classIds)),
+  ]);
+  const ids = studentRows.map(item => item.id);
+  const gradeRows = ids.length ? await db.select().from(grades).where(inArray(grades.studentId, ids)) : [];
+  return {
+    assignments: assignments.map(assignment => ({
+      ...assignment,
+      className: classRows.find(item => item.id === assignment.classId)?.name ?? "",
+      students: studentRows.filter(item => item.classId === assignment.classId).map(student => ({
+        ...student,
+        grades: gradeRows.filter(item => item.studentId === student.id && item.subject === assignment.subject),
+      })),
+    })),
+  };
+}
+
+export async function saveTeacherGrade(email: string, input: Parameters<typeof saveGrade>[1]) {
+  return saveGrade(undefined, input, email);
+}
+
+export async function createTeacherAssignment(input: {
+  teacherEmail: string; classId: string; subject: string;
+}, assignedByEmail: string) {
+  const email = normalizeSchoolEmail(input.teacherEmail);
+  if (!email) throw new TRPCError({ code: "BAD_REQUEST", message: "A valid teacher email is required" });
+  const db = await requireDb();
+  const [staff] = await db.select({ id: schoolStaff.id }).from(schoolStaff).where(eq(schoolStaff.email, email)).limit(1);
+  if (!staff) throw new TRPCError({ code: "BAD_REQUEST", message: "Add this teacher to the staff directory first" });
+  const schoolClass = await requireClass(input.classId);
+  const [classRow] = await db.select().from(schoolClasses).where(eq(schoolClasses.id, input.classId)).limit(1);
+  if (!classRow || !(subjectsForClassName(classRow.name) as readonly string[]).includes(input.subject))
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Subject does not belong to this class" });
+  const [existing] = await db.select({ id: teacherAssignments.id }).from(teacherAssignments).where(and(
+    eq(teacherAssignments.teacherEmail, email), eq(teacherAssignments.classId, schoolClass.id), eq(teacherAssignments.subject, input.subject),
+  )).limit(1);
+  if (existing) return { id: existing.id };
+  const id = randomUUID();
+  await db.insert(teacherAssignments).values({ id, teacherEmail: email, classId: schoolClass.id, subject: input.subject, assignedByEmail: normalizeSchoolEmail(assignedByEmail) ?? "" });
+  return { id };
+}
+
+export async function deleteTeacherAssignment(id: string) {
+  const db = await requireDb();
+  await db.delete(teacherAssignments).where(eq(teacherAssignments.id, id));
+  return { deleted: true };
+}
+
+export async function saveAnnualOutcome(input: {
+  studentId: string; schoolYear: string; outcome: "admis" | "maintenu" | "admis_ailleurs" | "maintenu_ailleurs";
+}, adminEmail: string) {
+  await requireStudent(input.studentId);
+  const db = await requireDb();
+  const id = randomUUID();
+  await db.insert(studentAnnualOutcomes).values({
+    id, studentId: input.studentId, schoolYear: input.schoolYear, outcome: input.outcome,
+    decidedByEmail: normalizeSchoolEmail(adminEmail) ?? "",
+  }).onDuplicateKeyUpdate({ set: { outcome: input.outcome, decidedByEmail: normalizeSchoolEmail(adminEmail) ?? "", updatedAt: new Date() } });
+  return { saved: true };
 }
 
 export async function createPayment(payment: {
@@ -1211,7 +1321,7 @@ export async function getPortalData(
       access: "parent" as const,
       children: await Promise.all(
         children.map(async student => {
-          const [childGrades, childAttendance, childPayments, classSummary] =
+          const [childGrades, childAttendance, childPayments, childOutcomes, classSummary] =
             await Promise.all([
               db.select().from(grades).where(eq(grades.studentId, student.id)),
               db
@@ -1222,6 +1332,7 @@ export async function getPortalData(
                 .select()
                 .from(payments)
                 .where(eq(payments.studentId, student.id)),
+              db.select().from(studentAnnualOutcomes).where(eq(studentAnnualOutcomes.studentId, student.id)),
               getClassSummary(student.classId),
             ]);
           return {
@@ -1229,6 +1340,7 @@ export async function getPortalData(
             grades: childGrades,
             attendance: childAttendance,
             payments: childPayments,
+            annualOutcomes: childOutcomes,
             classSummary,
           };
         })

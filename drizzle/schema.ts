@@ -117,12 +117,62 @@ export const grades = mysqlTable(
       .references(() => students.id),
     subject: varchar("subject", { length: 160 }).notNull(),
     score: int("score").notNull(),
+    maxScore: int("maxScore").notNull().default(100),
     term: varchar("term", { length: 120 }).notNull(),
+    schoolYear: varchar("schoolYear", { length: 9 }).notNull().default(""),
     date: varchar("date", { length: 10 }).notNull(),
   },
   table => ({
     studentIdx: index("grades_student_idx").on(table.studentId),
   })
+);
+
+export const teacherAssignments = mysqlTable(
+  "teacher_assignments",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    teacherEmail: varchar("teacherEmail", { length: 320 }).notNull(),
+    classId: varchar("classId", { length: 36 })
+      .notNull()
+      .references(() => schoolClasses.id),
+    subject: varchar("subject", { length: 160 }).notNull(),
+    assignedByEmail: varchar("assignedByEmail", { length: 320 }).notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+  },
+  table => ({
+    teacherIdx: index("teacher_assignments_email_idx").on(table.teacherEmail),
+    classIdx: index("teacher_assignments_class_idx").on(table.classId),
+    uniqueAssignment: uniqueIndex("teacher_assignment_unique").on(
+      table.teacherEmail,
+      table.classId,
+      table.subject,
+    ),
+  }),
+);
+
+export const studentAnnualOutcomes = mysqlTable(
+  "student_annual_outcomes",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    studentId: varchar("studentId", { length: 36 })
+      .notNull()
+      .references(() => students.id),
+    schoolYear: varchar("schoolYear", { length: 20 }).notNull(),
+    outcome: mysqlEnum("outcome", [
+      "admis",
+      "maintenu",
+      "admis_ailleurs",
+      "maintenu_ailleurs",
+    ]).notNull(),
+    decidedByEmail: varchar("decidedByEmail", { length: 320 }).notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  },
+  table => ({
+    studentYearUnique: uniqueIndex("student_annual_outcome_unique").on(
+      table.studentId,
+      table.schoolYear,
+    ),
+  }),
 );
 
 export const payments = mysqlTable(
@@ -255,6 +305,8 @@ export type Student = typeof students.$inferSelect;
 export type AdmissionAssessmentSetting = typeof admissionAssessmentSettings.$inferSelect;
 export type Attendance = typeof attendance.$inferSelect;
 export type Grade = typeof grades.$inferSelect;
+export type TeacherAssignment = typeof teacherAssignments.$inferSelect;
+export type StudentAnnualOutcome = typeof studentAnnualOutcomes.$inferSelect;
 export type Payment = typeof payments.$inferSelect;
 export type SchoolStaff = typeof schoolStaff.$inferSelect;
 export type SchoolGalleryItem = typeof schoolGallery.$inferSelect;

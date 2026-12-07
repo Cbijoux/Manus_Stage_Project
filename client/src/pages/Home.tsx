@@ -43,6 +43,8 @@ import StaffForm from "@/components/school/StaffForm";
 import AdmissionApplicationsAdmin from "@/components/school/AdmissionApplicationsAdmin";
 import ParentFeedbackAdmin from "@/components/school/ParentFeedbackAdmin";
 import SchoolGalleryAdmin from "@/components/school/SchoolGalleryAdmin";
+import TeacherAssignmentsAdmin from "@/components/school/TeacherAssignmentsAdmin";
+import AnnualOutcomesAdmin from "@/components/school/AnnualOutcomesAdmin";
 import { fromFrench, LanguageContext, tr, useLanguage, type Language } from "@/lib/language";
 import {
   today,
@@ -58,6 +60,7 @@ import {
   type Student,
 } from "@/lib/school-data";
 import { trpc } from "@/lib/trpc";
+import { calculateAnnualAverage, calculateTermAverages, SCHOOL_TERMS, subjectsForClassName } from "@shared/grades";
 
 type PageId = "overview" | "students" | "classes" | "attendance" | "grades" | "payments" | "staff" | "gallery" | "feedback" | "admissions";
 type ModalId = "student" | "class" | "department" | "grade" | "payment" | "staff" | null;
@@ -89,6 +92,10 @@ const titles: Record<PageId, { title: string; subtitle: string }> = {
 };
 
 const money = (value: number) => `${Math.round(value).toLocaleString("fr-FR")} Gdes`;
+const currentSchoolYear = () => {
+  const year = new Date().getFullYear();
+  return `${year}-${year + 1}`;
+};
 const shortDate = (value: string, language: Language = "ht") => {
   if (!value) return "—";
   const [year, month, day] = value.split("-").map(Number);
@@ -162,30 +169,37 @@ function ActivityItem({ kind, name, detail, date, amount, seed }: { kind: "payme
   return <div className="activity-item"><span className={`activity-kind activity-${kind}`}><Icon size={16} /></span><div className="activity-copy"><strong>{name}</strong><span>{detail}</span></div><div className="activity-meta">{amount && <b>{amount}</b>}<time>{shortDate(date, language)}</time></div><span className="sr-only">{seed}</span></div>;
 }
 
-function GradeForm({ students, initialGrade, onSave, onCancel }: { students: Student[]; initialGrade?: Grade | null; onSave: (grade: Omit<Grade, "id">) => void; onCancel: () => void }) {
+function GradeForm({ students, classes, initialGrade, onSave, onDelete, onCancel }: { students: Student[]; classes: SchoolClass[]; initialGrade?: Grade | null; onSave: (grade: Omit<Grade, "id" | "maxScore"> & { maxScore: 10 | 100 }) => void; onDelete?: () => void; onCancel: () => void }) {
   const language = useLanguage();
   const [studentId, setStudentId] = useState(initialGrade?.studentId ?? students[0]?.id ?? "");
-  const [subject, setSubject] = useState(initialGrade?.subject ?? "Matematik");
+  const [subject, setSubject] = useState(initialGrade?.subject ?? "");
   const [score, setScore] = useState(String(initialGrade?.score ?? ""));
   const [term, setTerm] = useState(initialGrade?.term ?? "1e Trimès");
+  const [schoolYear, setSchoolYear] = useState(initialGrade?.schoolYear ?? currentSchoolYear());
   const [date, setDate] = useState(initialGrade?.date ?? today());
   const [error, setError] = useState("");
+  const maxScore: 10 | 100 = initialGrade?.maxScore === 100 ? 100 : 10;
+  const className = classes.find(item => item.id === students.find(student => student.id === studentId)?.classId)?.name ?? "";
+  const subjectOptions = subjectsForClassName(className);
+  const visibleSubjects = initialGrade && !subjectOptions.includes(initialGrade.subject as never) ? [initialGrade.subject, ...subjectOptions] : subjectOptions;
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const value = Number(score);
-    if (!studentId || value < 0 || value > 100 || !Number.isInteger(value)) { setError(tr(language, "Antre yon nòt ant 0 ak 100.")); return; }
-    onSave({ studentId, subject: subject.trim(), score: value, term, date });
+    if (!studentId || !visibleSubjects.includes(subject as never) || value < 0 || value > maxScore || !Number.isInteger(value)) { setError(tr(language, `Antre yon nòt antye ant 0 ak ${maxScore}.`)); return; }
+    if (!/^\d{4}-\d{4}$/.test(schoolYear) && !(initialGrade && schoolYear === "")) { setError(tr(language, "Antre ane lekòl la sou fòm AAAA-AAAA.")); return; }
+    onSave({ studentId, subject: subject.trim(), score: value, maxScore, term, schoolYear, date });
   };
   return <form className="form-stack" onSubmit={submit}>
     <div className="form-grid">
-      <label className="field-wrap field-span-2"><span>{tr(language, "Elèv")} <b>*</b></span><select className="field-input" required value={studentId} onChange={(e) => setStudentId(e.target.value)}>{students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}</select></label>
-      <label className="field-wrap"><span>{tr(language, "Matyè")} <b>*</b></span><input className="field-input" required value={tr(language, subject)} onChange={(e) => setSubject(fromFrench(language, e.target.value))} placeholder={tr(language, "Pa egzanp: Matematik")} /></label>
-      <label className="field-wrap"><span>{tr(language, "Nòt sou 100")} <b>*</b></span><input className="field-input" required type="number" min="0" max="100" step="1" value={score} onChange={(e) => setScore(e.target.value)} placeholder="85" /></label>
-      <label className="field-wrap"><span>{tr(language, "Peryòd")}</span><select className="field-input" value={term} onChange={(e) => setTerm(e.target.value)}><option value="1e Trimès">{tr(language, "1e Trimès")}</option><option value="2e Trimès">{tr(language, "2e Trimès")}</option><option value="3e Trimès">{tr(language, "3e Trimès")}</option><option value="Semès 1">{tr(language, "Semès 1")}</option><option value="Semès 2">{tr(language, "Semès 2")}</option></select></label>
+      <label className="field-wrap field-span-2"><span>{tr(language, "Elèv")} <b>*</b></span><select className="field-input" required value={studentId} onChange={(e) => { const nextId = e.target.value; setStudentId(nextId); const nextClass = classes.find(item => item.id === students.find(student => student.id === nextId)?.classId)?.name ?? ""; const nextSubjects = subjectsForClassName(nextClass); setSubject(nextSubjects[0] ?? ""); }}>{students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}</select></label>
+      <label className="field-wrap"><span>{tr(language, "Matyè")} <b>*</b></span><select className="field-input" required disabled={!visibleSubjects.length} value={subject} onChange={(e) => setSubject(e.target.value)}><option value="">{tr(language, visibleSubjects.length ? "Chwazi matyè" : "Pa gen lis matyè pou nivo sa a")}</option>{visibleSubjects.map(item => <option key={item} value={item}>{tr(language, item)}</option>)}</select></label>
+      <label className="field-wrap"><span>{tr(language, `Nòt sou ${maxScore}`)} <b>*</b></span><input className="field-input" required type="number" min="0" max={maxScore} step="1" value={score} onChange={(e) => setScore(e.target.value)} placeholder={maxScore === 10 ? "8" : "80"} /></label>
+      <label className="field-wrap"><span>{tr(language, "Peryòd")}</span><select className="field-input" value={term} onChange={(e) => setTerm(e.target.value)}>{SCHOOL_TERMS.map(item => <option key={item} value={item}>{tr(language, item)}</option>)}{initialGrade && !SCHOOL_TERMS.includes(initialGrade.term as typeof SCHOOL_TERMS[number]) && <option value={initialGrade.term}>{tr(language, initialGrade.term)}</option>}</select></label>
+      <label className="field-wrap"><span>{tr(language, "Ane lekòl la")}</span><input className="field-input" inputMode="numeric" value={schoolYear} onChange={event => setSchoolYear(event.target.value)} placeholder="2026-2027" />{initialGrade && !initialGrade.schoolYear && <small className="field-hint">{tr(language, "Nòt sa a pa gen ane lekòl make; ou ka kite li vid oswa ajoute ane ki kòrèk la.")}</small>}</label>
       <label className="field-wrap"><span>{tr(language, "Dat rezilta a")}</span><input className="field-input" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label>
     </div>
     {error && <p className="form-error" role="alert">{error}</p>}
-    <div className="modal-actions"><button className="button button-quiet" type="button" onClick={onCancel}>{tr(language, "Anile")}</button><button className="button button-primary" type="submit">{tr(language, initialGrade ? "Sove chanjman" : "Anrejistre nòt")}</button></div>
+    <div className="modal-actions">{initialGrade && onDelete && <button className="button button-quiet" type="button" onClick={onDelete}><Trash2 size={16} />{tr(language, "Siprime nòt")}</button>}<button className="button button-quiet" type="button" onClick={onCancel}>{tr(language, "Anile")}</button><button className="button button-primary" type="submit">{tr(language, initialGrade ? "Sove chanjman" : "Anrejistre nòt")}</button></div>
   </form>;
 }
 
@@ -220,7 +234,7 @@ function PaymentForm({ students, payments, initialStudentId, onSave, onCancel }:
 
 export default function Home({ currentAdminEmail }: { currentAdminEmail: string }) {
   const schoolQuery = trpc.school.admin.getData.useQuery();
-  const data: SchoolData = schoolQuery.data ?? { students: [], classes: [], departments: [], attendance: [], grades: [], payments: [], staff: [] };
+  const data: SchoolData = schoolQuery.data ?? { students: [], classes: [], departments: [], attendance: [], grades: [], payments: [], staff: [], teacherAssignments: [], annualOutcomes: [] };
   const utils = trpc.useUtils();
   const invalidateSchoolData = () => utils.school.admin.getData.invalidate();
   const mutationError = (error: { message: string }) => toast.error(tr(language, "Pa t kapab sove chanjman an.") + ` ${error.message}`);
@@ -229,6 +243,7 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
   const createDepartmentMutation = trpc.school.admin.createDepartment.useMutation({ onSuccess: invalidateSchoolData, onError: mutationError });
   const saveAttendanceMutation = trpc.school.admin.saveAttendance.useMutation({ onSuccess: invalidateSchoolData, onError: mutationError });
   const saveGradeMutation = trpc.school.admin.saveGrade.useMutation({ onSuccess: invalidateSchoolData, onError: mutationError });
+  const deleteGradeMutation = trpc.school.admin.deleteGrade.useMutation({ onSuccess: invalidateSchoolData, onError: mutationError });
   const createPaymentMutation = trpc.school.admin.createPayment.useMutation({ onSuccess: invalidateSchoolData, onError: mutationError });
   const createStaffMutation = trpc.school.admin.createStaff.useMutation({ onSuccess: invalidateSchoolData, onError: mutationError });
   const updateStaffMutation = trpc.school.admin.updateStaff.useMutation({ onSuccess: invalidateSchoolData, onError: mutationError });
@@ -247,6 +262,8 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [attendanceDate, setAttendanceDate] = useState(today());
+  const [gradeTerm, setGradeTerm] = useState<(typeof SCHOOL_TERMS)[number]>(SCHOOL_TERMS[0]);
+  const [gradeSchoolYear, setGradeSchoolYear] = useState(currentSchoolYear());
 
   const txt = (text: string) => tr(language, text);
 
@@ -265,7 +282,11 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
   const dateLabel = (value: string) => shortDate(value, language);
   const todayAttendance = data.attendance.filter((item) => item.date === today());
   const attendanceRate = todayAttendance.length ? Math.round((todayAttendance.filter((item) => item.status === "Prezante" || item.status === "An reta").length / todayAttendance.length) * 100) : null;
-  const averageGrade = data.grades.length ? (data.grades.reduce((sum, grade) => sum + grade.score, 0) / data.grades.length).toFixed(1) : "—";
+  const annualAverage = calculateAnnualAverage(data.grades, gradeSchoolYear);
+  const averageGrade = annualAverage === null ? "—" : annualAverage.toFixed(1);
+  const termGrades = data.grades.filter(grade => grade.term === gradeTerm && grade.schoolYear === gradeSchoolYear);
+  const termSummary = calculateTermAverages(termGrades);
+  const availableSchoolYears = [...new Set([currentSchoolYear(), ...data.grades.map(grade => grade.schoolYear).filter(Boolean)])].sort().reverse();
   const collected = data.payments.reduce((sum, payment) => sum + payment.amount, 0);
   const totalOutstanding = data.students.reduce((sum, student) => sum + outstandingFor(student, data.payments), 0);
   const pendingStudents = data.students.filter((student) => outstandingFor(student, data.payments) > 0);
@@ -287,8 +308,13 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
     saveStudentMutation.mutate({ ...(editingStudent ? { id: editingStudent.id } : {}), student: clean }, { onSuccess: () => { toast.success(txt(editingStudent ? "Dosye elèv la ajou." : "Nouvo elèv la anrejistre.")); closeModal(); } });
   };
 
-  const saveGrade = (fields: Omit<Grade, "id">) => {
+  const saveGrade = (fields: Omit<Grade, "id" | "maxScore"> & { maxScore: 10 | 100 }) => {
     saveGradeMutation.mutate({ ...(editingGrade ? { id: editingGrade.id } : {}), grade: fields }, { onSuccess: () => { toast.success(txt(editingGrade ? "Nòt la ajou." : "Nòt la anrejistre.")); closeModal(); } });
+  };
+
+  const deleteGrade = (grade: Grade) => {
+    if (!window.confirm(txt("Konfime sipresyon nòt sa a? Mwayèn yo ap rekalkile."))) return;
+    deleteGradeMutation.mutate({ id: grade.id }, { onSuccess: () => { toast.success(txt("Nòt la siprime.")); closeModal(); } });
   };
 
   const savePayment = (fields: PaymentInput) => {
@@ -347,7 +373,7 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
       <div className="stats-grid">
         <StatCard icon={UsersRound} label={txt("Elèv ki anrejistre")} value={data.students.length.toLocaleString("fr-FR")} hint={txt("Dosye nan sistèm nan")} tone="green" />
         <StatCard icon={ClipboardCheck} label={txt("Prezans jodi a")} value={attendanceRate === null ? "—" : `${attendanceRate}%`} hint={`${todayAttendance.filter((item) => item.status === "Absans").length} ${txt("absans make jodi a")}`} tone="blue" />
-        <StatCard icon={TrendingUp} label={txt("Mwayèn nòt")} value={averageGrade === "—" ? averageGrade : `${averageGrade}/100`} hint={`${data.grades.length} ${txt("rezilta anrejistre")}`} tone="orange" />
+        <StatCard icon={TrendingUp} label={txt("Mwayèn anyèl")} value={averageGrade === "—" ? averageGrade : `${averageGrade}/20`} hint={`${data.grades.length} ${txt("rezilta anrejistre")}`} tone="orange" />
         <StatCard icon={Banknote} label={txt("Peman resevwa")} value={money(collected)} hint={`${pendingStudents.length} ${txt("elèv gen balans")}`} tone="violet" />
       </div>
       <div className="dashboard-columns">
@@ -416,6 +442,7 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
       <SectionTitle eyebrow={txt("Ekip lekòl la")} title={txt("Pèsonèl")} description={`${data.staff.length} ${txt("dosye pèsonèl nan sistèm nan.")}`}><button className="button button-primary" onClick={() => openStaffForm()}><Plus size={17} />{txt("Ajoute pèsonèl")}</button></SectionTitle>
       <section className="panel" style={{ padding: "20px 24px", marginBottom: 20 }}><div className="panel-heading"><div><span className="eyebrow">{txt("Direksyon CEBB")}</span><h3>{txt("Kontak direktè a")}</h3><p>{txt("Lekòl la sitiye Beaumont.")}</p></div><GraduationCap size={22} /></div>{director ? <div className="student-cell"><StudentAvatar name={director.name} /><span><strong>{director.name}</strong><small>{director.title} · {director.department || txt("Administrasyon")}</small><small>{director.email || "—"} · {director.phone || "—"}</small></span></div> : <p className="inline-empty">{txt("Kontak direktè a poko disponib nan anyè pèsonèl la.")}</p>}</section>
       <section className="panel table-panel"><div className="table-toolbar"><div className="table-toolbar-label"><UsersRound size={17} /><strong>{txt("Anyè pèsonèl")}</strong><span className="count-badge">{data.staff.length}</span></div></div><div className="table-scroll"><table><thead><tr><th>{txt("NON")}</th><th>{txt("FONKSYON")}</th><th>{txt("IMÈL")}</th><th>{txt("TELEFÒN")}</th><th>{txt("DEPATMAN")}</th><th>{txt("AKSYON")}</th></tr></thead><tbody>{data.staff.map((member, index) => <tr key={member.id}><td><div className="student-cell"><StudentAvatar name={member.name} seed={index} size="small" /><strong>{member.name}</strong></div></td><td>{member.title}</td><td>{member.email || "—"}</td><td>{member.phone || "—"}</td><td>{member.department || "—"}</td><td><div style={{ display: "flex", gap: 8 }}><button className="icon-button row-action" aria-label={`${txt("Modifye")} ${member.name}`} onClick={() => openStaffForm(member)}><Pencil size={16} /></button><button className="icon-button row-action" aria-label={`${txt("Efase")} ${member.name}`} onClick={() => deleteStaff(member)}><Trash2 size={16} /></button></div></td></tr>)}</tbody></table></div>{!data.staff.length && <EmptyState title={txt("Pa gen dosye pèsonèl anrejistre")} detail={txt("Anplwaye yo parèt isit la apre yo fin ajoute nan baz done lekòl la.")} />}</section>
+      <TeacherAssignmentsAdmin staff={data.staff} classes={data.classes} assignments={data.teacherAssignments} />
     </>;
   };
 
@@ -440,12 +467,15 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
   const renderGrades = () => {
     const rows = [...data.grades].sort((a, b) => b.date.localeCompare(a.date));
     return <>
-      <SectionTitle eyebrow={txt("Rezilta akademik")} title={txt("Nòt ak evalyasyon")} description={txt("Antre nòt epi swiv rezilta selon elèv ak matyè.")}>
+        <SectionTitle eyebrow={txt("Rezilta akademik")} title={txt("Nòt ak evalyasyon")} description={txt("Antre nòt epi swiv rezilta selon elèv ak matyè.")}>
+        <label className="field-wrap"><span>{txt("Ane lekòl la")}</span><select className="field-input" value={gradeSchoolYear} onChange={event => setGradeSchoolYear(event.target.value)}>{availableSchoolYears.map(year => <option key={year} value={year}>{year}</option>)}</select></label>
+        <label className="field-wrap"><span>{txt("Trimès")}</span><select className="field-input" value={gradeTerm} onChange={event => setGradeTerm(event.target.value as typeof gradeTerm)}>{SCHOOL_TERMS.map(term => <option key={term} value={term}>{txt(term)}</option>)}</select></label>
         <button className="button button-primary" onClick={() => openGradeForm()}><Plus size={17} />{txt("Antre yon nòt")}</button>
       </SectionTitle>
-      <div className="grade-summary-row"><div className="grade-summary panel"><span className="grade-summary-icon"><TrendingUp size={19} /></span><span><small>{txt("Mwayèn jeneral")}</small><strong>{averageGrade}{averageGrade !== "—" && <i>/100</i>}</strong></span><span className="grade-summary-note">{data.grades.length} {txt("rezilta")}</span></div><div className="grade-summary panel"><span className="grade-summary-icon grade-icon-light"><NotebookPen size={19} /></span><span><small>{txt("Elèv ki gen nòt")}</small><strong>{new Set(data.grades.map((grade) => grade.studentId)).size}</strong></span><span className="grade-summary-note">{txt("sou")} {data.students.length} {txt("elèv")}</span></div><div className="grade-summary panel"><span className="grade-summary-icon grade-icon-orange"><BookMarked size={19} /></span><span><small>{txt("Matyè ki evalye")}</small><strong>{new Set(data.grades.map((grade) => grade.subject)).size}</strong></span><span className="grade-summary-note">{txt("peryòd ki nan dosye yo")}</span></div></div>
-      <section className="panel table-panel"><div className="table-toolbar"><div className="table-toolbar-label"><NotebookPen size={17} /><strong>{txt("Rezilta ki anrejistre")}</strong><span className="count-badge">{rows.length}</span></div><span className="soft-count">{data.grades.length} {txt("nòt anrejistre")}</span></div><div className="table-scroll"><table><thead><tr><th>{txt("ELÈV")}</th><th>{txt("KLAS")}</th><th>{txt("MATYÈ")}</th><th>{txt("PERIYÒD")}</th><th>{txt("NÒT")}</th><th>{txt("DAT")}</th><th><span className="sr-only">{txt("Aksyon")}</span></th></tr></thead><tbody>
-        {rows.map((grade, index) => { const student = byId(data.students, grade.studentId); if (!student) return null; return <tr key={grade.id}><td><div className="student-cell"><StudentAvatar name={student.name} seed={index} size="small" /><span><strong>{student.name}</strong><small>{student.id.toUpperCase().slice(0, 10)}</small></span></div></td><td>{schoolClassName(student)}</td><td><span className="table-primary-text">{txt(grade.subject)}</span></td><td>{txt(grade.term)}</td><td><span className={`score-value ${grade.score >= 80 ? "score-high" : grade.score >= 60 ? "score-mid" : "score-low"}`}>{grade.score}<small>/100</small></span></td><td>{dateLabel(grade.date)}</td><td><button className="icon-button row-action" aria-label={`${txt("Modifye nòt")} ${student.name} ${txt("nan")} ${txt(grade.subject)}`} onClick={() => openGradeForm(grade)}><MoreHorizontal size={18} /></button></td></tr>; })}
+      <div className="grade-summary-row"><div className="grade-summary panel"><span className="grade-summary-icon"><TrendingUp size={19} /></span><span><small>{txt("Mwayèn trimès la")} · {txt(gradeTerm)}</small><strong>{termSummary.termAverage === null ? "—" : `${termSummary.termAverage.toFixed(1)}/10`}</strong></span><span className="grade-summary-note">{Object.entries(termSummary.subjectAverages).map(([subject, value]) => `${txt(subject)} ${value.toFixed(1)}`).join(" · ") || txt("Pa gen nòt nan trimès sa a")}</span></div><div className="grade-summary panel"><span className="grade-summary-icon grade-icon-light"><NotebookPen size={19} /></span><span><small>{txt("Mwayèn jeneral anyèl")} · {gradeSchoolYear}</small><strong>{averageGrade}{averageGrade !== "—" && <i>/20</i>}</strong></span><span className="grade-summary-note">{txt("Mwayèn 4 trimès yo")}</span></div><div className="grade-summary panel"><span className="grade-summary-icon grade-icon-orange"><BookMarked size={19} /></span><span><small>{txt("Elèv ki gen nòt")}</small><strong>{new Set(data.grades.map((grade) => grade.studentId)).size}</strong></span><span className="grade-summary-note">{txt("sou")} {data.students.length} {txt("elèv")}</span></div></div>
+      <AnnualOutcomesAdmin students={data.students} classes={data.classes} outcomes={data.annualOutcomes} />
+      <section className="panel table-panel"><div className="table-toolbar"><div className="table-toolbar-label"><NotebookPen size={17} /><strong>{txt("Rezilta ki anrejistre")}</strong><span className="count-badge">{rows.length}</span></div><span className="soft-count">{data.grades.length} {txt("nòt anrejistre")}</span></div><div className="table-scroll"><table><thead><tr><th>{txt("ELÈV")}</th><th>{txt("KLAS")}</th><th>{txt("MATYÈ")}</th><th>{txt("PERIYÒD")}</th><th>{txt("ANE LEKÒL")}</th><th>{txt("NÒT")}</th><th>{txt("DAT")}</th><th><span className="sr-only">{txt("Aksyon")}</span></th></tr></thead><tbody>
+        {rows.map((grade, index) => { const student = byId(data.students, grade.studentId); if (!student) return null; const normalized = (grade.score / (grade.maxScore || 100)) * 10; return <tr key={grade.id}><td><div className="student-cell"><StudentAvatar name={student.name} seed={index} size="small" /><span><strong>{student.name}</strong><small>{student.id.toUpperCase().slice(0, 10)}</small></span></div></td><td>{schoolClassName(student)}</td><td><span className="table-primary-text">{txt(grade.subject)}</span></td><td>{txt(grade.term)}</td><td>{grade.schoolYear || txt("Ane pa make (done istorik)")}</td><td><span className={`score-value ${normalized >= 8 ? "score-high" : normalized >= 6 ? "score-mid" : "score-low"}`}>{grade.score}<small>/{grade.maxScore || 100}</small></span></td><td>{dateLabel(grade.date)}</td><td><div style={{ display: "flex", gap: 6 }}><button className="icon-button row-action" aria-label={`${txt("Modifye nòt")} ${student.name} ${txt("nan")} ${txt(grade.subject)}`} onClick={() => openGradeForm(grade)}><Pencil size={16} /></button><button className="icon-button row-action" aria-label={`${txt("Siprime nòt")} ${student.name} ${txt("nan")} ${txt(grade.subject)}`} onClick={() => deleteGrade(grade)}><Trash2 size={16} /></button></div></td></tr>; })}
       </tbody></table></div>{!rows.length && <EmptyState title={txt("Pa gen nòt poko")} detail={txt("Antre premye nòt ou pou kòmanse swiv rezilta yo.")} />}<div className="table-footer"><span>{txt("Nòt yo parèt nan dosye elèv la tou.")}</span><span>{txt("Done ki soti nan baz done a")} <CircleCheck size={14} /></span></div></section>
     </>;
   };
@@ -507,14 +537,14 @@ export default function Home({ currentAdminEmail }: { currentAdminEmail: string 
       {modal === "student" && <Modal title={txt(editingStudent ? "Modifye dosye elèv" : "Enskri yon nouvo elèv")} description={txt("Ranpli enfòmasyon ki nesesè pou mete dosye a ajou.")} onClose={closeModal} wide><StudentForm initialStudent={editingStudent} classes={data.classes} departments={data.departments} onSave={saveStudent} onCancel={closeModal} /></Modal>}
       {modal === "class" && <Modal title={txt("Kreye yon klas")} description={txt("Ajoute yon gwoup nan estrikti akademik la.")} onClose={closeModal}><form className="form-stack" onSubmit={saveClass}><label className="field-wrap"><span>{txt("Non klas la")} <b>*</b></span><input className="field-input" name="name" required placeholder={txt("Pa egzanp: 9e Ane A")} autoFocus /></label><label className="field-wrap"><span>{txt("Depatman")} <b>*</b></span><select className="field-input" name="departmentId" required defaultValue=""><option value="" disabled>{txt("Chwazi yon depatman")}</option>{data.departments.map((department) => <option key={department.id} value={department.id}>{txt(department.name)}</option>)}</select></label><label className="field-wrap"><span>{txt("Anseyan prensipal")}</span><input className="field-input" name="teacher" placeholder={txt("Non anseyan an")} /></label><label className="field-wrap"><span>{txt("Lokal")}</span><input className="field-input" name="room" placeholder={txt("Pa egzanp: Sal 12")} /></label><div className="modal-actions"><button className="button button-quiet" type="button" onClick={closeModal}>{txt("Anile")}</button><button className="button button-primary" type="submit">{txt("Kreye klas la")}</button></div></form></Modal>}
       {modal === "department" && <Modal title={txt("Ajoute yon depatman")} description={txt("Kreye yon nouvo branch akademik pou lekòl la.")} onClose={closeModal}><form className="form-stack" onSubmit={saveDepartment}><label className="field-wrap"><span>{txt("Non depatman an")} <b>*</b></span><input className="field-input" name="name" required placeholder={txt("Pa egzanp: Syans enfòmatik")} autoFocus /></label><label className="field-wrap"><span>{txt("Responsab depatman")}</span><input className="field-input" name="head" placeholder={txt("Non responsab la")} /></label><div className="modal-actions"><button className="button button-quiet" type="button" onClick={closeModal}>{txt("Anile")}</button><button className="button button-primary" type="submit">{txt("Ajoute depatman")}</button></div></form></Modal>}
-      {modal === "grade" && <Modal title={txt(editingGrade ? "Modifye rezilta a" : "Antre yon nòt")} description={txt("Rezilta a ap parèt nan tablo rezilta ak nan dosye elèv la.")} onClose={closeModal}><GradeForm students={data.students} initialGrade={editingGrade} onSave={saveGrade} onCancel={closeModal} /></Modal>}
+      {modal === "grade" && <Modal title={txt(editingGrade ? "Modifye rezilta a" : "Antre yon nòt")} description={txt("Rezilta a ap parèt nan tablo rezilta ak nan dosye elèv la.")} onClose={closeModal}><GradeForm students={data.students} classes={data.classes} initialGrade={editingGrade} onSave={saveGrade} onDelete={editingGrade ? () => deleteGrade(editingGrade) : undefined} onCancel={closeModal} /></Modal>}
       {modal === "payment" && <Modal title={txt("Anrejistre yon peman")} description={txt("Anrejistre sèlman apre ou fin verifye fich papye lekòl la oswa bank lan.")} onClose={closeModal}><PaymentForm students={data.students} payments={data.payments} initialStudentId={paymentStudentId} onSave={savePayment} onCancel={closeModal} /></Modal>}
       {modal === "staff" && <Modal title={txt(editingStaff ? "Modifye dosye pèsonèl" : "Ajoute yon anplwaye")} description={txt("Dosye yo soti nan baz done lekòl la.")} onClose={closeModal}><StaffForm initialStaff={editingStaff} onSave={saveStaff} onCancel={closeModal} /></Modal>}
       {detailStudent && <Modal title={detailStudent.name} description={`${schoolClassName(detailStudent)} · ${departmentLabel(detailStudent)}`} onClose={() => setDetailStudentId(null)} wide>
         <div className="student-profile-head"><StudentAvatar name={detailStudent.name} seed={data.students.indexOf(detailStudent)} /><div><h3>{detailStudent.name}</h3><p>{detailStudent.email || txt("Pa gen imèl")} <span>·</span> {detailStudent.phone || txt("Pa gen telefòn")}</p><span className="profile-code">{txt("Dosye")} {detailStudent.id.toUpperCase()}</span></div><button className="button button-outline button-small" onClick={() => { setDetailStudentId(null); openStudentForm(detailStudent); }}><MoreHorizontal size={15} />{txt("Modifye dosye")}</button></div>
         <div className="profile-summary-grid"><div><small>{txt("Paran oswa responsab")}</small><strong>{detailStudent.guardian || txt("Pa deziyen")}</strong></div><div><small>{txt("Enskripsyon")}</small><strong>{dateLabel(detailStudent.enrolledOn)}</strong></div><div><small>{txt("Frè trimès la")}</small><strong>{money(detailStudent.totalFee)}</strong></div><div><small>{txt("Balans ki rete")}</small><strong className={outstandingFor(detailStudent, data.payments) ? "text-warning" : "text-success"}>{money(outstandingFor(detailStudent, data.payments))}</strong></div></div>
         <div className="profile-columns"><section><h4><ClipboardCheck size={16} />{txt("Prezans resan")}</h4>{data.attendance.filter((item) => item.studentId === detailStudent.id).slice(0, 4).map((item) => <div className="profile-list-row" key={item.id}><span>{dateLabel(item.date)}</span><StatusPill status={item.status} /></div>)}{!data.attendance.some((item) => item.studentId === detailStudent.id) && <small className="muted">{txt("Pa gen prezans anrejistre.")}</small>}</section>
-          <section><h4><NotebookPen size={16} />{txt("Nòt resan")}</h4>{data.grades.filter((item) => item.studentId === detailStudent.id).slice(0, 4).map((item) => <div className="profile-list-row" key={item.id}><span>{txt(item.subject)} · {dateLabel(item.date)}</span><strong>{item.score}/100</strong></div>)}{!data.grades.some((item) => item.studentId === detailStudent.id) && <small className="muted">{txt("Pa gen nòt anrejistre.")}</small>}</section></div>
+          <section><h4><NotebookPen size={16} />{txt("Nòt resan")}</h4>{data.grades.filter((item) => item.studentId === detailStudent.id).slice(0, 4).map((item) => <div className="profile-list-row" key={item.id}><span>{txt(item.subject)} · {dateLabel(item.date)}</span><strong>{item.score}/{item.maxScore}</strong></div>)}{!data.grades.some((item) => item.studentId === detailStudent.id) && <small className="muted">{txt("Pa gen nòt anrejistre.")}</small>}</section></div>
         <div className="profile-payments"><div><h4><CreditCard size={16} />{txt("Dènye peman")}</h4><span>{data.payments.filter((item) => item.studentId === detailStudent.id).length} {txt("tranzaksyon")} · {money(paidFor(detailStudent.id, data.payments))} {txt("peye")}</span></div><button className="button button-primary button-small" onClick={() => addPaymentForStudent(detailStudent)}><Plus size={15} />{txt("Ajoute peman")}</button></div>
       </Modal>}
     </div></LanguageContext.Provider>

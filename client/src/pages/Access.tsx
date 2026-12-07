@@ -19,6 +19,8 @@ import { LanguageContext, tr, type Language } from "@/lib/language";
 import AdmissionRequestForm from "@/components/school/AdmissionRequestForm";
 import FamilyPortal from "@/pages/FamilyPortal";
 import Home from "@/pages/Home";
+import TeacherWorkspace from "@/components/school/TeacherWorkspace";
+import { trpc } from "@/lib/trpc";
 
 const DIRECTOR_EMAIL = "bijouxroosevelt0@gmail.com";
 const SCHOOL_ADMIN_EMAILS = new Set([
@@ -98,6 +100,12 @@ export default function Access() {
   const auth = useAuth();
   const [language, setLanguage] = useState<Language>(readLanguage);
   const [loginError, setLoginError] = useState("");
+  const email = auth.user?.email?.trim().toLowerCase() ?? "";
+  const isSchoolAdmin = SCHOOL_ADMIN_EMAILS.has(email);
+  const teacherWorkspace = trpc.school.teacher.workspace.useQuery(undefined, {
+    enabled: auth.isAuthenticated && !isSchoolAdmin,
+    retry: false,
+  });
 
   useEffect(() => {
     try { localStorage.setItem("edukont.language", language); } catch { /* Language preference is optional. */ }
@@ -112,8 +120,8 @@ export default function Access() {
   if (auth.loading) return <main className="access-loading"><div className="loading-mark"><img src="/cebb-crest-digitized.png" alt="" /></div><p>{tr(language, "N ap verifye aksè a…")}</p></main>;
   if (!auth.isAuthenticated) return <LanguageContext.Provider value={language}><LoginScreen language={language} setLanguage={setLanguage} onLogin={handleLogin} loginError={loginError} /></LanguageContext.Provider>;
 
-  const email = auth.user?.email?.trim().toLowerCase() ?? "";
-  if (SCHOOL_ADMIN_EMAILS.has(email)) return <Home currentAdminEmail={email} />;
+  if (isSchoolAdmin) return <Home currentAdminEmail={email} />;
+  if (teacherWorkspace.data?.assignments.length) return <LanguageContext.Provider value={language}><TeacherWorkspace onLogout={auth.logout} onLanguageChange={setLanguage} /></LanguageContext.Provider>;
 
   return <LanguageContext.Provider value={language}><FamilyPortal onLogout={auth.logout} onLanguageChange={setLanguage} /></LanguageContext.Provider>;
 }

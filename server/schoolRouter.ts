@@ -78,8 +78,12 @@ const gradeSchema = z.object({
   studentId: idSchema,
   subject: nonEmpty(160),
   score: z.number().int().min(0).max(100),
+  maxScore: z.union([z.literal(10), z.literal(100)]),
   term: nonEmpty(120),
+  schoolYear: z.union([z.string().regex(/^\d{4}-\d{4}$/), z.literal("")]),
   date: validDate,
+}).superRefine((grade, context) => {
+  if (grade.score > grade.maxScore) context.addIssue({ code: "custom", path: ["score"], message: "Score exceeds the selected scale" });
 });
 const staffSchema = z.object({
   name: nonEmpty(200),
@@ -206,6 +210,32 @@ export const schoolRouter = router({
     saveGrade: schoolAdminProcedure
       .input(z.object({ id: idSchema.optional(), grade: gradeSchema }))
       .mutation(({ input }) => school.saveGrade(input.id, input.grade)),
+    deleteGrade: schoolAdminProcedure
+      .input(z.object({ id: idSchema }))
+      .mutation(({ input }) => school.deleteGrade(input.id)),
+    createTeacherAssignment: schoolAdminProcedure
+      .input(z.object({
+        teacherEmail: z.string().email().max(320),
+        classId: idSchema,
+        subject: nonEmpty(160),
+      }))
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email) throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
+        return school.createTeacherAssignment(input, ctx.user.email);
+      }),
+    deleteTeacherAssignment: schoolAdminProcedure
+      .input(z.object({ id: idSchema }))
+      .mutation(({ input }) => school.deleteTeacherAssignment(input.id)),
+    saveAnnualOutcome: schoolAdminProcedure
+      .input(z.object({
+        studentId: idSchema,
+        schoolYear: z.string().regex(/^\d{4}-\d{4}$/),
+        outcome: z.enum(["admis", "maintenu", "admis_ailleurs", "maintenu_ailleurs"]),
+      }))
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email) throw new TRPCError({ code: "FORBIDDEN", message: "Administrator email is required" });
+        return school.saveAnnualOutcome(input, ctx.user.email);
+      }),
     createPayment: schoolAdminProcedure
       .input(z.object({ payment: paymentSchema }))
       .mutation(({ input }) => school.createPayment(input.payment)),
@@ -218,6 +248,23 @@ export const schoolRouter = router({
     deleteStaff: schoolAdminProcedure
       .input(z.object({ id: idSchema }))
       .mutation(({ input }) => school.deleteStaff(input.id)),
+  }),
+  teacher: router({
+    workspace: protectedProcedure.query(({ ctx }) => school.listTeacherWorkspace(ctx.user.email ?? "")),
+    saveGrade: protectedProcedure
+      .input(z.object({ grade: z.object({
+        studentId: idSchema,
+        subject: nonEmpty(160),
+        score: z.number().int().min(0).max(10),
+        maxScore: z.literal(10),
+        term: nonEmpty(120),
+        schoolYear: z.string().regex(/^\d{4}-\d{4}$/),
+        date: validDate,
+      }) }))
+      .mutation(({ ctx, input }) => {
+        if (!ctx.user.email) throw new TRPCError({ code: "FORBIDDEN", message: "Teacher email is required" });
+        return school.saveTeacherGrade(ctx.user.email, input.grade);
+      }),
   }),
   portal: router({
     getData: protectedProcedure.query(({ ctx }) => {

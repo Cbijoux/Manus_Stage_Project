@@ -1,0 +1,1 @@
+ALTER TABLE `grades` ADD `schoolYear` varchar(9) DEFAULT '' NOT NULL;

@@ -28,11 +28,14 @@ export type SchoolClass = {
 
 export type Department = { id: string; name: string; head: string };
 export type Attendance = { id: string; studentId: string; date: string; status: AttendanceStatus };
-export type Grade = { id: string; studentId: string; subject: string; score: number; term: string; date: string };
+export type Grade = { id: string; studentId: string; subject: string; score: number; maxScore: number; term: string; schoolYear: string; date: string };
 export type PhysicalPaymentMethod = "Lekòl (fich fizik)" | "Bank (fich fizik)";
 export type Payment = { id: string; studentId: string; amount: number; paidOn: string; method: string; reference: string };
 export type PaymentInput = Omit<Payment, "id" | "method"> & { method: PhysicalPaymentMethod };
 export type Staff = { id: string; name: string; title: string; email: string; phone: string; department: string };
+export type TeacherAssignment = { id: string; teacherEmail: string; classId: string; subject: string; assignedByEmail: string; createdAt: Date | string };
+export type AnnualOutcome = "admis" | "maintenu" | "admis_ailleurs" | "maintenu_ailleurs";
+export type StudentAnnualOutcome = { id: string; studentId: string; schoolYear: string; outcome: AnnualOutcome; decidedByEmail: string; updatedAt: Date | string };
 
 export type SchoolData = {
   students: Student[];
@@ -42,10 +45,12 @@ export type SchoolData = {
   grades: Grade[];
   payments: Payment[];
   staff: Staff[];
+  teacherAssignments: TeacherAssignment[];
+  annualOutcomes: StudentAnnualOutcome[];
 };
 
 export function emptySchoolData(): SchoolData {
-  return { students: [], classes: [], departments: [], attendance: [], grades: [], payments: [], staff: [] };
+  return { students: [], classes: [], departments: [], attendance: [], grades: [], payments: [], staff: [], teacherAssignments: [], annualOutcomes: [] };
 }
 
 export const today = () => {
